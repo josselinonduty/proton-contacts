@@ -48,7 +48,6 @@
   <string name="mail_settings_combined_contacts_hint">Aktifkan fitur ini agar alamat email yang Anda ketik dapat dilengkapi secara otomatis dengan data kontak dari seluruh akun yang terhubung masuk.</string>
   <!-- App customization settings-->
   <string name="mail_settings_app_customization_title">Penyesuaian aplikasi</string>
-  <string name="mail_settings_app_customization_notification">Notifikasi</string>
   <string name="mail_settings_app_customization_language">Bahasa</string>
   <string name="mail_settings_app_customization_appearance">Tampilan</string>
   <string name="mail_settings_app_customization_protection">Kunci aplikasi</string>
@@ -109,16 +108,6 @@
   <string name="mail_settings_swipe_action_trash_description">Pindahkan ke sampah</string>
   <string name="mail_settings_swipe_action_label_as_description">Labeli sebagai…</string>
   <string name="mail_settings_swipe_action_move_to_description">Pindahkan ke…</string>
-  <!-- Notification settings -->
-  <string name="mail_settings_notifications_title">Notifikasi push</string>
-  <string name="mail_settings_notifications_extended_notifications_title">Notifikasi terperinci</string>
-  <string name="mail_settings_notifications_extended_notifications_summary">Aktifkan fitur ini untuk menampilkan nama pengirim email dalam notifikasi push.</string>
-  <string name="mail_settings_notifications_notifications_settings">Pengaturan notifikasi</string>
-  <string name="mail_settings_notifications_notifications_settings_hint">Tuju pengaturan notifikasi sistem</string>
-  <string name="mail_settings_notifications_update_error">Terdapat kesalahan dalam memperbarui pengaturan</string>
-  <string name="mail_settings_notifications_loading_error">Terdapat kesalahan dalam memuat pengaturan</string>
-  <string name="notifications_on">Aktif</string>
-  <string name="notifications_off">Nonaktif</string>
   <!-- Customize Toolbar -->
   <string name="mail_settings_custom_toolbar_title">Sesuaikan toolbar</string>
   <string name="mail_settings_custom_toolbar_list_view_title">Toolbar daftar</string>

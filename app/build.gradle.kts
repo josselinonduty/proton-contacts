@@ -241,10 +241,8 @@ dependencies {
     implementation(project(":mail-contact"))
     implementation(project(":mail-events"))
     implementation(project(":mail-featureflags"))
-    implementation(project(":mail-label"))
     implementation(project(":mail-settings"))
     implementation(project(":mail-pin-lock"))
-    implementation(project(":mail-crash-record"))
     implementation(project(":mail-session"))
     // Internal telemetry inspection: never part of a prod APK, mirroring the debugMenu source set.
     implementation(project(":uicomponents"))

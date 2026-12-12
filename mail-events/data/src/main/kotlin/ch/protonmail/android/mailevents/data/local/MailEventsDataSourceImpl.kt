@@ -38,7 +38,6 @@ class MailEventsDataSourceImpl @Inject constructor(
 
     private val asidPreferenceKey = stringPreferencesKey(EventsDataStoreProvider.ASID_KEY)
     private val installEventSentKey = booleanPreferencesKey(EventsDataStoreProvider.INSTALL_EVENT_SENT_KEY)
-    private val firstMessageSentKey = booleanPreferencesKey(EventsDataStoreProvider.FIRST_MESSAGE_SENT_EVENT_KEY)
     private val signupEventSentKey = booleanPreferencesKey(EventsDataStoreProvider.SIGNUP_EVENT_SENT_KEY)
     private val lastAppOpenTimestampKey = longPreferencesKey(EventsDataStoreProvider.LAST_APP_OPEN_TIMESTAMP_KEY)
 
@@ -66,13 +65,9 @@ class MailEventsDataSourceImpl @Inject constructor(
 
     override suspend fun hasInstallEventBeenSent(): Boolean = hasEventBeenSent(installEventSentKey)
 
-    override suspend fun hasFirstMessageSentEventBeenSent(): Boolean = hasEventBeenSent(firstMessageSentKey)
-
     override suspend fun hasSignupEventBeenSent(): Boolean = hasEventBeenSent(signupEventSentKey)
 
     override suspend fun markInstallEventSent(): Either<DataError.Local, Unit> = markEventSent(installEventSentKey)
-
-    override suspend fun markSentMessageEventSent(): Either<DataError.Local, Unit> = markEventSent(firstMessageSentKey)
 
     override suspend fun markSignupEventSent(): Either<DataError.Local, Unit> = markEventSent(signupEventSentKey)
 

@@ -49,15 +49,11 @@ class MailSettingsDataStoreProvider @Inject constructor(
     private val Context.mobileFooterDataStore: DataStore<Preferences> by preferencesDataStore(
         name = "mobileFooterPrefDataStore"
     )
-    private val Context.notificationsDataStore: DataStore<Preferences> by preferencesDataStore(
-        name = "notificationsPrefDataStore"
-    )
     val alternativeRoutingDataStore = context.alternativeRoutingDataStore
     val combinedContactsDataStore = context.combinedContactsDataStore
     val themeDataStore = context.themeDataStore
     val preventScreenshotsDataStore = context.preventScreenshotsDataStore
     val backgroundSyncDataStore = context.backgroundSyncDataStore
-    val notificationsDataStore = context.notificationsDataStore
     val addressDisplayInfoDataStore = context.addressDisplayInfoDataStore
     val mobileFooterDataStore = context.mobileFooterDataStore
 }

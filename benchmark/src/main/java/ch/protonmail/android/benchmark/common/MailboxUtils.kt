@@ -36,20 +36,6 @@ fun MacrobenchmarkScope.waitUntilFirstEmailRowShownOnMailboxList() {
 
 
 /**
- * Click on the first row and wait until message details are shown.
- */
-fun MacrobenchmarkScope.clickOnTheFirstEmailRowWaitDetailsShown() {
-
-    val mailboxList = device.findObject(By.res(TestTags.MailboxListTag))
-
-    val firstEmailRow = mailboxList.findObject(By.res(TestTags.FirstMailboxItemRow))
-
-    firstEmailRow.click()
-
-    device.wait(Until.hasObject(By.res(TestTags.MessageBodyNoWebView)), BenchmarkConfig.WaitForMessageDetailsTimeout)
-}
-
-/**
  * Wait until the mailbox list is rendered but emails are not loaded.
  */
 fun MacrobenchmarkScope.waitUntilMailboxShownButEmailsNotLoaded() {

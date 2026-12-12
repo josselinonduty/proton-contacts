@@ -28,12 +28,9 @@ import ch.protonmail.android.mailsettings.data.mapper.toAppDiff
 import ch.protonmail.android.mailsettings.data.mapper.toAppSettings
 import ch.protonmail.android.mailsettings.domain.model.AppSettings
 import ch.protonmail.android.mailsettings.domain.model.AppSettingsDiff
-import ch.protonmail.android.mailsettings.domain.model.SwipeNextPreference
 import ch.protonmail.android.mailsettings.domain.model.Theme
 import ch.protonmail.android.mailsettings.domain.repository.AppLanguageRepository
 import ch.protonmail.android.mailsettings.domain.repository.AppSettingsRepository
-import ch.protonmail.android.mailsettings.domain.repository.MobileSignatureRepository
-import ch.protonmail.android.mailsettings.domain.repository.SwipeNextRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.combine
@@ -41,7 +38,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
-import me.proton.core.domain.entity.UserId
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -49,9 +45,7 @@ class AppSettingsRepository @Inject constructor(
     private val mailSessionRepository: MailSessionRepository,
     private val userSessionRepository: UserSessionRepository,
     private val rustAppSettingsDataSource: RustAppSettingsDataSource,
-    private val appLanguageRepository: AppLanguageRepository,
-    private val swipeNextRepository: SwipeNextRepository,
-    private val mobileSignatureRepository: MobileSignatureRepository
+    private val appLanguageRepository: AppLanguageRepository
 ) : AppSettingsRepository {
 
     private val restartTrigger = MutableSharedFlow<Unit>(replay = 1)
@@ -59,13 +53,11 @@ class AppSettingsRepository @Inject constructor(
     override fun observeAppSettings(): Flow<AppSettings> = restartTrigger.flatMapLatest {
         userSessionRepository.observePrimaryUserId()
             .filterNotNull()
-            .flatMapLatest { userId ->
+            .flatMapLatest {
                 combine(
                     getLatestRustAppSettings(),
-                    appLanguageRepository.observe(),
-                    mobileSignatureRepository.observeMobileSignature(userId),
-                    swipeNextRepository.observeSwipeNext(userId)
-                ) { appSettingsEither, customLanguage, mobileSignature, swipeNext ->
+                    appLanguageRepository.observe()
+                ) { appSettingsEither, customLanguage ->
 
                     appSettingsEither.fold(
                         {
@@ -73,10 +65,7 @@ class AppSettingsRepository @Inject constructor(
                                 Timber.e("Unable to get app settings $it, returning default settings: $this")
                             }
                         },
-                        {
-                            val swipePreference = swipeNext.getOrNull() ?: SwipeNextPreference.NotEnabled
-                            it.toAppSettings(customLanguage, mobileSignature, swipePreference)
-                        }
+                        { it.toAppSettings(customLanguage) }
                     )
                 }
             }
@@ -109,12 +98,6 @@ class AppSettingsRepository @Inject constructor(
 
     override suspend fun updateUseCombineContacts(value: Boolean): Either<DataError, Unit> =
         updateAppSettings(AppSettingsDiff(combineContacts = value))
-
-    override suspend fun updateUseMobileDataForContentSearch(value: Boolean): Either<DataError, Unit> =
-        updateAppSettings(AppSettingsDiff(useMobileDataForContentSearchIndexing = value))
-
-    override suspend fun updateSwipeToNextEmail(userId: UserId, value: Boolean): Either<DataError, Unit> =
-        swipeNextRepository.setSwipeNextEnabled(userId, value)
 
     override suspend fun refreshSettings() {
         restartTrigger.emit(Unit)

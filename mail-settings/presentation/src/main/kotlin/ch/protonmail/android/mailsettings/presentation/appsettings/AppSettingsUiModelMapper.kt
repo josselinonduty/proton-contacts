@@ -25,25 +25,16 @@ import ch.protonmail.android.mailsettings.presentation.R
 
 internal object AppSettingsUiModelMapper {
 
-    fun toUiModel(
-        appSettings: AppSettings,
-        notificationsEnabled: Boolean,
-        appIconDescription: TextUiModel
-    ): AppSettingsUiModel {
+    fun toUiModel(appSettings: AppSettings, appIconDescription: TextUiModel): AppSettingsUiModel {
         return AppSettingsUiModel(
             autoLockEnabled = appSettings.hasAutoLock,
             alternativeRoutingEnabled = appSettings.hasAlternativeRouting,
             customLanguage = appSettings.customAppLanguage,
             theme = appSettings.theme.toTextUiModel(),
             deviceContactsEnabled = appSettings.hasCombinedContactsEnabled,
-            notificationsEnabledStatus = getNotificationStatus(notificationsEnabled),
-            appIconName = appIconDescription,
-            swipeNextEnabled = appSettings.swipeNextPreference.enabled
+            appIconName = appIconDescription
         )
     }
-
-    private fun getNotificationStatus(on: Boolean) =
-        TextUiModel(if (on) R.string.notifications_on else R.string.notifications_off)
 
     private fun Theme.toTextUiModel(): TextUiModel {
         val textRes = when (this) {

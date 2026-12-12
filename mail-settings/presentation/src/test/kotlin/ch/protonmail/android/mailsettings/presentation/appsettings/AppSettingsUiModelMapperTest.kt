@@ -21,7 +21,6 @@ package ch.protonmail.android.mailsettings.presentation.appsettings
 import ch.protonmail.android.mailcommon.presentation.model.TextUiModel
 import ch.protonmail.android.mailpinlock.model.Protection
 import ch.protonmail.android.mailsettings.domain.model.AppSettings
-import ch.protonmail.android.mailsettings.domain.model.SwipeNextPreference
 import ch.protonmail.android.mailsettings.domain.model.Theme
 import ch.protonmail.android.mailsettings.presentation.R
 import ch.protonmail.android.mailsettings.presentation.testdata.AppSettingsTestData
@@ -41,7 +40,6 @@ internal class AppSettingsUiModelMapperTest(
     fun `should map to ui model`() {
         val uiModel = AppSettingsUiModelMapper.toUiModel(
             appSettings = args.appSettings,
-            notificationsEnabled = args.notificationsEnabled,
             appIconDescription = args.appName
         )
         assertEquals(expectedUiModel, uiModel)
@@ -58,9 +56,7 @@ internal class AppSettingsUiModelMapperTest(
             customLanguage = null,
             deviceContactsEnabled = true,
             theme = TextUiModel.TextRes(R.string.mail_settings_system_default),
-            notificationsEnabledStatus = TextUiModel(R.string.notifications_on),
-            appIconName = appIconName,
-            swipeNextEnabled = false
+            appIconName = appIconName
         )
 
         @JvmStatic
@@ -69,97 +65,70 @@ internal class AppSettingsUiModelMapperTest(
             arrayOf(
                 "to app settings with default values",
                 Arguments(
-                    appSettings = baseAppSettings,
-                    notificationsEnabled = true
+                    appSettings = baseAppSettings
                 ),
                 baseUiModel
             ),
             arrayOf(
                 "to app settings with light theme",
                 Arguments(
-                    appSettings = baseAppSettings.copy(theme = Theme.LIGHT),
-                    notificationsEnabled = true
+                    appSettings = baseAppSettings.copy(theme = Theme.LIGHT)
                 ),
                 baseUiModel.copy(theme = TextUiModel.TextRes(R.string.mail_settings_theme_light))
             ),
             arrayOf(
                 "to app settings with dark theme",
                 Arguments(
-                    appSettings = baseAppSettings.copy(theme = Theme.DARK),
-                    notificationsEnabled = true
+                    appSettings = baseAppSettings.copy(theme = Theme.DARK)
                 ),
                 baseUiModel.copy(theme = TextUiModel.TextRes(R.string.mail_settings_theme_dark))
             ),
             arrayOf(
                 "to app settings with custom language",
                 Arguments(
-                    appSettings = baseAppSettings.copy(customAppLanguage = "Custom language"),
-                    notificationsEnabled = true
+                    appSettings = baseAppSettings.copy(customAppLanguage = "Custom language")
                 ),
                 baseUiModel.copy(customLanguage = "Custom language")
             ),
             arrayOf(
                 "to app settings with pin lock enabled",
                 Arguments(
-                    appSettings = baseAppSettings.copy(autolockProtection = Protection.Pin),
-                    notificationsEnabled = true
+                    appSettings = baseAppSettings.copy(autolockProtection = Protection.Pin)
                 ),
                 baseUiModel.copy(autoLockEnabled = true)
             ),
             arrayOf(
                 "to app settings with biometrics lock enabled",
                 Arguments(
-                    appSettings = baseAppSettings.copy(autolockProtection = Protection.Biometrics),
-                    notificationsEnabled = true
+                    appSettings = baseAppSettings.copy(autolockProtection = Protection.Biometrics)
                 ),
                 baseUiModel.copy(autoLockEnabled = true)
             ),
             arrayOf(
                 "to app settings with no lock enabled",
                 Arguments(
-                    appSettings = baseAppSettings,
-                    notificationsEnabled = true
+                    appSettings = baseAppSettings
                 ),
                 baseUiModel.copy(autoLockEnabled = false)
             ),
             arrayOf(
                 "to app settings with alternative routing enabled",
                 Arguments(
-                    appSettings = baseAppSettings.copy(hasAlternativeRouting = true),
-                    notificationsEnabled = true
+                    appSettings = baseAppSettings.copy(hasAlternativeRouting = true)
                 ),
                 baseUiModel.copy(alternativeRoutingEnabled = true)
             ),
             arrayOf(
                 "to app settings with device contacts enabled",
                 Arguments(
-                    appSettings = baseAppSettings.copy(hasCombinedContactsEnabled = true),
-                    notificationsEnabled = true
+                    appSettings = baseAppSettings.copy(hasCombinedContactsEnabled = true)
                 ),
                 baseUiModel.copy(deviceContactsEnabled = true)
-            ),
-            arrayOf(
-                "to app settings with notifications off",
-                Arguments(
-                    appSettings = baseAppSettings,
-                    notificationsEnabled = false
-                ),
-                baseUiModel.copy(notificationsEnabledStatus = TextUiModel(R.string.notifications_off))
-            ),
-
-            arrayOf(
-                "to app settings with swipe pref on",
-                Arguments(
-                    appSettings = baseAppSettings.copy(swipeNextPreference = SwipeNextPreference.Enabled),
-                    notificationsEnabled = true
-                ),
-                baseUiModel.copy(swipeNextEnabled = true)
             )
         )
 
         data class Arguments(
             val appSettings: AppSettings,
-            val notificationsEnabled: Boolean,
             val appName: TextUiModel = appIconName
         )
     }

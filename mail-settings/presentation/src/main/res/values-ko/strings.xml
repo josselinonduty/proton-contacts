@@ -48,7 +48,6 @@
   <string name="mail_settings_combined_contacts_hint">로그인된 모든 계정의 연락처를 사용하여 이메일 주소를 자동 완성하려면 이 기능을 켜십시오.</string>
   <!-- App customization settings-->
   <string name="mail_settings_app_customization_title">앱 사용자화</string>
-  <string name="mail_settings_app_customization_notification">알림</string>
   <string name="mail_settings_app_customization_language">언어</string>
   <string name="mail_settings_app_customization_appearance">외관</string>
   <string name="mail_settings_app_customization_protection">앱 잠금</string>
@@ -109,16 +108,6 @@
   <string name="mail_settings_swipe_action_trash_description">휴지통으로 이동</string>
   <string name="mail_settings_swipe_action_label_as_description">라벨…</string>
   <string name="mail_settings_swipe_action_move_to_description">다음으로 이동…</string>
-  <!-- Notification settings -->
-  <string name="mail_settings_notifications_title">푸시 알림</string>
-  <string name="mail_settings_notifications_extended_notifications_title">확장 알림</string>
-  <string name="mail_settings_notifications_extended_notifications_summary">푸시 알림에서 이메일 발신자를 확인하려면 이 기능을 켜시기 바랍니다.</string>
-  <string name="mail_settings_notifications_notifications_settings">알림 설정</string>
-  <string name="mail_settings_notifications_notifications_settings_hint">시스템 알림 설정으로 이동</string>
-  <string name="mail_settings_notifications_update_error">설정 업데이트 실패</string>
-  <string name="mail_settings_notifications_loading_error">설정 로딩 중 오류 발생</string>
-  <string name="notifications_on">켬</string>
-  <string name="notifications_off">끔</string>
   <!-- Customize Toolbar -->
   <string name="mail_settings_custom_toolbar_title">도구 모음 사용자화</string>
   <string name="mail_settings_custom_toolbar_list_view_title">목록 도구 모음</string>

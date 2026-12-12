@@ -20,10 +20,7 @@ package ch.protonmail.android.mailsettings.presentation.testdata
 
 import ch.protonmail.android.mailpinlock.model.AutoLockInterval
 import ch.protonmail.android.mailpinlock.model.Protection
-import ch.protonmail.android.mailsettings.domain.model.AllowMobileDataForContentSearchIndexing
 import ch.protonmail.android.mailsettings.domain.model.AppSettings
-import ch.protonmail.android.mailsettings.domain.model.MobileSignaturePreference
-import ch.protonmail.android.mailsettings.domain.model.SwipeNextPreference
 import ch.protonmail.android.mailsettings.domain.model.Theme
 
 object AppSettingsTestData {
@@ -34,9 +31,6 @@ object AppSettingsTestData {
         hasAlternativeRouting = true,
         customAppLanguage = null,
         hasCombinedContactsEnabled = true,
-        theme = Theme.SYSTEM_DEFAULT,
-        mobileSignaturePreference = MobileSignaturePreference.Empty,
-        swipeNextPreference = SwipeNextPreference.NotEnabled,
-        useMobileDataForContentSearchIndexing = AllowMobileDataForContentSearchIndexing.Enabled
+        theme = Theme.SYSTEM_DEFAULT
     )
 }

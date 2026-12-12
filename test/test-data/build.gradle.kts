@@ -58,7 +58,6 @@ dependencies {
     implementation(project(":mail-contact"))
     implementation(project(":mail-common"))
     implementation(project(":mail-featureflags"))
-    implementation(project(":mail-label"))
     implementation(project(":mail-session"))
     implementation(project(":shared:core:payment:domain"))
 }

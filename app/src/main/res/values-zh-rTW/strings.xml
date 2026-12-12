@@ -37,7 +37,6 @@
   <string name="mailbox_message_sending_offline">未連線：郵件佇列等候傳送</string>
   <string name="mailbox_message_sending_success">郵件已傳送</string>
   <string name="mailbox_message_sending_error_action">前往草稿</string>
-  <string name="notification_switched_account">已切換至帳號 %s</string>
   <string name="mailbox_message_scheduling">正在排程訊息…</string>
   <string name="mailbox_message_scheduling_offline">離線：訊息已排入佇列以供排程</string>
   <string name="mailbox_message_scheduled_for_sending_success">此郵件將在 %1$s 時送出</string>

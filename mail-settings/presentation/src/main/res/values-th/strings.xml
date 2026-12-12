@@ -48,7 +48,6 @@
   <string name="mail_settings_combined_contacts_hint">เปิดฟีเจอร์นี้เพื่อป้อนที่อยู่อีเมลอัตโนมัติ โดยใช้รายชื่อผู้ติดต่อจากทุกบัญชีที่คุณได้ลงชื่อเข้าใช้ไว้</string>
   <!-- App customization settings-->
   <string name="mail_settings_app_customization_title">การปรับแต่งแอป</string>
-  <string name="mail_settings_app_customization_notification">การแจ้งเตือน</string>
   <string name="mail_settings_app_customization_language">ภาษา</string>
   <string name="mail_settings_app_customization_appearance">การแสดงผล</string>
   <string name="mail_settings_app_customization_protection">การล็อกแอป</string>
@@ -109,16 +108,6 @@
   <string name="mail_settings_swipe_action_trash_description">ย้ายไปยังถังขยะ</string>
   <string name="mail_settings_swipe_action_label_as_description">เพิ่มป้ายกำกับเป็น…</string>
   <string name="mail_settings_swipe_action_move_to_description">ย้ายไปยัง…</string>
-  <!-- Notification settings -->
-  <string name="mail_settings_notifications_title">การแจ้งเตือนแบบพุช</string>
-  <string name="mail_settings_notifications_extended_notifications_title">การแจ้งเตือนแบบขยาย</string>
-  <string name="mail_settings_notifications_extended_notifications_summary">เปิดฟีเจอร์นี้เพื่อแสดงชื่อของผู้ส่งอีเมลในการแจ้งเตือนแบบพุช</string>
-  <string name="mail_settings_notifications_notifications_settings">การตั้งค่าการแจ้งเตือน</string>
-  <string name="mail_settings_notifications_notifications_settings_hint">ไปที่การตั้งค่าการแจ้งเตือนระบบ</string>
-  <string name="mail_settings_notifications_update_error">เกิดข้อผิดพลาดในการอัปเดตการตั้งค่า</string>
-  <string name="mail_settings_notifications_loading_error">เกิดข้อผิดพลาดในการโหลดการตั้งค่า</string>
-  <string name="notifications_on">เปิด</string>
-  <string name="notifications_off">ปิด</string>
   <!-- Customize Toolbar -->
   <string name="mail_settings_custom_toolbar_title">ปรับแต่งแถบเครื่องมือ</string>
   <string name="mail_settings_custom_toolbar_list_view_title">แถบเครื่องมือรายการ</string>

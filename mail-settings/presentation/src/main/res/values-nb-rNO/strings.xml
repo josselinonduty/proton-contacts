@@ -48,7 +48,6 @@
   <string name="mail_settings_combined_contacts_hint">Aktiver denne funksjonen for å autofullføre e-postadresser ved hjelp av kontakter fra alle påloggede kontoer.</string>
   <!-- App customization settings-->
   <string name="mail_settings_app_customization_title">Tilpasning av app</string>
-  <string name="mail_settings_app_customization_notification">Varsler</string>
   <string name="mail_settings_app_customization_language">Språk</string>
   <string name="mail_settings_app_customization_appearance">Utseende</string>
   <string name="mail_settings_app_customization_protection">App-lås</string>
@@ -109,16 +108,6 @@
   <string name="mail_settings_swipe_action_trash_description">Flytt til papirkurven</string>
   <string name="mail_settings_swipe_action_label_as_description">Merk som...</string>
   <string name="mail_settings_swipe_action_move_to_description">Flytt til…</string>
-  <!-- Notification settings -->
-  <string name="mail_settings_notifications_title">Push-varsler</string>
-  <string name="mail_settings_notifications_extended_notifications_title">Utvidede varsler</string>
-  <string name="mail_settings_notifications_extended_notifications_summary">Slå på denne innstillingen for å se avsenderen til e-poster i push-varsler.</string>
-  <string name="mail_settings_notifications_notifications_settings">Innstillinger for varsler</string>
-  <string name="mail_settings_notifications_notifications_settings_hint">Naviger til systemvarslingsinnstillinger</string>
-  <string name="mail_settings_notifications_update_error">Feil under oppdatering av innstillinger</string>
-  <string name="mail_settings_notifications_loading_error">Feil ved lasting av innstillinger</string>
-  <string name="notifications_on">På</string>
-  <string name="notifications_off">Av</string>
   <!-- Customize Toolbar -->
   <string name="mail_settings_custom_toolbar_title">Tilpass verktøylinjer</string>
   <string name="mail_settings_custom_toolbar_list_view_title">Listeverktøylinje</string>

@@ -51,7 +51,6 @@ dependencies {
     implementation(libs.proton.core.mailSettings.domain)
     implementation(libs.proton.core.user.domain)
 
-    implementation(project(":mail-label:domain"))
     implementation(project(":mail-common:domain"))
     implementation(project(":mail-session:domain"))
     implementation(project(":mail-pin-lock:domain"))

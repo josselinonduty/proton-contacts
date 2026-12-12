@@ -30,10 +30,6 @@ interface EventsRepository {
 
     suspend fun markInstallEventSent()
 
-    suspend fun hasSentMessageEventBeenSent(): Boolean
-
-    suspend fun markSentMessageEventSent()
-
     suspend fun hasSignupEventBeenSent(): Boolean
 
     suspend fun markSignupEventSent()

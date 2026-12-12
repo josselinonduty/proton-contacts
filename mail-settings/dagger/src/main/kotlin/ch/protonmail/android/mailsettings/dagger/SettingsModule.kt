@@ -23,42 +23,26 @@ import ch.protonmail.android.mailcommon.domain.repository.AppLocaleRepository
 import ch.protonmail.android.mailsession.domain.repository.EventLoopRepository
 import ch.protonmail.android.mailsession.domain.repository.MailSettingsRefreshRepository
 import ch.protonmail.android.mailsession.domain.usecase.ObservePrimaryUserId
-import ch.protonmail.android.mailsettings.data.InMemoryToolbarActionsRepositoryImpl
 import ch.protonmail.android.mailsettings.data.MailSettingsDataStoreProvider
 import ch.protonmail.android.mailsettings.data.local.AutoAdvanceDataSource
 import ch.protonmail.android.mailsettings.data.local.AutoAdvanceDataSourceImpl
 import ch.protonmail.android.mailsettings.data.local.MailSettingsDataSource
-import ch.protonmail.android.mailsettings.data.local.MobileSignatureDataSource
-import ch.protonmail.android.mailsettings.data.local.MobileSignatureDataSourceImpl
 import ch.protonmail.android.mailsettings.data.local.RustMailSettingsDataSource
-import ch.protonmail.android.mailsettings.data.local.RustToolbarActionSettingsDataSource
-import ch.protonmail.android.mailsettings.data.local.SwipeNextDataSource
-import ch.protonmail.android.mailsettings.data.local.SwipeNextDataSourceImpl
-import ch.protonmail.android.mailsettings.data.local.ToolbarActionSettingsDataSource
 import ch.protonmail.android.mailsettings.data.repository.AppLanguageRepositoryImpl
 import ch.protonmail.android.mailsettings.data.repository.AutoAdvanceRepositoryImpl
 import ch.protonmail.android.mailsettings.data.repository.BackgroundSyncSettingRepositoryImpl
 import ch.protonmail.android.mailsettings.data.repository.CombinedContactsRepositoryImpl
 import ch.protonmail.android.mailsettings.data.repository.LocalStorageDataRepositoryImpl
-import ch.protonmail.android.mailsettings.data.repository.MobileSignatureRepositoryImpl
-import ch.protonmail.android.mailsettings.data.repository.NotificationsSettingsRepositoryImpl
 import ch.protonmail.android.mailsettings.data.repository.PreventScreenshotsRepositoryImpl
 import ch.protonmail.android.mailsettings.data.repository.RustMailSettingsRepository
-import ch.protonmail.android.mailsettings.data.repository.SwipeNextRepositoryImpl
-import ch.protonmail.android.mailsettings.data.repository.ToolbarActionsRepositoryImpl
 import ch.protonmail.android.mailsettings.domain.repository.AppLanguageRepository
 import ch.protonmail.android.mailsettings.domain.repository.AppSettingsRepository
 import ch.protonmail.android.mailsettings.domain.repository.AutoAdvanceRepository
 import ch.protonmail.android.mailsettings.domain.repository.BackgroundSyncSettingRepository
 import ch.protonmail.android.mailsettings.domain.repository.CombinedContactsRepository
-import ch.protonmail.android.mailsettings.domain.repository.InMemoryToolbarActionsRepository
 import ch.protonmail.android.mailsettings.domain.repository.LocalStorageDataRepository
 import ch.protonmail.android.mailsettings.domain.repository.MailSettingsRepository
-import ch.protonmail.android.mailsettings.domain.repository.MobileSignatureRepository
-import ch.protonmail.android.mailsettings.domain.repository.NotificationsSettingsRepository
 import ch.protonmail.android.mailsettings.domain.repository.PreventScreenshotsRepository
-import ch.protonmail.android.mailsettings.domain.repository.SwipeNextRepository
-import ch.protonmail.android.mailsettings.domain.repository.ToolbarActionsRepository
 import ch.protonmail.android.mailsettings.domain.usecase.HandleCloseWebSettings
 import ch.protonmail.android.mailsettings.presentation.settings.theme.ThemeObserverCoroutineScope
 import dagger.Binds
@@ -66,7 +50,6 @@ import dagger.Module
 import dagger.Provides
 import dagger.Reusable
 import dagger.hilt.InstallIn
-import dagger.hilt.android.components.ViewModelComponent
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineScope
@@ -94,12 +77,6 @@ object SettingsModule {
     @Singleton
     fun provideAppLanguageRepository(appLocaleRepository: AppLocaleRepository): AppLanguageRepository =
         AppLanguageRepositoryImpl(appLocaleRepository)
-
-    @Provides
-    @Singleton
-    fun provideNotificationExtendedRepository(
-        dataStoreProvider: MailSettingsDataStoreProvider
-    ): NotificationsSettingsRepository = NotificationsSettingsRepositoryImpl(dataStoreProvider)
 
     @Provides
     @Singleton
@@ -136,14 +113,6 @@ object SettingsModule {
 
         @Binds
         @Reusable
-        fun bindToolbarActionsDataSource(impl: RustToolbarActionSettingsDataSource): ToolbarActionSettingsDataSource
-
-        @Binds
-        @Reusable
-        fun bindToolbarActionsRepository(impl: ToolbarActionsRepositoryImpl): ToolbarActionsRepository
-
-        @Binds
-        @Reusable
         fun bindLocalDataRepository(impl: LocalStorageDataRepositoryImpl): LocalStorageDataRepository
 
         @Binds
@@ -154,32 +123,9 @@ object SettingsModule {
         fun bindAppSettingsRepository(impl: AppSettingsRepositoryImpl): AppSettingsRepository
 
         @Binds
-        fun bindsMobileSignatureDataSource(impl: MobileSignatureDataSourceImpl): MobileSignatureDataSource
-
-        @Binds
-        @Singleton
-        fun bindsMobileSignatureRepository(impl: MobileSignatureRepositoryImpl): MobileSignatureRepository
-
-        @Binds
         fun autoAdvanceDataSource(impl: AutoAdvanceDataSourceImpl): AutoAdvanceDataSource
 
         @Binds
         fun bindsAutoAdvanceRepository(impl: AutoAdvanceRepositoryImpl): AutoAdvanceRepository
-
-        @Binds
-        fun bindsSwipeNextDataSource(impl: SwipeNextDataSourceImpl): SwipeNextDataSource
-
-        @Binds
-        fun bindsSwipeNextRepository(impl: SwipeNextRepositoryImpl): SwipeNextRepository
-    }
-
-    @Module
-    @InstallIn(ViewModelComponent::class)
-    internal interface ViewModelBindings {
-
-        @Binds
-        fun bindInMemoryToolbarPreferenceRepository(
-            implementation: InMemoryToolbarActionsRepositoryImpl
-        ): InMemoryToolbarActionsRepository
     }
 }

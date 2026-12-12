@@ -20,16 +20,10 @@ package ch.protonmail.android.mailsettings.presentation.appsettings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import arrow.core.Either
-import arrow.core.left
-import ch.protonmail.android.mailcommon.domain.model.DataError
-import ch.protonmail.android.mailsession.domain.usecase.ObservePrimaryUserId
 import ch.protonmail.android.mailsettings.domain.repository.AppSettingsRepository
 import ch.protonmail.android.mailsettings.presentation.appsettings.usecase.GetAppIconDescription
-import ch.protonmail.android.mailsettings.presentation.appsettings.usecase.GetNotificationsEnabled
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -38,17 +32,13 @@ import javax.inject.Inject
 @HiltViewModel
 internal class AppSettingsViewModel @Inject constructor(
     val appSettingsRepository: AppSettingsRepository,
-    val getNotificationsEnabled: GetNotificationsEnabled,
-    val getAppIconDescription: GetAppIconDescription,
-    val observePrimaryUserId: ObservePrimaryUserId
+    val getAppIconDescription: GetAppIconDescription
 ) : ViewModel() {
 
     val state = appSettingsRepository.observeAppSettings().map { appSettings ->
-        val notificationsEnabled = getNotificationsEnabled()
         val appIconDescription = getAppIconDescription()
         val uiModel = AppSettingsUiModelMapper.toUiModel(
             appSettings = appSettings,
-            notificationsEnabled = notificationsEnabled,
             appIconDescription = appIconDescription
         )
         AppSettingsState.Data(settings = uiModel)
@@ -64,7 +54,6 @@ internal class AppSettingsViewModel @Inject constructor(
             when (intent) {
                 is ToggleAlternativeRouting -> updateAlternativeRouting(intent.value)
                 is ToggleUseCombinedContacts -> updateUseCombinedContacts(intent.value)
-                is ToggleSwipeToNextEmail -> updateSwipeToNextEmail(intent.value)
             }
         }
     }
@@ -72,11 +61,6 @@ internal class AppSettingsViewModel @Inject constructor(
     private suspend fun updateAlternativeRouting(value: Boolean) = appSettingsRepository.updateAlternativeRouting(value)
     private suspend fun updateUseCombinedContacts(value: Boolean) =
         appSettingsRepository.updateUseCombineContacts(value)
-
-    private suspend fun updateSwipeToNextEmail(value: Boolean): Either<DataError, Unit> {
-        val userId = observePrimaryUserId().firstOrNull() ?: return DataError.Local.NoUserSession.left()
-        return appSettingsRepository.updateSwipeToNextEmail(userId, value)
-    }
 
     companion object {
 

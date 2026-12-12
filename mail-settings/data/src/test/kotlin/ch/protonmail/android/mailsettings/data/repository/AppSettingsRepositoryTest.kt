@@ -28,16 +28,11 @@ import ch.protonmail.android.mailsession.data.repository.MailSessionRepository
 import ch.protonmail.android.mailsession.data.wrapper.MailSessionWrapper
 import ch.protonmail.android.mailsession.domain.repository.UserSessionRepository
 import ch.protonmail.android.mailsettings.data.local.RustAppSettingsDataSource
-import ch.protonmail.android.mailsettings.domain.model.AllowMobileDataForContentSearchIndexing
 import ch.protonmail.android.mailsettings.domain.model.AppLanguage
 import ch.protonmail.android.mailsettings.domain.model.AppSettings
-import ch.protonmail.android.mailsettings.domain.model.MobileSignaturePreference
-import ch.protonmail.android.mailsettings.domain.model.SwipeNextPreference
 import ch.protonmail.android.mailsettings.domain.model.Theme
 import ch.protonmail.android.mailsettings.domain.repository.AppLanguageRepository
 import ch.protonmail.android.mailsettings.domain.repository.AppSettingsRepository
-import ch.protonmail.android.mailsettings.domain.repository.MobileSignatureRepository
-import ch.protonmail.android.mailsettings.domain.repository.SwipeNextRepository
 import ch.protonmail.android.test.utils.rule.LoggingTestRule
 import io.mockk.coEvery
 import io.mockk.every
@@ -79,10 +74,7 @@ internal class AppSettingsRepositoryTest {
         hasAlternativeRouting = true,
         customAppLanguage = AppLanguage.FRENCH.langName,
         hasCombinedContactsEnabled = true,
-        theme = Theme.LIGHT,
-        mobileSignaturePreference = MobileSignaturePreference.Empty,
-        swipeNextPreference = SwipeNextPreference.NotEnabled,
-        useMobileDataForContentSearchIndexing = AllowMobileDataForContentSearchIndexing.NotEnabled
+        theme = Theme.LIGHT
     )
 
     private val userId = UserId("user-123")
@@ -90,15 +82,6 @@ internal class AppSettingsRepositoryTest {
     private val userSessionRepository = mockk<UserSessionRepository> {
         every { observePrimaryUserId() } returns flowOf(userId)
     }
-    private val mobileSignatureRepository = mockk<MobileSignatureRepository> {
-        every { observeMobileSignature(userId) } returns flowOf(MobileSignaturePreference.Empty)
-    }
-
-    private val swipeNextRepository = mockk<SwipeNextRepository> {
-        coEvery { this@mockk.getSwipeNext(userId) } returns SwipeNextPreference.NotEnabled.right()
-        coEvery { this@mockk.observeSwipeNext(userId) } returns flowOf(SwipeNextPreference.NotEnabled.right())
-    }
-
     private val mockMailSessionWrapper = mockk<MailSessionWrapper>()
 
     private val mailSessionRepository = mockk<MailSessionRepository> {
@@ -116,9 +99,7 @@ internal class AppSettingsRepositoryTest {
             mailSessionRepository = mailSessionRepository,
             userSessionRepository = userSessionRepository,
             rustAppSettingsDataSource = appSettingsDataSource,
-            appLanguageRepository = appLanguageRepository,
-            mobileSignatureRepository = mobileSignatureRepository,
-            swipeNextRepository = swipeNextRepository
+            appLanguageRepository = appLanguageRepository
         )
     }
 
@@ -146,21 +127,6 @@ internal class AppSettingsRepositoryTest {
         appSettingsRepository.observeAppSettings().test {
             // Then
             assertEquals(expectedAppSettings.customAppLanguage, awaitItem().customAppLanguage)
-        }
-    }
-
-    @Test
-    fun `returns swipe preference when observed`() = runTest {
-        // Given
-        val expectedSwipeNextPreference = SwipeNextPreference.Enabled
-        coEvery { swipeNextRepository.observeSwipeNext(userId) } returns flowOf(expectedSwipeNextPreference.right())
-        coEvery {
-            appSettingsDataSource.getAppSettings(mockMailSessionWrapper)
-        } returns mockAppSettings.right()
-        // When
-        appSettingsRepository.observeAppSettings().test {
-            // Then
-            assertEquals(expectedSwipeNextPreference, awaitItem().swipeNextPreference)
         }
     }
 
@@ -259,29 +225,6 @@ internal class AppSettingsRepositoryTest {
             assertEquals(expectedInitialAppSettings, awaitItem())
 
             appSettingsRepository.updateAlternativeRouting(expectedUpdatedRouting)
-
-            assertEquals(expectedUpdatedAppSettings, awaitItem())
-        }
-    }
-
-    @Test
-    fun `when useMobileDataForContentSearchIndexing is updated then appSettings observer is also updated`() = runTest {
-        // Given
-        val expectedInitialAppSettings = expectedAppSettings
-        val expectedUpdatedValue = true
-        val expectedUpdatedAppSettings = expectedAppSettings.copy(
-            useMobileDataForContentSearchIndexing = AllowMobileDataForContentSearchIndexing(expectedUpdatedValue)
-        )
-
-        coEvery {
-            appSettingsDataSource.getAppSettings(mockMailSessionWrapper)
-        } returns mockAppSettings.right() andThen
-            mockAppSettings.copy(useMobileDataForContentSearchIndexing = expectedUpdatedValue).right()
-        // When
-        appSettingsRepository.observeAppSettings().test {
-            assertEquals(expectedInitialAppSettings, awaitItem())
-
-            appSettingsRepository.updateUseMobileDataForContentSearch(expectedUpdatedValue)
 
             assertEquals(expectedUpdatedAppSettings, awaitItem())
         }

@@ -31,7 +31,6 @@ import me.proton.core.mailsettings.domain.entity.ShowImage
 import me.proton.core.mailsettings.domain.entity.ShowMoved
 import me.proton.core.mailsettings.domain.entity.SwipeAction
 import me.proton.core.mailsettings.domain.entity.ViewLayout
-import ch.protonmail.android.maillabel.domain.model.ViewMode
 
 @Suppress("TooManyFunctions", "ComplexInterface")
 interface MailSettingsRepository {
@@ -91,11 +90,6 @@ interface MailSettingsRepository {
      * Update [showMoved] for [userId]
      */
     suspend fun updateShowMoved(userId: UserId, showMoved: ShowMoved): MailSettings
-
-    /**
-     * Update [viewMode] for [userId]
-     */
-    suspend fun updateViewMode(userId: UserId, viewMode: ViewMode): MailSettings
 
     /**
      * Update [viewLayout] for [userId]

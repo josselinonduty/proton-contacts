@@ -23,10 +23,7 @@ import ch.protonmail.android.mailpinlock.model.AutoLockBiometricsState
 import ch.protonmail.android.mailpinlock.model.AutoLockInterval
 import ch.protonmail.android.mailpinlock.model.BiometricsSystemState
 import ch.protonmail.android.mailpinlock.model.Protection
-import ch.protonmail.android.mailsettings.domain.model.AllowMobileDataForContentSearchIndexing
 import ch.protonmail.android.mailsettings.domain.model.AppSettings
-import ch.protonmail.android.mailsettings.domain.model.MobileSignaturePreference
-import ch.protonmail.android.mailsettings.domain.model.SwipeNextPreference
 import ch.protonmail.android.mailsettings.domain.model.Theme
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -39,10 +36,7 @@ class AutoLockMapperTest {
         autolockProtection = Protection.Biometrics,
         customAppLanguage = "en",
         hasCombinedContactsEnabled = true,
-        hasAlternativeRouting = false,
-        mobileSignaturePreference = MobileSignaturePreference.Empty,
-        swipeNextPreference = SwipeNextPreference(true),
-        useMobileDataForContentSearchIndexing = AllowMobileDataForContentSearchIndexing.Enabled
+        hasAlternativeRouting = false
     )
 
     private val biometricsSystemState = BiometricsSystemState.BiometricEnrolled

@@ -22,13 +22,10 @@ import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
 import arrow.core.right
 import ch.protonmail.android.mailcommon.presentation.model.TextUiModel
-import ch.protonmail.android.mailsession.domain.usecase.ObservePrimaryUserId
 import ch.protonmail.android.mailsettings.domain.model.AppSettings
-import ch.protonmail.android.mailsettings.domain.model.SwipeNextPreference
 import ch.protonmail.android.mailsettings.domain.repository.AppSettingsRepository
 import ch.protonmail.android.mailsettings.presentation.R
 import ch.protonmail.android.mailsettings.presentation.appsettings.usecase.GetAppIconDescription
-import ch.protonmail.android.mailsettings.presentation.appsettings.usecase.GetNotificationsEnabled
 import ch.protonmail.android.mailsettings.presentation.testdata.AppSettingsTestData
 import ch.protonmail.android.test.utils.rule.MainDispatcherRule
 import io.mockk.coEvery
@@ -36,7 +33,6 @@ import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import me.proton.core.domain.entity.UserId
 import org.junit.Assert.assertEquals
@@ -56,16 +52,8 @@ internal class AppSettingsViewModelTest {
         coEvery { this@mockk.updateUseCombineContacts(any()) } returns Unit.right()
     }
 
-    private val getNotificationsEnabled = mockk<GetNotificationsEnabled> {
-        every { this@mockk.invoke() } returns true
-    }
-
     private val getAppIconDescription = mockk<GetAppIconDescription> {
         every { this@mockk.invoke() } returns TextUiModel("Proton Mail")
-    }
-
-    private val observePrimaryUserId = mockk<ObservePrimaryUserId> {
-        every { this@mockk.invoke() } returns flowOf(userId)
     }
 
     private lateinit var viewModel: AppSettingsViewModel
@@ -74,9 +62,7 @@ internal class AppSettingsViewModelTest {
     fun setUp() {
         viewModel = AppSettingsViewModel(
             appSettingsRepository,
-            getNotificationsEnabled,
-            getAppIconDescription,
-            observePrimaryUserId
+            getAppIconDescription
         )
     }
 
@@ -104,9 +90,7 @@ internal class AppSettingsViewModelTest {
                 customLanguage = null,
                 deviceContactsEnabled = true,
                 theme = TextUiModel.TextRes(R.string.mail_settings_system_default),
-                notificationsEnabledStatus = TextUiModel(R.string.notifications_on),
-                appIconName = TextUiModel.Text("Proton Mail"),
-                swipeNextEnabled = false
+                appIconName = TextUiModel.Text("Proton Mail")
             )
             assertEquals(expected, actual.settings)
         }
@@ -175,28 +159,6 @@ internal class AppSettingsViewModelTest {
 
             val actualUpdatedData = awaitItem() as AppSettingsState.Data
             assertEquals(expectedSecondValue, actualUpdatedData.settings.deviceContactsEnabled)
-        }
-    }
-
-    @Test
-    fun `on new value received for swipe next THEN state is updated`() = runTest {
-        viewModel.state.test {
-            // Given
-            initialStateEmitted()
-
-            // When
-            appSettingsFlow.emit(AppSettingsTestData.appSettings)
-
-            // Then
-            val expectedFirstValue = false
-            val actual = awaitItem() as AppSettingsState.Data
-            assertEquals(expectedFirstValue, actual.settings.swipeNextEnabled)
-
-            val expectedSecondValue = SwipeNextPreference.Enabled
-            appSettingsFlow.emit(AppSettingsTestData.appSettings.copy(swipeNextPreference = expectedSecondValue))
-
-            val actualUpdatedData = awaitItem() as AppSettingsState.Data
-            assertEquals(expectedSecondValue.enabled, actualUpdatedData.settings.swipeNextEnabled)
         }
     }
 

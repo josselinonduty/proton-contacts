@@ -37,7 +37,6 @@ import me.proton.core.mailsettings.domain.entity.ShowImage
 import me.proton.core.mailsettings.domain.entity.ShowMoved
 import me.proton.core.mailsettings.domain.entity.SwipeAction
 import me.proton.core.mailsettings.domain.entity.ViewLayout
-import ch.protonmail.android.maillabel.domain.model.ViewMode
 import timber.log.Timber
 
 @SuppressWarnings("NotImplementedDeclaration", "TooManyFunctions", "ComplexInterface")
@@ -92,11 +91,6 @@ class RustMailSettingsRepository(
 
     override suspend fun updateShowMoved(userId: UserId, showMoved: ShowMoved): MailSettings {
         Timber.e("updateShowMoved function not implemented, rust implementation should come")
-        throw NotImplementedError()
-    }
-
-    override suspend fun updateViewMode(userId: UserId, viewMode: ViewMode): MailSettings {
-        Timber.e("updateViewMode function not implemented, rust implementation should come")
         throw NotImplementedError()
     }
 

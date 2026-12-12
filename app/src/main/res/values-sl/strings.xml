@@ -37,7 +37,6 @@
   <string name="mailbox_message_sending_offline">Ni povezave: sporočilo je uvrščeno v pošiljanje</string>
   <string name="mailbox_message_sending_success">Sporočilo poslano</string>
   <string name="mailbox_message_sending_error_action">Pojdi v mapo Osnutki</string>
-  <string name="notification_switched_account">Preklopili ste na račun %s</string>
   <string name="mailbox_message_scheduling">Načrtovanje sporočila …</string>
   <string name="mailbox_message_scheduling_offline">Ni povezave: sporočilo čaka na načrtovanje</string>
   <string name="mailbox_message_scheduled_for_sending_success">To sporočilo bo poslano %1$s</string>

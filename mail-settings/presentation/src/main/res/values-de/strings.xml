@@ -48,7 +48,6 @@
   <string name="mail_settings_combined_contacts_hint">Aktiviere diese Funktion, um E-Mail-Adressen aus Kontakten von all deinen angemeldeten Konten automatisch zu vervollständigen.</string>
   <!-- App customization settings-->
   <string name="mail_settings_app_customization_title">App-Anpassungen</string>
-  <string name="mail_settings_app_customization_notification">Benachrichtigungen</string>
   <string name="mail_settings_app_customization_language">Sprache</string>
   <string name="mail_settings_app_customization_appearance">Erscheinungsbild</string>
   <string name="mail_settings_app_customization_protection">App-Sperre</string>
@@ -109,16 +108,6 @@
   <string name="mail_settings_swipe_action_trash_description">In den Papierkorb verschieben</string>
   <string name="mail_settings_swipe_action_label_as_description">Kategorisieren als…</string>
   <string name="mail_settings_swipe_action_move_to_description">Verschieben nach…</string>
-  <!-- Notification settings -->
-  <string name="mail_settings_notifications_title">Push-Benachrichtigungen</string>
-  <string name="mail_settings_notifications_extended_notifications_title">Erweiterte Benachrichtigungen</string>
-  <string name="mail_settings_notifications_extended_notifications_summary">Aktiviere diese Funktion, um den Absender der E-Mails in den Push-Benachrichtigungen anzuzeigen.</string>
-  <string name="mail_settings_notifications_notifications_settings">Benachrichtigungseinstellungen</string>
-  <string name="mail_settings_notifications_notifications_settings_hint">Gehe zu den System Benachrichtigungseinstellungen</string>
-  <string name="mail_settings_notifications_update_error">Fehler beim Aktualisieren der Einstellungen.</string>
-  <string name="mail_settings_notifications_loading_error">Fehler beim Laden der Einstellungen.</string>
-  <string name="notifications_on">Ein</string>
-  <string name="notifications_off">Aus</string>
   <!-- Customize Toolbar -->
   <string name="mail_settings_custom_toolbar_title">Symbolleisten anpassen</string>
   <string name="mail_settings_custom_toolbar_list_view_title">Symbolleiste der Nachrichtenliste</string>

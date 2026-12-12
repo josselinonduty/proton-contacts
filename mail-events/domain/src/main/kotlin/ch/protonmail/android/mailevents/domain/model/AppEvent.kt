@@ -47,7 +47,6 @@ sealed interface AppEvent {
 
     data object OnboardingCompleted : AppEvent
 
-    data object MessageSent : AppEvent
 
     data object SubscriptionPaywallShown : AppEvent
 

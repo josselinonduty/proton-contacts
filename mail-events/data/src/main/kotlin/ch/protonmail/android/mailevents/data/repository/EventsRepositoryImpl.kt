@@ -71,13 +71,6 @@ class EventsRepositoryImpl @Inject constructor(
         mailEventsDataSource.markInstallEventSent()
     }
 
-    override suspend fun hasSentMessageEventBeenSent(): Boolean =
-        mailEventsDataSource.hasFirstMessageSentEventBeenSent()
-
-    override suspend fun markSentMessageEventSent() {
-        mailEventsDataSource.markSentMessageEventSent()
-    }
-
     override suspend fun hasSignupEventBeenSent(): Boolean = mailEventsDataSource.hasSignupEventBeenSent()
 
     override suspend fun markSignupEventSent() {

@@ -48,7 +48,6 @@
   <string name="mail_settings_combined_contacts_hint">この機能を有効にすると、ログイン済みアカウントの連絡先のメールアドレスの自動補完を利用することができます。</string>
   <!-- App customization settings-->
   <string name="mail_settings_app_customization_title">アプリのカスタマイズ</string>
-  <string name="mail_settings_app_customization_notification">通知</string>
   <string name="mail_settings_app_customization_language">言語</string>
   <string name="mail_settings_app_customization_appearance">外観</string>
   <string name="mail_settings_app_customization_protection">アプリロック</string>
@@ -109,16 +108,6 @@
   <string name="mail_settings_swipe_action_trash_description">ごみ箱に移動</string>
   <string name="mail_settings_swipe_action_label_as_description">ラベルを付ける…</string>
   <string name="mail_settings_swipe_action_move_to_description">移動…</string>
-  <!-- Notification settings -->
-  <string name="mail_settings_notifications_title">プッシュ通知</string>
-  <string name="mail_settings_notifications_extended_notifications_title">拡張通知</string>
-  <string name="mail_settings_notifications_extended_notifications_summary">この機能を有効にすると、プッシュ通知にメールの送信者が表示されます。</string>
-  <string name="mail_settings_notifications_notifications_settings">通知設定</string>
-  <string name="mail_settings_notifications_notifications_settings_hint">システムの通知設定に移動します</string>
-  <string name="mail_settings_notifications_update_error">設定更新エラー</string>
-  <string name="mail_settings_notifications_loading_error">設定の読み込みエラー</string>
-  <string name="notifications_on">オン</string>
-  <string name="notifications_off">オフ</string>
   <!-- Customize Toolbar -->
   <string name="mail_settings_custom_toolbar_title">ツールバーを編集</string>
   <string name="mail_settings_custom_toolbar_list_view_title">ツールバーリスト</string>

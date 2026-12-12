@@ -27,10 +27,7 @@ data class AppSettings(
     val hasAlternativeRouting: Boolean,
     val customAppLanguage: String?,
     val hasCombinedContactsEnabled: Boolean,
-    val theme: Theme,
-    val mobileSignaturePreference: MobileSignaturePreference,
-    val swipeNextPreference: SwipeNextPreference,
-    val useMobileDataForContentSearchIndexing: AllowMobileDataForContentSearchIndexing
+    val theme: Theme
 ) {
     val hasAutoLock = autolockProtection != Protection.None
 
@@ -47,10 +44,7 @@ data class AppSettings(
             DEFAULT_HAS_ALTERNATIVE_ROUTING,
             DEFAULT_CUSTOM_LANGUAGE,
             DEFAULT_HAS_DEVICE_CONTACTS_ENABLED,
-            DEFAULT_THEME,
-            MobileSignaturePreference.Empty,
-            SwipeNextPreference.NotEnabled,
-            AllowMobileDataForContentSearchIndexing.Enabled
+            DEFAULT_THEME
         )
     }
 }

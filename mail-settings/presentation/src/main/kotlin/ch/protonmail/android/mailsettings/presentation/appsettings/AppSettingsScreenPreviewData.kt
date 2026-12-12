@@ -30,9 +30,7 @@ internal object AppSettingsScreenPreviewData {
             customLanguage = null,
             deviceContactsEnabled = false,
             theme = TextUiModel.TextRes(R.string.mail_settings_system_default),
-            notificationsEnabledStatus = TextUiModel("On"),
-            appIconName = TextUiModel.Text("Default"),
-            swipeNextEnabled = false
+            appIconName = TextUiModel.Text("Default")
         )
     )
 

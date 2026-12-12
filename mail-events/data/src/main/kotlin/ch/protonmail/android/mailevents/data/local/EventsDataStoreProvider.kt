@@ -38,7 +38,6 @@ class EventsDataStoreProvider @Inject constructor(
 
         const val ASID_KEY = "asid"
         const val INSTALL_EVENT_SENT_KEY = "installEventSent"
-        const val FIRST_MESSAGE_SENT_EVENT_KEY = "firstMessageSentEvent"
         const val SIGNUP_EVENT_SENT_KEY = "signupEventSent"
         const val LAST_APP_OPEN_TIMESTAMP_KEY = "lastAppOpenTimestamp"
     }

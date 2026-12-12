@@ -19,7 +19,6 @@
 package ch.protonmail.android.mailsettings.presentation.settings.appicon
 
 import android.content.Context
-import androidx.core.app.NotificationManagerCompat
 import ch.protonmail.android.mailsettings.presentation.settings.appicon.model.AppIconData
 import ch.protonmail.android.mailsettings.presentation.settings.appicon.model.activityAliasName
 import ch.protonmail.android.mailsettings.presentation.settings.appicon.usecase.CreateLaunchIntent
@@ -39,9 +38,6 @@ internal class AppIconManager @Inject constructor(
     private val currentIconState by lazy { MutableStateFlow(getCurrentIconData()) }
 
     fun setNewAppIcon(desiredAppIcon: AppIconData) {
-        // Dismiss all notifications
-        NotificationManagerCompat.from(context).cancelAll()
-
         val activityAliasPrefix = activityAliasPrefix()
 
         // Disable current icon

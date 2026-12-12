@@ -70,8 +70,6 @@ import uniffi.mail_uniffi.MimeType
 import uniffi.mail_uniffi.MimeTypeCategory
 import uniffi.mail_uniffi.MobileAction
 import uniffi.mail_uniffi.MobileSettings
-import uniffi.mail_uniffi.MobileSignature
-import uniffi.mail_uniffi.MobileSignatureStatus
 import uniffi.mail_uniffi.NonDefaultWeekStart
 import uniffi.mail_uniffi.PartialDate
 import uniffi.mail_uniffi.PgpScheme
@@ -257,8 +255,6 @@ typealias LocalRsvpProgress = RsvpProgress
 typealias LocalRsvpAttendance = RsvpAttendance
 typealias LocalRsvpUnanswerableReason = RsvpUnanswerableReason
 typealias LocalRsvpAnswer = RsvpAnswer
-typealias LocalMobileSignatureStatus = MobileSignatureStatus
-typealias LocalMobileSignature = MobileSignature
 typealias LocalHiddenMessagesBanner = HiddenMessagesBanner
 typealias LocalAttachmentDataError = AttachmentDataError
 typealias LocalAttachmentDataErrorProxyFailed = AttachmentDataError.ProxyFailed

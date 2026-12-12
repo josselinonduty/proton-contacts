@@ -48,7 +48,6 @@
   <string name="mail_settings_combined_contacts_hint">Включите эту функцию для автозаполнения адресов электронной почты из контактов всех ваших авторизованных аккаунтов.</string>
   <!-- App customization settings-->
   <string name="mail_settings_app_customization_title">Персонализация приложения</string>
-  <string name="mail_settings_app_customization_notification">Уведомления</string>
   <string name="mail_settings_app_customization_language">Язык</string>
   <string name="mail_settings_app_customization_appearance">Внешний вид</string>
   <string name="mail_settings_app_customization_protection">Блокировка приложения</string>
@@ -109,16 +108,6 @@
   <string name="mail_settings_swipe_action_trash_description">Переместить в Корзину</string>
   <string name="mail_settings_swipe_action_label_as_description">Отметить как…</string>
   <string name="mail_settings_swipe_action_move_to_description">Переместить в…</string>
-  <!-- Notification settings -->
-  <string name="mail_settings_notifications_title">Push-уведомления</string>
-  <string name="mail_settings_notifications_extended_notifications_title">Расширенные уведомления</string>
-  <string name="mail_settings_notifications_extended_notifications_summary">Включите эту функцию, чтобы видеть отправителя писем в push-уведомлениях.</string>
-  <string name="mail_settings_notifications_notifications_settings">Настройки уведомлений</string>
-  <string name="mail_settings_notifications_notifications_settings_hint">Перейти к настройкам системных оповещений</string>
-  <string name="mail_settings_notifications_update_error">Ошибка сохранения настроек</string>
-  <string name="mail_settings_notifications_loading_error">Ошибка загрузки настроек</string>
-  <string name="notifications_on">Вкл.</string>
-  <string name="notifications_off">Выкл.</string>
   <!-- Customize Toolbar -->
   <string name="mail_settings_custom_toolbar_title">Настроить панели инструментов</string>
   <string name="mail_settings_custom_toolbar_list_view_title">Панель инструментов списка</string>

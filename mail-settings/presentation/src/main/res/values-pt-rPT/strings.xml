@@ -48,7 +48,6 @@
   <string name="mail_settings_combined_contacts_hint">Ative esta funcionalidade para preencher automaticamente endereços de e-mail utilizando contactos de todas as suas contas ligadas.</string>
   <!-- App customization settings-->
   <string name="mail_settings_app_customization_title">Personalizações da aplicação</string>
-  <string name="mail_settings_app_customization_notification">Notificações</string>
   <string name="mail_settings_app_customization_language">Idioma</string>
   <string name="mail_settings_app_customization_appearance">Aspeto</string>
   <string name="mail_settings_app_customization_protection">Bloqueio da aplicação</string>
@@ -109,16 +108,6 @@
   <string name="mail_settings_swipe_action_trash_description">Mover para o lixo</string>
   <string name="mail_settings_swipe_action_label_as_description">Etiquetar como…</string>
   <string name="mail_settings_swipe_action_move_to_description">Mover para…</string>
-  <!-- Notification settings -->
-  <string name="mail_settings_notifications_title">Notificações push</string>
-  <string name="mail_settings_notifications_extended_notifications_title">Notificações estendidas</string>
-  <string name="mail_settings_notifications_extended_notifications_summary">Ative esta funcionalidade para ver o remetente dos e-mails nas notificações push.</string>
-  <string name="mail_settings_notifications_notifications_settings">Definições das notificações</string>
-  <string name="mail_settings_notifications_notifications_settings_hint">Navegue até ao sistema de definições de notificação</string>
-  <string name="mail_settings_notifications_update_error">Erro ao atualizar as definições</string>
-  <string name="mail_settings_notifications_loading_error">Erro ao carregar as definições</string>
-  <string name="notifications_on">Ligado</string>
-  <string name="notifications_off">Desligado</string>
   <!-- Customize Toolbar -->
   <string name="mail_settings_custom_toolbar_title">Personalizar as barras de ferramentas</string>
   <string name="mail_settings_custom_toolbar_list_view_title">Barra de ferramentas da lista</string>

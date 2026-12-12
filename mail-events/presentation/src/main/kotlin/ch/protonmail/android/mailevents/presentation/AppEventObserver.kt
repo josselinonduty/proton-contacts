@@ -21,7 +21,6 @@ package ch.protonmail.android.mailevents.presentation
 import ch.protonmail.android.mailevents.domain.AppEventBroadcaster
 import ch.protonmail.android.mailevents.domain.model.AppEvent
 import ch.protonmail.android.mailevents.domain.repository.EventsRepository
-import ch.protonmail.android.mailevents.domain.usecase.TrackFirstMessageSentEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -31,7 +30,6 @@ import javax.inject.Singleton
 @Singleton
 class AppEventObserver @Inject constructor(
     private val broadcaster: AppEventBroadcaster,
-    private val trackFirstMessageSentEvent: TrackFirstMessageSentEvent,
     private val eventsRepository: EventsRepository
 ) {
 
@@ -39,12 +37,6 @@ class AppEventObserver @Inject constructor(
         scope.launch {
             broadcaster.events.collect { event ->
                 when (event) {
-                    is AppEvent.MessageSent -> {
-                        trackFirstMessageSentEvent().onLeft { error ->
-                            Timber.d("Failed to track first message sent event: $error")
-                        }
-                    }
-
                     is AppEvent.SubscriptionPaywallShown,
                     is AppEvent.SubscriptionOnboardingShown -> {
                         eventsRepository.sendEvent(event).onLeft { error ->

@@ -36,8 +36,7 @@ internal fun DangerZoneScreen(
         actions = DangerZoneScreen.Actions(
             onBackClick = onBackClick,
             onNativeCrash = { viewModel.nativeCrashApp() },
-            onCrash = { viewModel.crashApp() },
-            onWebViewCrash = { viewModel.crashWebViewLike() }
+            onCrash = { viewModel.crashApp() }
         )
     )
 }
@@ -64,13 +63,6 @@ private fun DangerZoneScreen(modifier: Modifier = Modifier, actions: DangerZoneS
                 tint = ProtonTheme.colors.notificationError,
                 onClick = actions.onCrash
             )
-            DebugMenuRow(
-                icon = R.drawable.ic_proton_window_image,
-                title = R.string.app_debug_screen_danger_crash_webview_title,
-                description = R.string.app_debug_screen_danger_crash_webview_description,
-                tint = ProtonTheme.colors.notificationError,
-                onClick = actions.onWebViewCrash
-            )
         }
     }
 }
@@ -80,8 +72,7 @@ object DangerZoneScreen {
     data class Actions(
         val onBackClick: () -> Unit,
         val onCrash: () -> Unit,
-        val onNativeCrash: () -> Unit,
-        val onWebViewCrash: () -> Unit
+        val onNativeCrash: () -> Unit
     ) {
 
         companion object {
@@ -89,8 +80,7 @@ object DangerZoneScreen {
             val Empty = Actions(
                 onBackClick = {},
                 onCrash = {},
-                onNativeCrash = {},
-                onWebViewCrash = {}
+                onNativeCrash = {}
             )
         }
     }

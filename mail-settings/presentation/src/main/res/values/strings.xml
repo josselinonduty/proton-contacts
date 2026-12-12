@@ -49,7 +49,6 @@
 
     <!-- App customization settings-->
     <string name="mail_settings_app_customization_title">App customization</string>
-    <string name="mail_settings_app_customization_notification">Notifications</string>
     <string name="mail_settings_app_customization_language">Language</string>
     <string name="mail_settings_app_customization_appearance">Appearance</string>
     <string name="mail_settings_app_customization_protection">App lock</string>
@@ -115,16 +114,6 @@
     <string name="mail_settings_swipe_action_label_as_description">Label as…</string>
     <string name="mail_settings_swipe_action_move_to_description">Move to…</string>
 
-    <!-- Notification settings -->
-    <string name="mail_settings_notifications_title">Push notifications</string>
-    <string name="mail_settings_notifications_extended_notifications_title">Extended notifications</string>
-    <string name="mail_settings_notifications_extended_notifications_summary">Turn this feature on to see the sender of the emails in the push notifications.</string>
-    <string name="mail_settings_notifications_notifications_settings">Notifications settings</string>
-    <string name="mail_settings_notifications_notifications_settings_hint">Navigate to system notification settings</string>
-    <string name="mail_settings_notifications_update_error">Error updating settings</string>
-    <string name="mail_settings_notifications_loading_error">Error loading settings</string>
-    <string name="notifications_on">On</string>
-    <string name="notifications_off">Off</string>
 
     <!-- Customize Toolbar -->
     <string name="mail_settings_custom_toolbar_title">Customize toolbars</string>

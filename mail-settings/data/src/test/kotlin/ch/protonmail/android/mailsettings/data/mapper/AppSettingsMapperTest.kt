@@ -19,9 +19,6 @@
 package ch.protonmail.android.mailsettings.data.mapper
 
 import ch.protonmail.android.mailsettings.domain.model.AppLanguage
-import ch.protonmail.android.mailsettings.domain.model.AppSettingsDiff
-import ch.protonmail.android.mailsettings.domain.model.MobileSignaturePreference
-import ch.protonmail.android.mailsettings.domain.model.SwipeNextPreference
 import ch.protonmail.android.mailsettings.domain.model.Theme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -55,21 +52,19 @@ internal class AppSettingsMapperTest {
     fun `when map LocalAppSettings then App Theme is mapped`() {
         assertEquals(
             Theme.DARK,
-            localAppSettings.toAppSettings(
-                null, MobileSignaturePreference.Empty, SwipeNextPreference.NotEnabled
-            ).theme
+            localAppSettings.toAppSettings(null).theme
         )
         assertEquals(
             Theme.LIGHT,
             localAppSettings.copy(appearance = AppAppearance.LIGHT_MODE)
-                .toAppSettings(null, MobileSignaturePreference.Empty, SwipeNextPreference.NotEnabled)
+                .toAppSettings(null)
                 .theme
         )
 
         assertEquals(
             Theme.SYSTEM_DEFAULT,
             localAppSettings.copy(appearance = AppAppearance.SYSTEM)
-                .toAppSettings(null, MobileSignaturePreference.Empty, SwipeNextPreference.NotEnabled)
+                .toAppSettings(null)
                 .theme
         )
     }
@@ -78,18 +73,18 @@ internal class AppSettingsMapperTest {
     fun `when map LocalAppSettings then AutoLock is mapped`() {
         assertTrue(
             localAppSettings.copy(protection = AppProtection.PIN)
-                .toAppSettings(null, MobileSignaturePreference.Empty, SwipeNextPreference.NotEnabled)
+                .toAppSettings(null)
                 .hasAutoLock
         )
 
         assertTrue(
             localAppSettings.copy(protection = AppProtection.BIOMETRICS)
-                .toAppSettings(null, MobileSignaturePreference.Empty, SwipeNextPreference.NotEnabled)
+                .toAppSettings(null)
                 .hasAutoLock
         )
         assertFalse(
             localAppSettings.copy(protection = AppProtection.NONE)
-                .toAppSettings(null, MobileSignaturePreference.Empty, SwipeNextPreference.NotEnabled)
+                .toAppSettings(null)
                 .hasAutoLock
         )
     }
@@ -98,7 +93,7 @@ internal class AppSettingsMapperTest {
     fun `when map LocalAppSettings AND no language set then language is null`() {
         assertNull(
             localAppSettings
-                .toAppSettings(null, MobileSignaturePreference.Empty, SwipeNextPreference.NotEnabled)
+                .toAppSettings(null)
                 .customAppLanguage
         )
     }
@@ -109,39 +104,9 @@ internal class AppSettingsMapperTest {
             "Français",
             localAppSettings
                 .toAppSettings(
-                    customLanguage = AppLanguage.FRENCH,
-                    mobileSignature = MobileSignaturePreference.Empty,
-                    swipeNext = SwipeNextPreference.NotEnabled
+                    customLanguage = AppLanguage.FRENCH
                 )
                 .customAppLanguage
-        )
-    }
-
-    @Test
-    fun `when map LocalAppSettings then useMobileDataForContentSearchIndexing is mapped`() {
-        assertFalse(
-            localAppSettings
-                .toAppSettings(null, MobileSignaturePreference.Empty, SwipeNextPreference.NotEnabled)
-                .useMobileDataForContentSearchIndexing
-                .enabled
-        )
-        assertTrue(
-            localAppSettings.copy(useMobileDataForContentSearchIndexing = true)
-                .toAppSettings(null, MobileSignaturePreference.Empty, SwipeNextPreference.NotEnabled)
-                .useMobileDataForContentSearchIndexing
-                .enabled
-        )
-    }
-
-    @Test
-    fun `when map AppSettingsDiff then useMobileDataForContentSearchIndexing is mapped`() {
-        assertEquals(
-            true,
-            AppSettingsDiff(useMobileDataForContentSearchIndexing = true).toAppDiff()
-                .useMobileDataForContentSearchIndexing
-        )
-        assertNull(
-            AppSettingsDiff().toAppDiff().useMobileDataForContentSearchIndexing
         )
     }
 }

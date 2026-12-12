@@ -27,10 +27,7 @@ interface MailEventsDataSource {
 
     suspend fun hasInstallEventBeenSent(): Boolean
 
-    suspend fun hasFirstMessageSentEventBeenSent(): Boolean
-
     suspend fun markInstallEventSent(): Either<DataError.Local, Unit>
-    suspend fun markSentMessageEventSent(): Either<DataError.Local, Unit>
 
     suspend fun hasSignupEventBeenSent(): Boolean
     suspend fun markSignupEventSent(): Either<DataError.Local, Unit>

@@ -37,7 +37,6 @@
   <string name="mailbox_message_sending_offline">Nessuna connessione a Internet. Invio del messaggio sospeso.</string>
   <string name="mailbox_message_sending_success">Messaggio inviato</string>
   <string name="mailbox_message_sending_error_action">Vai alle bozze</string>
-  <string name="notification_switched_account">Passato all\'account %s</string>
   <string name="mailbox_message_scheduling">Programmazione dell\'invio in corso</string>
   <string name="mailbox_message_scheduling_offline">Nessuna connessione a Internet. Programmazione dell\'invio sospesa.</string>
   <string name="mailbox_message_scheduled_for_sending_success">Questo messaggio verrà inviato il %1$s.</string>

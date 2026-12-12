@@ -41,9 +41,7 @@ import ch.protonmail.android.mailfeatureflags.domain.annotation.IsNpsEnabledInAp
 import ch.protonmail.android.mailfeatureflags.domain.annotation.IsNpsUserTargeted
 import ch.protonmail.android.mailfeatureflags.domain.annotation.IsOnboardingUpsellEnabled
 import ch.protonmail.android.mailfeatureflags.domain.annotation.IsPlusToUnlimitedUpsellEnabled
-import ch.protonmail.android.mailfeatureflags.domain.annotation.IsPushProcessingWithoutWorkerEnabled
 import ch.protonmail.android.mailfeatureflags.domain.annotation.IsRateOnUpsellEnabled
-import ch.protonmail.android.mailfeatureflags.domain.annotation.IsRegisterDeviceTokenWithWorkerEnabled
 import ch.protonmail.android.mailfeatureflags.domain.annotation.IsRestrictMessageWebViewHeightEnabled
 import ch.protonmail.android.mailfeatureflags.domain.annotation.IsSdkUpgradesPurchaseEnabled
 import ch.protonmail.android.mailfeatureflags.domain.annotation.IsSdkUpgradesReadEnabled
@@ -87,9 +85,7 @@ import ch.protonmail.android.mailfeatureflags.domain.model.OnboardingUpsellExper
 import ch.protonmail.android.mailfeatureflags.domain.model.OnboardingUpsellingEnabled
 import ch.protonmail.android.mailfeatureflags.domain.model.PlusToUnlimitedUpsellExperiment
 import ch.protonmail.android.mailfeatureflags.domain.model.PlusToUnlimitedUpsellOptOut
-import ch.protonmail.android.mailfeatureflags.domain.model.PushProcessingWithoutWorker
 import ch.protonmail.android.mailfeatureflags.domain.model.RateOnUpsellEnabled
-import ch.protonmail.android.mailfeatureflags.domain.model.RegisterDeviceTokenWithWorker
 import ch.protonmail.android.mailfeatureflags.domain.model.RestrictMessageWebViewHeight
 import ch.protonmail.android.mailfeatureflags.domain.model.SdkUpgradesPurchaseEnabled
 import ch.protonmail.android.mailfeatureflags.domain.model.SdkUpgradesReadEnabled
@@ -392,28 +388,6 @@ object FeatureFlagsModule {
     @IntoSet
     @Singleton
     fun provideCategoryViewEnabledDef(): FeatureFlagDefinition = CategoryView
-
-    @Provides
-    @Singleton
-    @IsPushProcessingWithoutWorkerEnabled
-    fun providePushProcessingWithoutWorker(factory: BooleanFeatureFlagFactory) =
-        factory.create(PushProcessingWithoutWorker.key, false)
-
-    @Provides
-    @IntoSet
-    @Singleton
-    fun providePushProcessingWithoutWorkerDef(): FeatureFlagDefinition = PushProcessingWithoutWorker
-
-    @Provides
-    @Singleton
-    @IsRegisterDeviceTokenWithWorkerEnabled
-    fun provideRegisterDeviceTokenWithWorker(factory: BooleanFeatureFlagFactory) =
-        factory.create(RegisterDeviceTokenWithWorker.key, false)
-
-    @Provides
-    @IntoSet
-    @Singleton
-    fun provideRegisterDeviceTokenWithWorkerDef(): FeatureFlagDefinition = RegisterDeviceTokenWithWorker
 
     @Provides
     @Singleton

@@ -25,12 +25,9 @@ import ch.protonmail.android.mailpinlock.model.AutoLockInterval
 import ch.protonmail.android.mailpinlock.model.Protection
 import ch.protonmail.android.mailsettings.data.mapper.LocalMapperThemeConstants.defaultThemeFallback
 import ch.protonmail.android.mailsettings.data.mapper.LocalMapperThemeConstants.themeAppearanceLookup
-import ch.protonmail.android.mailsettings.domain.model.AllowMobileDataForContentSearchIndexing
 import ch.protonmail.android.mailsettings.domain.model.AppLanguage
 import ch.protonmail.android.mailsettings.domain.model.AppSettings
 import ch.protonmail.android.mailsettings.domain.model.AppSettingsDiff
-import ch.protonmail.android.mailsettings.domain.model.MobileSignaturePreference
-import ch.protonmail.android.mailsettings.domain.model.SwipeNextPreference
 import ch.protonmail.android.mailsettings.domain.model.Theme
 import timber.log.Timber
 import uniffi.mail_uniffi.AppAppearance
@@ -58,7 +55,7 @@ fun AppSettingsDiff.toAppDiff(): LocalAppSettingsDiff {
         useCombineContacts = combineContacts,
         useAlternativeRouting = alternativeRouting,
         appearance = theme?.let { setTheme(it) },
-        useMobileDataForContentSearchIndexing = useMobileDataForContentSearchIndexing
+        useMobileDataForContentSearchIndexing = null
     )
 }
 
@@ -87,21 +84,12 @@ fun LocalProtection.toProtection() = when (this) {
     AppProtection.PIN -> Protection.Pin
 }
 
-fun LocalAppSettings.toAppSettings(
-    customLanguage: AppLanguage? = null,
-    mobileSignature: MobileSignaturePreference,
-    swipeNext: SwipeNextPreference
-) = AppSettings(
+fun LocalAppSettings.toAppSettings(customLanguage: AppLanguage? = null) = AppSettings(
     autolockProtection = protection.toProtection(),
     autolockInterval = autoLock.toAutoLockInterval(),
     hasAlternativeRouting = useAlternativeRouting,
     theme = appearance.toTheme(),
     customAppLanguage = customLanguage?.langName,
-    hasCombinedContactsEnabled = useCombineContacts,
-    mobileSignaturePreference = mobileSignature,
-    swipeNextPreference = swipeNext,
-    useMobileDataForContentSearchIndexing = AllowMobileDataForContentSearchIndexing(
-        useMobileDataForContentSearchIndexing
-    )
+    hasCombinedContactsEnabled = useCombineContacts
 )
 

@@ -48,7 +48,6 @@
   <string name="mail_settings_combined_contacts_hint">Schakel deze functie in om e-mailadressen automatisch aan te vullen met behulp van contacten van al uw ingelogde accounts.</string>
   <!-- App customization settings-->
   <string name="mail_settings_app_customization_title">App aanpassing</string>
-  <string name="mail_settings_app_customization_notification">Meldingen</string>
   <string name="mail_settings_app_customization_language">Taal</string>
   <string name="mail_settings_app_customization_appearance">Uiterlijk</string>
   <string name="mail_settings_app_customization_protection">Appvergrendeling</string>
@@ -109,16 +108,6 @@
   <string name="mail_settings_swipe_action_trash_description">Naar prullenbak verplaatsen</string>
   <string name="mail_settings_swipe_action_label_as_description">Label als…</string>
   <string name="mail_settings_swipe_action_move_to_description">Verplaats naar…</string>
-  <!-- Notification settings -->
-  <string name="mail_settings_notifications_title">Pushmeldingen</string>
-  <string name="mail_settings_notifications_extended_notifications_title">Uitgebreide meldingen</string>
-  <string name="mail_settings_notifications_extended_notifications_summary">Schakel deze functie in om de afzender\nvan de e-mails in de pushmeldingen te zien.</string>
-  <string name="mail_settings_notifications_notifications_settings">Meldingsinstellingen</string>
-  <string name="mail_settings_notifications_notifications_settings_hint">Navigeer naar de instellingen over systeemmeldingen</string>
-  <string name="mail_settings_notifications_update_error">Fout bij het bijwerken van instellingen</string>
-  <string name="mail_settings_notifications_loading_error">Fout bij het laden van instellingen</string>
-  <string name="notifications_on">Aan</string>
-  <string name="notifications_off">Uit</string>
   <!-- Customize Toolbar -->
   <string name="mail_settings_custom_toolbar_title">Werkbalken aanpassen</string>
   <string name="mail_settings_custom_toolbar_list_view_title">Lijstwerkbalk</string>

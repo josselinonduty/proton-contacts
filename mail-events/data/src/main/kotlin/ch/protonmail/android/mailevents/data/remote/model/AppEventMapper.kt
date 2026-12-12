@@ -29,7 +29,6 @@ fun AppEvent.toPayload(metadata: EventMetadata): EventPayload = when (this) {
     is AppEvent.AppOpen -> metadata.toOpenPayload(this)
     is AppEvent.AccountCreated -> metadata.toSignupPayload(this)
     is AppEvent.Subscription -> metadata.toSubscriptionPayload(this)
-    is AppEvent.MessageSent -> metadata.toFeatureUsagePayload(ACTION_SENT_MESSAGE)
     is AppEvent.OnboardingCompleted -> metadata.toFeatureUsagePayload(ACTION_ONBOARDING_COMPLETED)
     is AppEvent.OfferReceived -> metadata.toFeatureUsagePayload("${ACTION_OFFER_RECEIVED}_${this.offerId}")
     is AppEvent.OfferClicked -> metadata.toFeatureUsagePayload("${ACTION_OFFER_CLICKED}_${this.offerId}")
@@ -93,7 +92,6 @@ private fun EventMetadata.toOptOutPayload() = EventPayload.OptOut(
     metadata = toPayloadMetadata()
 )
 
-private const val ACTION_SENT_MESSAGE = "first_message_sent"
 private const val ACTION_ONBOARDING_COMPLETED = "onboarding_completed"
 private const val ACTION_OFFER_RECEIVED = "offer_received"
 private const val ACTION_OFFER_CLICKED = "offer_clicked"

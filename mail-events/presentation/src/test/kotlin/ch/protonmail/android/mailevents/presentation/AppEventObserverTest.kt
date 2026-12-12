@@ -22,7 +22,6 @@ import arrow.core.right
 import ch.protonmail.android.mailevents.domain.AppEventBroadcaster
 import ch.protonmail.android.mailevents.domain.model.AppEvent
 import ch.protonmail.android.mailevents.domain.repository.EventsRepository
-import ch.protonmail.android.mailevents.domain.usecase.TrackFirstMessageSentEvent
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -39,27 +38,12 @@ internal class AppEventObserverTest {
     private val broadcaster = mockk<AppEventBroadcaster> {
         coEvery { events } returns broadcastFlow
     }
-    private val trackFirstMessageSentEvent = mockk<TrackFirstMessageSentEvent>()
     private val eventsRepository = mockk<EventsRepository>()
 
     private val observer = AppEventObserver(
         broadcaster = broadcaster,
-        trackFirstMessageSentEvent = trackFirstMessageSentEvent,
         eventsRepository = eventsRepository
     )
-
-    @Test
-    fun `should track first message sent event when MessageSent is emitted`() = runTest(testDispatcher) {
-        // Given
-        coEvery { trackFirstMessageSentEvent() } returns Unit.right()
-        observer.start(backgroundScope)
-
-        // When
-        broadcastFlow.emit(AppEvent.MessageSent)
-
-        // Then
-        coVerify(exactly = 1) { trackFirstMessageSentEvent() }
-    }
 
     @Test
     fun `should send event when SubscriptionPaywallShown is emitted`() = runTest(testDispatcher) {
