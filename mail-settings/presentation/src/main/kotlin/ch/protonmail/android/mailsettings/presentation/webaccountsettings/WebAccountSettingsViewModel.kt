@@ -29,7 +29,6 @@ import ch.protonmail.android.mailsettings.presentation.websettings.WebSettingsSt
 import ch.protonmail.android.mailsettings.presentation.websettings.model.WebSettingsAction
 import ch.protonmail.android.mailsettings.presentation.websettings.model.WebSettingsOperation
 import ch.protonmail.android.mailsettings.presentation.websettings.toAccountSettingsUrl
-import ch.protonmail.android.mailupselling.presentation.model.UpsellingVisibility
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -67,7 +66,6 @@ class WebAccountSettingsViewModel @Inject constructor(
                     WebSettingsState.Data(
                         webSettingsUrl = webSettingsConfig.toAccountSettingsUrl(fork.selector.value, theme),
                         theme = theme,
-                        upsellingVisibility = UpsellingVisibility.Hidden, // Upselling flow not available here.
                         sessionId = fork.sessionId.value
                     )
                 },

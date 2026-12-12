@@ -22,7 +22,6 @@ import arrow.core.Either
 import ch.protonmail.android.mailcommon.domain.model.DataError
 import ch.protonmail.android.mailcontact.data.local.RustContactDataSource
 import ch.protonmail.android.mailcontact.data.mapper.toLocalContactId
-import ch.protonmail.android.mailcontact.domain.model.ContactCard
 import ch.protonmail.android.mailcontact.domain.model.ContactDetailCard
 import ch.protonmail.android.mailcontact.domain.model.ContactId
 import ch.protonmail.android.mailcontact.domain.model.ContactMetadata
@@ -51,20 +50,8 @@ class ContactRepositoryImpl @Inject constructor(
         refresh: Boolean
     ): Flow<Either<GetContactError, List<ContactMetadata>>> = localContactDataSource.observeAllContacts(userId)
 
-    override suspend fun createContact(userId: UserId, contactCards: List<ContactCard>) {
-        TODO("Not yet implemented")
-    }
-
     override suspend fun deleteContact(userId: UserId, contactId: ContactId): Either<DataError, Unit> =
         localContactDataSource.deleteContact(userId, contactId.toLocalContactId())
-
-    override suspend fun updateContact(
-        userId: UserId,
-        contactId: ContactId,
-        contactCards: List<ContactCard>
-    ) {
-        TODO("Not yet implemented")
-    }
 
     override suspend fun getContactSuggestions(
         userId: UserId,

@@ -1,36 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<!--
-  ~ Copyright (c) 2025 Proton Technologies AG
-  ~ This file is part of Proton Technologies AG and Proton Mail.
-  ~
-  ~ Proton Mail is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
-  ~
-  ~ Proton Mail is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-  ~ GNU General Public License for more details.
-  ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Mail. If not, see <https://www.gnu.org/licenses/>.
-  -->
-
+<!-- Generated: Proton Contacts icon. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group
-        android:scaleX="0.70"
-        android:scaleY="0.70"
-        android:pivotX="54.0"
-        android:pivotY="54.0">
-        <path
-            android:fillColor="#000000"
-            android:fillType="evenOdd"
-            android:pathData="M73.81,32.35L73.81,32.35L55.76,47.34C54.82,48.12 53.45,48.12 52.51,47.34L28.45,27.36C25.11,24.59 20.04,26.96 20.04,31.31L20.04,72.2C20.04,77.88 24.69,82.02 30.06,82.02L78.21,82.02C83.74,82.02 88.22,77.53 88.22,72L88.22,31.31C88.22,26.97 83.16,24.59 79.81,27.36L79.81,27.36L73.81,32.35ZM57.58,50.63L57.57,50.63L57.55,50.65C55.27,52.13 52.25,51.99 50.12,50.21L26.07,30.24C25.16,29.48 23.78,30.13 23.78,31.31L23.78,41.61L23.78,41.61L42.36,57.24C44.47,59 47.56,58.95 49.62,57.13L57.55,50.65C57.56,50.65 57.57,50.64 57.58,50.63ZM71.48,78.28V39.15L82.2,30.24C83.11,29.48 84.49,30.13 84.49,31.31L84.49,72C84.49,75.47 81.67,78.28 78.21,78.28L71.48,78.28Z" />
+    <group android:translateX="-5.124" android:translateY="1.584" android:scaleX="0.78" android:scaleY="0.78">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M60.60,54.20 A9.4,9.4 0 1,1 79.40,54.20 A9.4,9.4 0 1,1 60.60,54.20 Z M83.10,61.60 A6.3,6.3 0 1,1 95.70,61.60 A6.3,6.3 0 1,1 83.10,61.60 Z M49.80,82.50 L49.85,81.49 L50.21,79.54 L50.51,78.59 L51.37,76.78 L51.91,75.91 L53.22,74.28 L53.97,73.52 L55.66,72.11 L57.58,70.86 L58.62,70.31 L60.84,69.35 L62.01,68.96 L64.48,68.33 L65.77,68.10 L68.43,67.83 L69.80,67.80 L71.17,67.83 L73.83,68.10 L75.12,68.33 L77.59,68.96 L78.76,69.35 L80.98,70.31 L82.02,70.86 L83.94,72.11 L85.63,73.52 L86.38,74.28 L87.69,75.91 L88.23,76.78 L89.09,78.59 L89.39,79.54 L89.75,81.49 L89.80,83.10 L89.73,84.33 L89.54,85.44 L89.21,86.41 L88.76,87.26 L88.17,87.97 L87.46,88.56 L86.61,89.01 L85.64,89.34 L84.53,89.53 L83.30,89.60 L56.30,89.60 L55.06,89.53 L53.96,89.34 L52.98,89.01 L52.14,88.56 L51.42,87.97 L50.84,87.26 L50.38,86.41 L50.06,85.44 L49.86,84.33 Z M97.80,84.60 L99.24,84.44 L99.84,84.24 L100.36,83.96 L100.80,83.60 L101.16,83.16 L101.44,82.64 L101.64,82.04 L101.76,81.36 L101.80,80.20 L101.77,79.56 L101.54,78.31 L101.10,77.11 L100.80,76.54 L100.07,75.46 L99.15,74.46 L97.49,73.14 L96.20,72.41 L94.79,71.79 L92.48,71.14 L90.82,70.89 L89.10,70.80 L87.21,70.91 L88.66,72.33 L90.10,74.13 L90.89,75.39 L91.85,77.42 L92.32,78.86 L92.73,81.08 L92.80,83.10 L92.72,84.60 Z"/>
     </group>
 </vector>

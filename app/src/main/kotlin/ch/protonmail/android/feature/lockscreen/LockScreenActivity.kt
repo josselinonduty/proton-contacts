@@ -30,7 +30,6 @@ import ch.protonmail.android.mailcommon.presentation.AutoLockUnlockSignal
 import ch.protonmail.android.mailpinlock.domain.AutoLockCheckPendingState
 import ch.protonmail.android.mailpinlock.domain.AutoLockRepository
 import ch.protonmail.android.mailsettings.presentation.settings.appicon.usecase.CreateLaunchIntent
-import ch.protonmail.android.navigation.deeplinks.NotificationsDeepLinkHandler
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -50,9 +49,6 @@ internal class LockScreenActivity : AppCompatActivity() {
 
     @Inject
     lateinit var createLaunchIntent: CreateLaunchIntent
-
-    @Inject
-    lateinit var deepLinkHandler: NotificationsDeepLinkHandler
 
     @Inject
     lateinit var lockScreenState: LockScreenState
@@ -77,15 +73,12 @@ internal class LockScreenActivity : AppCompatActivity() {
     }
 
     private fun initializeLockState() {
-        deepLinkHandler.setLocked()
         lockScreenState.setActive(true)
     }
 
     private fun observeUnlockSignal() {
         lifecycleScope.launch {
             autoLockUnlockSignal.unlockSignal.collect {
-                deepLinkHandler.setUnlocked()
-
                 if (shouldLaunchMainActivity()) {
                     autoLockCheckPendingState.skipNextAutoLockCheck()
                     launchMainActivity()
@@ -116,7 +109,7 @@ internal class LockScreenActivity : AppCompatActivity() {
         }
     }
 
-    private fun shouldLaunchMainActivity() = isTaskRoot || deepLinkHandler.hasPending()
+    private fun shouldLaunchMainActivity() = isTaskRoot
 
     private fun launchMainActivity() {
         createLaunchIntent()?.apply {

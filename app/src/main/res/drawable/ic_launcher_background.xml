@@ -1,29 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<!--
-  ~ Copyright (c) 2025 Proton Technologies AG
-  ~ This file is part of Proton Technologies AG and Proton Mail.
-  ~
-  ~ Proton Mail is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
-  ~
-  ~ Proton Mail is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-  ~ GNU General Public License for more details.
-  ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Mail. If not, see <https://www.gnu.org/licenses/>.
-  -->
-
+<!-- Generated: Proton Contacts icon. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="@color/white"
-        android:pathData="M0,0h108v108h-108z" />
+    <group android:translateX="1.500" android:translateY="1.500" android:scaleX="0.75" android:scaleY="0.75">
+        <path android:pathData="M-60,-60 H200 V200 H-60 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="25" android:endX="0" android:endY="115">
+                    <item android:offset="0" android:color="#FFFFB341"/>
+                    <item android:offset="1" android:color="#FFEE7C3E"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M-60,-60 H40 V200 H-60 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="25" android:endX="0" android:endY="115">
+                    <item android:offset="0" android:color="#FFED8640"/>
+                    <item android:offset="1" android:color="#FFD05E37"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
 </vector>

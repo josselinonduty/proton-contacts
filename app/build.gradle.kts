@@ -21,7 +21,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
-    id("com.google.gms.google-services")
     kotlin("android")
     kotlin("kapt")
     id("com.google.devtools.ksp")
@@ -64,6 +63,8 @@ android {
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
 
         setApiEnvironment(host = "proton.me", apiPrefix = "mail-api")
+        // Android account type used to sync contacts into the device address book.
+        resValue("string", "account_type", AppConfiguration.applicationId.get())
 
         buildConfigField("String", "SENTRY_DSN", sentryDSN.toBuildConfigValue())
         buildConfigField("String", "ACCOUNT_SENTRY_DSN", accountSentryDSN.toBuildConfigValue())
@@ -128,6 +129,7 @@ android {
     productFlavors {
         create("dev") {
             applicationIdSuffix = ".dev"
+            resValue("string", "account_type", AppConfiguration.applicationId.get() + ".dev")
             versionNameSuffix = "-dev+$gitHash"
             buildConfigField("Boolean", "USE_DEFAULT_PINS", "false")
             buildConfigField("Boolean", "DISABLE_SCREEN_SECURITY", "false")
@@ -139,6 +141,7 @@ android {
         }
         create("alpha") {
             applicationIdSuffix = ".alpha"
+            resValue("string", "account_type", AppConfiguration.applicationId.get() + ".alpha")
             versionNameSuffix = "-alpha+$gitHash"
             buildConfigField("Boolean", "USE_DEFAULT_PINS", "true")
             // Allow login/auth screens to be visible over screen mirroring on remote test devices.
@@ -233,43 +236,17 @@ dependencies {
     implementation(libs.bundles.module.legacyCore)
     implementation(libs.java.jna) { artifact { type = "aar" } }
 
-    implementation(project(":mail-attachments"))
-    implementation(project(":mail-tracking-protection"))
     implementation(project(":mail-bugreport"))
-    implementation(project(":mail-byoe"))
     implementation(project(":mail-common"))
-    implementation(project(":mail-composer"))
     implementation(project(":mail-contact"))
-    implementation(project(":mail-content-search"))
-    implementation(project(":mail-nps:dagger"))
-    implementation(project(":mail-nps:domain"))
-    implementation(project(":mail-nps:presentation"))
-    implementation(project(":mail-conversation"))
-    implementation(project(":mail-detail"))
     implementation(project(":mail-events"))
     implementation(project(":mail-featureflags"))
     implementation(project(":mail-label"))
-    implementation(project(":mail-category-view:dagger"))
-    implementation(project(":mail-category-view:domain"))
-    implementation(project(":mail-category-view:presentation"))
-    implementation(project(":mail-mailbox"))
-    implementation(project(":mail-message"))
-    implementation(project(":mail-notifications"))
-    implementation(project(":mail-pagination"))
     implementation(project(":mail-settings"))
     implementation(project(":mail-pin-lock"))
-    implementation(project(":mail-onboarding"))
     implementation(project(":mail-crash-record"))
-    implementation(project(":mail-sidebar"))
     implementation(project(":mail-session"))
-    implementation(project(":mail-spotlight"))
-    implementation(project(":mail-legacy-migration"))
-    implementation(project(":mail-upselling"))
-    implementation(project(":mail-snooze"))
-    implementation(project(":mail-padlocks"))
-    implementation(project(":mail-telemetry"))
     // Internal telemetry inspection: never part of a prod APK, mirroring the debugMenu source set.
-    debugMenuFlavors.forEach { flavor -> add("${flavor}Implementation", project(":mail-telemetry:debug")) }
     implementation(project(":uicomponents"))
     implementation(project(":design-system"))
     implementation(project(":presentation-compose"))

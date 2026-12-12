@@ -73,16 +73,22 @@ class ContactDetailsUiModelMapper @Inject constructor(
 
     private fun toQuickActionUiModels(fields: List<ContactField>) = listOf(
         QuickActionUiModel(
-            quickActionType = QuickActionType.Message,
-            icon = R.drawable.ic_proton_pen_square,
-            label = R.string.contact_details_quick_action_message,
-            isEnabled = fields.hasEmailAddresses()
-        ),
-        QuickActionUiModel(
             quickActionType = QuickActionType.Call,
             icon = R.drawable.ic_proton_phone,
             label = R.string.contact_details_quick_action_call,
             isEnabled = fields.hasTelephoneNumbers()
+        ),
+        QuickActionUiModel(
+            quickActionType = QuickActionType.Sms,
+            icon = R.drawable.ic_proton_speech_bubble,
+            label = R.string.contact_details_quick_action_sms,
+            isEnabled = fields.hasTelephoneNumbers()
+        ),
+        QuickActionUiModel(
+            quickActionType = QuickActionType.Message,
+            icon = R.drawable.ic_proton_envelope,
+            label = R.string.contact_details_quick_action_email,
+            isEnabled = fields.hasEmailAddresses()
         ),
         QuickActionUiModel(
             quickActionType = QuickActionType.Share,

@@ -73,18 +73,12 @@ dependencies {
 
     implementation(libs.proton.core.mailSettings.domain)
 
-    implementation(project(":mail-byoe:domain"))
-    implementation(project(":mail-content-search:domain"))
     implementation(project(":mail-common:domain"))
     implementation(project(":mail-common:presentation"))
     implementation(project(":mail-featureflags:domain"))
-    implementation(project(":mail-notifications"))
     implementation(project(":mail-settings:domain"))
     implementation(project(":mail-session:domain"))
-    implementation(project(":mail-spotlight:domain"))
     implementation(project(":mail-session:presentation"))
-    implementation(project(":mail-upselling:domain"))
-    implementation(project(":mail-upselling:presentation"))
 
     implementation(project(":shared:core:device-migration:presentation"))
 

@@ -36,5 +36,4 @@ dependencies {
     api(project(":mail-label:dagger"))
     api(project(":mail-label:data"))
     api(project(":mail-label:domain"))
-    api(project(":mail-label:presentation"))
 }

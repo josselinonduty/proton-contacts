@@ -18,8 +18,9 @@
 
 package ch.protonmail.android.mailsettings.presentation.settings.appicon
 
-import ch.protonmail.android.mailcommon.domain.AppInformation
-import ch.protonmail.android.mailnotifications.domain.proxy.NotificationManagerCompatProxy
+import android.content.Context
+import androidx.core.app.NotificationManagerCompat
+import dagger.hilt.android.qualifiers.ApplicationContext
 import ch.protonmail.android.mailsettings.presentation.settings.appicon.model.AppIconData
 import ch.protonmail.android.mailsettings.presentation.settings.appicon.model.activityAliasName
 import ch.protonmail.android.mailsettings.presentation.settings.appicon.usecase.CreateLaunchIntent
@@ -30,16 +31,15 @@ import javax.inject.Singleton
 @Singleton
 internal class AppIconManager @Inject constructor(
     private val activityAliasProxy: ActivityAliasProxy,
-    private val appInformation: AppInformation,
-    private val createLaunchIntent: CreateLaunchIntent,
-    private val notificationManagerCompatProxy: NotificationManagerCompatProxy
+    @ApplicationContext private val context: Context,
+    private val createLaunchIntent: CreateLaunchIntent
 ) {
 
     private val currentIconState by lazy { MutableStateFlow(getCurrentIconData()) }
 
     fun setNewAppIcon(desiredAppIcon: AppIconData) {
         // Dismiss all notifications
-        notificationManagerCompatProxy.dismissAllNotifications()
+        NotificationManagerCompat.from(context).cancelAll()
 
         val activityAliasPrefix = activityAliasPrefix()
 
@@ -64,9 +64,6 @@ internal class AppIconManager @Inject constructor(
 
     fun getAvailableIcons(): List<AppIconData> = AppIconData.ALL_ICONS
 
-    private fun activityAliasPrefix() = when (appInformation.appBuildFlavor) {
-        "dev" -> "ch.protonmail.android.dev"
-        "alpha" -> "ch.protonmail.android.alpha"
-        else -> "ch.protonmail.android"
-    }
+    // Activity aliases are declared as "${applicationId}.<Name>" in the manifest.
+    private fun activityAliasPrefix() = context.packageName
 }

@@ -18,6 +18,7 @@
 
 package ch.protonmail.android.navigation
 
+import ch.protonmail.android.design.compose.component.ProtonCenteredProgress
 import android.widget.Toast
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -29,8 +30,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ch.protonmail.android.MainActivity
 import ch.protonmail.android.R
 import ch.protonmail.android.api.AccountWelcomeProvider
-import ch.protonmail.android.design.compose.component.ProtonCenteredProgress
-import ch.protonmail.android.legacymigration.presentation.MigrationLoadingScreen
 import ch.protonmail.android.mailcommon.presentation.ConsumableLaunchedEffect
 import ch.protonmail.android.navigation.model.LauncherState
 import me.proton.core.domain.entity.UserId
@@ -91,7 +90,7 @@ fun Launcher(
         LauncherState.StepNeeded -> ProtonCenteredProgress(Modifier.fillMaxSize())
 
         LauncherState.MigrationInProgress,
-        LauncherState.ProcessingAfterMigration -> MigrationLoadingScreen()
+        LauncherState.ProcessingAfterMigration -> ProtonCenteredProgress()
     }
 }
 

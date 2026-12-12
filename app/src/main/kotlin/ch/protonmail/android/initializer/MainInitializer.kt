@@ -24,7 +24,7 @@ import androidx.startup.Initializer
 import ch.protonmail.android.BuildConfig
 import ch.protonmail.android.initializer.background.BackgroundExecutionInitializer
 import ch.protonmail.android.initializer.strictmode.StrictModeInitializer
-import ch.protonmail.android.legacymigration.domain.initializer.LegacyAppCleanupInitializer
+import ch.protonmail.android.feature.devicecontacts.DeviceContactsSyncInitializer
 import me.proton.android.core.humanverification.presentation.ChallengeInitializer
 
 class MainInitializer : Initializer<Unit> {
@@ -40,15 +40,12 @@ class MainInitializer : Initializer<Unit> {
         StrictModeInitializer::class.java,
         ThemeObserverInitializer::class.java,
         AutoLockInitializer::class.java,
-        NotificationInitializer::class.java,
-        NotificationHandlersInitializer::class.java,
         ChallengeInitializer::class.java,
         BackgroundExecutionInitializer::class.java,
         RustNetworkObserverInitializer::class.java,
         WebViewCrashExceptionHandlerInitializer::class.java,
         EventsStartupInitializer::class.java,
-        ComposerStagingCleanupInitializer::class.java,
-        ContentSearchSignOutInitializer::class.java
+        DeviceContactsSyncInitializer::class.java
     )
 
     companion object {
@@ -63,9 +60,6 @@ class MainInitializer : Initializer<Unit> {
                 initializeComponent(PaymentsInitializer::class.java)
 
                 initializeComponent(WorkManagerInitializer::class.java)
-
-                // Cleanup legacy app data if needed
-                initializeComponent(LegacyAppCleanupInitializer::class.java)
 
                 initializeComponent(MainInitializer::class.java)
             }

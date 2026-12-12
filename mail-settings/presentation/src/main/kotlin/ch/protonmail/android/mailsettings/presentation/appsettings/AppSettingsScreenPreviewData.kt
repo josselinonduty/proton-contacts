@@ -38,15 +38,8 @@ internal object AppSettingsScreenPreviewData {
 
     val Actions = AppSettingsScreen.Actions(
         onThemeClick = {},
-        onPushNotificationsClick = {},
         onAutoLockClick = {},
         onAppLanguageClick = {},
-        onSwipeToNextEmailClick = {},
-        onSwipeActionsClick = {},
-        onNavigateToUpselling = { _, _ -> },
-        onNavigateToSignatureSettings = {},
-        onCustomizeToolbarClick = {},
-        onEmailCategoriesClick = {},
         onViewApplicationLogsClick = {},
         onAppIconSettingsClick = {},
         onBackClick = {}

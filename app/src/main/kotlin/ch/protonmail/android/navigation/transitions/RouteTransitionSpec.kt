@@ -88,54 +88,6 @@ data class RouteTransitionSpec(
 
         val ComposerFromDrafts = ForwardBack
 
-        val Mailbox = Default.copy(
-            exit = {
-                whenTargetRoute { route ->
-                    when (route) {
-                        Destination.Screen.Conversation.route -> {
-                            RouteTransitions.pushExitToLeft()
-                        }
-
-                        else -> {
-                            RouteTransitions.defaultExitTransition()
-                        }
-                    }
-                }
-            },
-            popEnter = {
-                whenInitialRoute { route ->
-                    when (route) {
-                        Destination.Screen.Conversation.route -> {
-                            RouteTransitions.popEnterFromRight()
-                        }
-
-                        else -> {
-                            RouteTransitions.defaultPopEnterTransition()
-                        }
-                    }
-                }
-            }
-        )
-
-        val Conversation = Default.copy(
-            enter = {
-
-                if (initialState.destination.route == Destination.Screen.Mailbox.route) {
-                    RouteTransitions.pushEnterFromRight()
-                } else {
-                    RouteTransitions.defaultEnterTransition()
-                }
-            },
-            popExit = {
-
-                if (targetState.destination.route == Destination.Screen.Mailbox.route) {
-                    RouteTransitions.popExitToRight()
-                } else {
-                    RouteTransitions.defaultPopExitTransition()
-                }
-            }
-        )
-
         val Contacts = Default.copy(
             exit = {
                 whenTargetRoute { route ->
@@ -209,11 +161,7 @@ data class RouteTransitionSpec(
                     when (route) {
                         Destination.Screen.AccountSettings.route,
                         Destination.Screen.AppSettings.route,
-                        Destination.Screen.EmailSettings.route,
-                        Destination.Screen.FolderAndLabelSettings.route,
-                        Destination.Screen.SpamFilterSettings.route,
-                        Destination.Screen.PrivacyAndSecuritySettings.route,
-                        Destination.Screen.SignatureSettingsMenu.route -> {
+                        Destination.Screen.PrivacyAndSecuritySettings.route -> {
                             RouteTransitions.popEnterFromRight()
                         }
 
@@ -238,23 +186,6 @@ data class RouteTransitionSpec(
                     RouteTransitions.popExitToRight()
                 } else {
                     RouteTransitions.defaultPopExitTransition()
-                }
-            }
-        )
-
-        val SignatureSettingsMenu = SettingsSubScreen.copy(
-            popEnter = {
-                whenInitialRoute { route ->
-                    when (route) {
-                        Destination.Screen.MobileSignatureSettings.route,
-                        Destination.Screen.EmailSignatureSettings.route -> {
-                            RouteTransitions.popEnterFromRight()
-                        }
-
-                        else -> {
-                            RouteTransitions.defaultPopEnterTransition()
-                        }
-                    }
                 }
             }
         )

@@ -20,7 +20,6 @@ package ch.protonmail.android.mailcontact.domain.repository
 
 import arrow.core.Either
 import ch.protonmail.android.mailcommon.domain.model.DataError
-import ch.protonmail.android.mailcontact.domain.model.ContactCard
 import ch.protonmail.android.mailcontact.domain.model.ContactDetailCard
 import ch.protonmail.android.mailcontact.domain.model.ContactId
 import ch.protonmail.android.mailcontact.domain.model.ContactMetadata
@@ -47,23 +46,9 @@ interface ContactRepository {
     ): Flow<Either<GetContactError, List<ContactMetadata>>>
 
     /**
-     * Create a [Contact] for [userId], using [contactCards].
-     */
-    suspend fun createContact(userId: UserId, contactCards: List<ContactCard>)
-
-    /**
      * Delete contact from [userId] by [contactId].
      */
     suspend fun deleteContact(userId: UserId, contactId: ContactId): Either<DataError, Unit>
-
-    /**
-     * Update contact from [userId], by [contactId], using [contactCards].
-     */
-    suspend fun updateContact(
-        userId: UserId,
-        contactId: ContactId,
-        contactCards: List<ContactCard>
-    )
 
     suspend fun getContactSuggestions(
         userId: UserId,

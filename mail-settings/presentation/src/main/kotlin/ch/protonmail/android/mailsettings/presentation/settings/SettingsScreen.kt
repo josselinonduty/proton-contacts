@@ -49,7 +49,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ch.protonmail.android.design.compose.component.ProtonCenteredProgress
 import ch.protonmail.android.design.compose.component.ProtonMainSettingsItem
@@ -66,8 +65,6 @@ import ch.protonmail.android.mailsettings.presentation.R
 import ch.protonmail.android.mailsettings.presentation.R.string
 import ch.protonmail.android.mailsettings.presentation.settings.SettingsState.Data
 import ch.protonmail.android.mailsettings.presentation.settings.SettingsState.Loading
-import ch.protonmail.android.mailupselling.presentation.ui.screen.MonthlyToYearlyUpsellItem
-import ch.protonmail.android.mailupselling.presentation.ui.screen.PlusToUnlimitedUpsellItem
 import me.proton.android.core.devicemigration.presentation.origin.settings.SignInOnTargetDeviceItem
 import me.proton.core.domain.entity.UserId
 
@@ -90,18 +87,8 @@ fun MainSettingsScreen(
 
             actions.onBackClick()
         },
-        onConnectGmailClick = {
-            settingsViewModel.onConnectGmailClicked()
-            actions.onConnectGmailClick()
-        }
     )
     val settingsState = settingsViewModel.state.collectAsStateWithLifecycle(Loading).value
-
-    val isConnectGmailVisible = (settingsState as? Data)?.isConnectGmailVisible == true
-    LifecycleResumeEffect(isConnectGmailVisible) {
-        if (isConnectGmailVisible) settingsViewModel.onConnectGmailShown()
-        onPauseOrDispose {}
-    }
 
     when (settingsState) {
         is Data -> MainSettingsScreen(
@@ -150,12 +137,6 @@ fun MainSettingsScreen(
                 onAccountStorageClicked = actions.onAccountStorageClicked
             )
 
-            Spacer(modifier = Modifier.height(ProtonDimens.Spacing.Medium))
-
-            PlusToUnlimitedUpsellItem(onClick = actions.onPlusToUnlimitedUpsellClick)
-
-            MonthlyToYearlyUpsellItem(onClick = actions.onMonthlyToYearlyUpsellClick)
-
             MainSettingsHeader(titleRes = string.mail_settings_preferences)
 
             Card(
@@ -169,39 +150,12 @@ fun MainSettingsScreen(
             ) {
 
                 Column {
-                    if (state.isConnectGmailVisible) {
-                        ProtonMainSettingsItem(
-                            name = stringResource(id = string.mail_settings_connect_gmail),
-                            badge = { NewBadge() },
-                            iconRes = R.drawable.ic_proton_link,
-                            onClick = actions.onConnectGmailClick
-                        )
-                        SettingsItemDivider()
-                    }
-
                     ProtonMainSettingsItem(
-                        name = stringResource(id = string.mail_settings_mailbox),
-                        iconRes = R.drawable.ic_proton_envelopes,
-                        onClick = actions.onEmailSettingsClick
+                        name = stringResource(id = string.contacts_settings_device_contacts),
+                        iconRes = R.drawable.ic_proton_mobile_plus,
+                        onClick = actions.onDeviceContactsClick
                     )
                     SettingsItemDivider()
-
-
-                    ProtonMainSettingsItem(
-                        name = stringResource(id = string.mail_settings_folders_labels),
-                        iconRes = R.drawable.ic_proton_folder_open,
-                        onClick = actions.onFolderAndLabelSettingsClicked
-                    )
-                    SettingsItemDivider()
-
-
-                    ProtonMainSettingsItem(
-                        name = stringResource(id = string.mail_settings_spam_and_custom_filters),
-                        iconRes = R.drawable.ic_proton_sliders,
-                        onClick = actions.onSpamFilterSettingsClicked
-                    )
-                    SettingsItemDivider()
-
 
                     ProtonMainSettingsItem(
                         name = stringResource(id = string.mail_settings_privacy_and_security),
@@ -211,28 +165,10 @@ fun MainSettingsScreen(
                     SettingsItemDivider()
 
                     ProtonMainSettingsItem(
-                        name = stringResource(id = string.mail_settings_signature),
-                        iconRes = R.drawable.ic_proton_card_identity,
-                        onClick = actions.onSignatureClicked
-                    )
-
-                    SettingsItemDivider()
-                    ProtonMainSettingsItem(
                         name = stringResource(id = string.mail_settings_app),
                         iconRes = R.drawable.ic_proton_mobile,
                         onClick = actions.onAppSettingsClick
                     )
-
-                    if (state.isContentSearchEnabled) {
-                        SettingsItemDivider()
-                        ProtonMainSettingsItem(
-                            name = stringResource(id = string.mail_settings_content_search),
-                            badge = { NewBadge() },
-                            iconRes = R.drawable.ic_proton_magnifier,
-                            onClick = actions.onContentSearchSettingsClick
-                        )
-                    }
-                    SettingsItemDivider()
                 }
             }
             Spacer(Modifier.padding(vertical = ProtonDimens.Spacing.Large))
@@ -354,18 +290,11 @@ object MainSettingsScreen {
     data class Actions(
         val onAccountClick: () -> Unit,
         val onAppSettingsClick: () -> Unit,
-        val onEmailSettingsClick: () -> Unit,
-        val onFolderAndLabelSettingsClicked: () -> Unit,
-        val onSpamFilterSettingsClicked: () -> Unit,
+        val onDeviceContactsClick: () -> Unit,
         val onPrivacyAndSecuritySettingsClicked: () -> Unit,
         val onSecurityKeysClicked: () -> Unit,
         val onPasswordManagementClicked: (UserId?) -> Unit,
         val onAccountStorageClicked: () -> Unit,
-        val onSignatureClicked: () -> Unit,
-        val onContentSearchSettingsClick: () -> Unit,
-        val onConnectGmailClick: () -> Unit,
-        val onPlusToUnlimitedUpsellClick: () -> Unit,
-        val onMonthlyToYearlyUpsellClick: () -> Unit,
         val onBackClick: () -> Unit
     )
 }

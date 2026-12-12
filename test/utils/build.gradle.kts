@@ -57,5 +57,4 @@ dependencies {
     implementation(libs.dagger.hilt.android.testing)
     implementation(libs.timber)
 
-    implementation(project(":mail-composer"))
 }

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lets the system contacts app show (and edit) contacts of the Proton account. Edits are uploaded to Proton. -->
+<ContactsAccountType xmlns:android="http://schemas.android.com/apk/res/android">
+    <EditSchema>
+        <DataKind
+            kind="name"
+            maxOccurs="1"
+            supportsDisplayName="true"
+            supportsMiddleName="false"
+            supportsPhoneticFamilyName="false"
+            supportsPhoneticGivenName="false"
+            supportsPhoneticMiddleName="false"
+            supportsPrefix="false"
+            supportsSuffix="false" />
+        <DataKind
+            kind="photo"
+            maxOccurs="1" />
+        <DataKind kind="phone">
+            <Type type="mobile" />
+            <Type type="home" />
+            <Type type="work" />
+            <Type type="main" />
+            <Type type="fax_work" />
+            <Type type="pager" />
+            <Type type="other" />
+        </DataKind>
+        <DataKind kind="email">
+            <Type type="home" />
+            <Type type="work" />
+            <Type type="other" />
+        </DataKind>
+        <DataKind
+            kind="postal"
+            needsStructured="true">
+            <Type type="home" />
+            <Type type="work" />
+            <Type type="other" />
+        </DataKind>
+        <DataKind kind="organization" maxOccurs="1" />
+        <DataKind kind="website" />
+        <DataKind kind="note" />
+        <DataKind
+            kind="event"
+            dateWithTime="false">
+            <Type
+                type="birthday"
+                maxOccurs="1"
+                yearOptional="true" />
+            <Type type="anniversary" />
+        </DataKind>
+    </EditSchema>
+</ContactsAccountType>

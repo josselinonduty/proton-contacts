@@ -20,7 +20,7 @@ package ch.protonmail.android.benchmark.common
 
 object BenchmarkConfig {
 
-    const val PackageName = "ch.protonmail.android.alpha"
+    const val PackageName = "fr.josselinonduty.proton_contacts.alpha"
     const val WaitForLoginToDisappearTimeout = 15_000L
     const val WaitForMailboxTimeout = 20_000L
     const val WaitForMessageDetailsTimeout = 10_000L

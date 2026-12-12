@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated: Proton Contacts icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <group android:translateX="-20.000" android:translateY="-20.000" android:scaleX="1" android:scaleY="1">
+        <path android:pathData="M31,25 H109 A11,11 0 0 1 120,36 V104 A11,11 0 0 1 109,115 H31 A11,11 0 0 1 20,104 V36 A11,11 0 0 1 31,25 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="25" android:endX="0" android:endY="115">
+                    <item android:offset="0" android:color="#FFFFB341"/>
+                    <item android:offset="1" android:color="#FFEE7C3E"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M31,25 H40 V115 H31 A11,11 0 0 1 20,104 V36 A11,11 0 0 1 31,25 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="25" android:endX="0" android:endY="115">
+                    <item android:offset="0" android:color="#FFED8640"/>
+                    <item android:offset="1" android:color="#FFD05E37"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M41,68 A34,34 0 1,1 109,68 A34,34 0 1,1 41,68 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="radial" android:centerX="75" android:centerY="68" android:gradientRadius="34">
+                    <item android:offset="0" android:color="#1FFFFFFF"/>
+                    <item android:offset="1" android:color="#00FFFFFF"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M60.60,54.20 A9.4,9.4 0 1,1 79.40,54.20 A9.4,9.4 0 1,1 60.60,54.20 Z M83.10,61.60 A6.3,6.3 0 1,1 95.70,61.60 A6.3,6.3 0 1,1 83.10,61.60 Z M49.80,82.50 L49.85,81.49 L50.21,79.54 L50.51,78.59 L51.37,76.78 L51.91,75.91 L53.22,74.28 L53.97,73.52 L55.66,72.11 L57.58,70.86 L58.62,70.31 L60.84,69.35 L62.01,68.96 L64.48,68.33 L65.77,68.10 L68.43,67.83 L69.80,67.80 L71.17,67.83 L73.83,68.10 L75.12,68.33 L77.59,68.96 L78.76,69.35 L80.98,70.31 L82.02,70.86 L83.94,72.11 L85.63,73.52 L86.38,74.28 L87.69,75.91 L88.23,76.78 L89.09,78.59 L89.39,79.54 L89.75,81.49 L89.80,83.10 L89.73,84.33 L89.54,85.44 L89.21,86.41 L88.76,87.26 L88.17,87.97 L87.46,88.56 L86.61,89.01 L85.64,89.34 L84.53,89.53 L83.30,89.60 L56.30,89.60 L55.06,89.53 L53.96,89.34 L52.98,89.01 L52.14,88.56 L51.42,87.97 L50.84,87.26 L50.38,86.41 L50.06,85.44 L49.86,84.33 Z M97.80,84.60 L99.24,84.44 L99.84,84.24 L100.36,83.96 L100.80,83.60 L101.16,83.16 L101.44,82.64 L101.64,82.04 L101.76,81.36 L101.80,80.20 L101.77,79.56 L101.54,78.31 L101.10,77.11 L100.80,76.54 L100.07,75.46 L99.15,74.46 L97.49,73.14 L96.20,72.41 L94.79,71.79 L92.48,71.14 L90.82,70.89 L89.10,70.80 L87.21,70.91 L88.66,72.33 L90.10,74.13 L90.89,75.39 L91.85,77.42 L92.32,78.86 L92.73,81.08 L92.80,83.10 L92.72,84.60 Z"/>
+    </group>
+</vector>

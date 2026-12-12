@@ -1,0 +1,115 @@
+/*
+ * Copyright (c) 2026 Proton Technologies AG
+ * This file is part of Proton Technologies AG and Proton Mail.
+ *
+ * Proton Mail is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Proton Mail is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Proton Mail. If not, see <https://www.gnu.org/licenses/>.
+ */
+package ch.protonmail.android.feature.devicecontacts
+
+import android.content.ContentUris
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.provider.ContactsContract
+import android.provider.ContactsContract.Intents.Insert
+import android.provider.ContactsContract.RawContacts
+import ch.protonmail.android.mailcontact.domain.model.ContactId
+import ch.protonmail.android.mailcontact.presentation.contactform.ContactFormPrefill
+import ch.protonmail.android.mailcontact.presentation.contactform.ContactFormPrefillStore
+import ch.protonmail.android.navigation.model.Destination
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import timber.log.Timber
+import javax.inject.Inject
+
+/**
+ * Maps the standard contacts intents sent by the dialer, messaging apps and others to in-app routes:
+ * - ACTION_INSERT / ACTION_INSERT_OR_EDIT ("Add to contacts") open a prefilled new contact form,
+ * - ACTION_VIEW / ACTION_EDIT on a device contact synced from Proton open it here.
+ */
+class ContactIntentResolver @Inject constructor(
+    @ApplicationContext private val context: Context,
+    private val accounts: DeviceContactsAccounts,
+    private val prefillStore: ContactFormPrefillStore
+) {
+
+    suspend fun resolve(intent: Intent): String? = when (intent.action) {
+        Intent.ACTION_INSERT, Intent.ACTION_INSERT_OR_EDIT -> {
+            prefillStore.set(intent.toPrefill())
+            Destination.Screen.ContactForm.create()
+        }
+
+        Intent.ACTION_VIEW -> intent.data?.takeIf { it.isContactsUri() }
+            ?.let { protonIdOf(it) }
+            ?.let { Destination.Screen.ContactDetails(ContactId(it)) }
+
+        Intent.ACTION_EDIT -> intent.data?.takeIf { it.isContactsUri() }
+            ?.let { protonIdOf(it) }
+            ?.let { Destination.Screen.ContactForm.edit(ContactId(it)) }
+
+        else -> null
+    }
+
+    private fun Intent.toPrefill(): ContactFormPrefill {
+        val name = getStringExtra(Insert.NAME)?.trim().orEmpty()
+        val parts = name.split(Regex("\\s+")).filter { it.isNotEmpty() }
+        return ContactFormPrefill(
+            firstName = parts.dropLast(1).joinToString(" ").ifEmpty { parts.firstOrNull() },
+            lastName = if (parts.size > 1) parts.last() else null,
+            displayName = name.ifEmpty { null },
+            phones = listOf(Insert.PHONE, Insert.SECONDARY_PHONE, Insert.TERTIARY_PHONE)
+                .mapNotNull { key -> getStringExtra(key)?.takeIf { it.isNotBlank() } },
+            emails = listOf(Insert.EMAIL, Insert.SECONDARY_EMAIL, Insert.TERTIARY_EMAIL)
+                .mapNotNull { key -> getStringExtra(key)?.takeIf { it.isNotBlank() } },
+            notes = listOfNotNull(getStringExtra(Insert.NOTES)?.takeIf { it.isNotBlank() }),
+            organization = getStringExtra(Insert.COMPANY)?.takeIf { it.isNotBlank() }
+        )
+    }
+
+    private fun Uri.isContactsUri() = authority == ContactsContract.AUTHORITY || authority == "contacts"
+
+    /** Finds the Proton contact id behind any contacts URI (contact, lookup, raw contact or data row). */
+    private suspend fun protonIdOf(uri: Uri): String? = withContext(Dispatchers.IO) {
+        runCatching {
+            val resolver = context.contentResolver
+            val segments = uri.pathSegments
+            val selection: Pair<String, Array<String>>? = when {
+                segments.firstOrNull() == "raw_contacts" ->
+                    "${RawContacts._ID} = ?" to arrayOf(ContentUris.parseId(uri).toString())
+
+                segments.firstOrNull() == "data" -> {
+                    resolver.query(uri, arrayOf(ContactsContract.Data.RAW_CONTACT_ID), null, null, null)
+                        ?.use { c -> if (c.moveToFirst()) c.getLong(0) else null }
+                        ?.let { "${RawContacts._ID} = ?" to arrayOf(it.toString()) }
+                }
+
+                else -> {
+                    val lookup = ContactsContract.Contacts.lookupContact(resolver, uri) ?: uri
+                    resolver.query(lookup, arrayOf(ContactsContract.Contacts._ID), null, null, null)
+                        ?.use { c -> if (c.moveToFirst()) c.getLong(0) else null }
+                        ?.let { "${RawContacts.CONTACT_ID} = ?" to arrayOf(it.toString()) }
+                }
+            }
+            selection ?: return@runCatching null
+            resolver.query(
+                RawContacts.CONTENT_URI,
+                arrayOf(RawContacts.SOURCE_ID),
+                "${selection.first} AND ${RawContacts.ACCOUNT_TYPE} = ? AND ${RawContacts.SOURCE_ID} IS NOT NULL",
+                selection.second + accounts.accountType,
+                null
+            )?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
+        }.onFailure { Timber.w(it, "Could not resolve contact intent") }.getOrNull()
+    }
+}

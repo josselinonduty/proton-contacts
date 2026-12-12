@@ -24,8 +24,6 @@ import ch.protonmail.android.BuildConfig
 import ch.protonmail.android.mailcommon.domain.AppInformation
 import ch.protonmail.android.mailcommon.domain.model.ApiEnvironment
 import ch.protonmail.android.mailevents.domain.repository.AppInfoProvider
-import ch.protonmail.android.mailnotifications.domain.NotificationsDeepLinkHelper
-import ch.protonmail.android.navigation.deeplinks.NotificationsDeepLinkHelperImpl
 import ch.protonmail.android.useragent.GetAppVersion
 import ch.protonmail.android.useragent.model.AppBuildInfo
 import com.google.android.play.core.review.ReviewManager
@@ -88,9 +86,6 @@ object ApplicationModule {
     @Module
     @InstallIn(SingletonComponent::class)
     interface BindsModule {
-
-        @Binds
-        fun bindNotificationsDeepLinkHelper(impl: NotificationsDeepLinkHelperImpl): NotificationsDeepLinkHelper
 
         @Binds
         fun bindAppInfoProvider(impl: AppInfoProviderImpl): AppInfoProvider

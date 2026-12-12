@@ -18,6 +18,7 @@
 
 package ch.protonmail.android.navigation.route
 
+import ch.protonmail.android.mailcontact.presentation.share.VCardFiles
 import android.net.Uri
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
@@ -29,13 +30,8 @@ import ch.protonmail.android.design.compose.theme.ProtonInvertedTheme
 import ch.protonmail.android.mailbugreport.presentation.ui.ApplicationLogsPeekView
 import ch.protonmail.android.mailbugreport.presentation.ui.ApplicationLogsScreen
 import ch.protonmail.android.mailbugreport.presentation.ui.report.BugReportScreen
-import ch.protonmail.android.mailbyoe.presentation.connect.GmailConnectionScreen
-import ch.protonmail.android.mailcommon.domain.model.IntentShareInfo
-import ch.protonmail.android.mailcommon.domain.model.encode
 import ch.protonmail.android.mailcommon.presentation.extension.navigateBack
-import ch.protonmail.android.mailcontentsearch.presentation.settings.ui.ContentSearchSettingsScreen
 import ch.protonmail.android.mailfeatureflags.presentation.ui.FeatureFlagOverridesScreen
-import ch.protonmail.android.mailmessage.domain.model.DraftAction
 import ch.protonmail.android.mailpinlock.presentation.autolock.model.DialogType
 import ch.protonmail.android.mailpinlock.presentation.autolock.ui.AutoLockIntervalDialog
 import ch.protonmail.android.mailpinlock.presentation.autolock.ui.AutoLockSettingsScreen
@@ -44,30 +40,13 @@ import ch.protonmail.android.mailpinlock.presentation.pin.ui.AutoLockPinScreen
 import ch.protonmail.android.mailpinlock.presentation.pin.ui.dialog.AutoLockPinScreenDialog
 import ch.protonmail.android.mailpinlock.presentation.pin.ui.dialog.AutoLockPinScreenDialogKeys.AutoLockPinDialogModeKey
 import ch.protonmail.android.mailpinlock.presentation.pin.ui.dialog.AutoLockPinScreenDialogKeys.AutoLockPinDialogResultKey
-import ch.protonmail.android.mailsettings.domain.model.SwipeActionDirection
 import ch.protonmail.android.mailsettings.presentation.settings.appicon.ui.AppIconSettingsScreen
-import ch.protonmail.android.mailsettings.presentation.settings.combinedcontacts.CombinedContactsSettingScreen
 import ch.protonmail.android.mailsettings.presentation.settings.language.LanguageSettingsDialog
-import ch.protonmail.android.mailsettings.presentation.settings.notifications.ui.PushNotificationsSettingsScreen
 import ch.protonmail.android.mailsettings.presentation.settings.privacy.PrivacySettingsScreen
-import ch.protonmail.android.mailsettings.presentation.settings.signature.SignatureSettingsMenuScreen
-import ch.protonmail.android.mailsettings.presentation.settings.signature.email.EmailSignatureSettingScreen
-import ch.protonmail.android.mailsettings.presentation.settings.signature.mobile.MobileSignatureSettingsScreen
-import ch.protonmail.android.mailsettings.presentation.settings.swipeactions.EditSwipeActionPreferenceScreen
-import ch.protonmail.android.mailsettings.presentation.settings.swipeactions.EditSwipeActionPreferenceScreen.SWIPE_DIRECTION_KEY
-import ch.protonmail.android.mailsettings.presentation.settings.swipeactions.SwipeActionsPreferenceScreen
 import ch.protonmail.android.mailsettings.presentation.settings.theme.ThemeSettingsDialog
-import ch.protonmail.android.mailsettings.presentation.settings.toolbar.ui.CustomizeToolbarEditScreen
-import ch.protonmail.android.mailsettings.presentation.settings.toolbar.ui.CustomizeToolbarScreen
 import ch.protonmail.android.mailsettings.presentation.webaccountsettings.WebAccountSettingScreen
-import ch.protonmail.android.mailsettings.presentation.webcategorysettings.WebCategorySettingScreen
-import ch.protonmail.android.mailsettings.presentation.webemailsettings.WebEmailSettingScreen
-import ch.protonmail.android.mailsettings.presentation.webfoldersettings.WebFoldersAndLabelsSettingScreen
 import ch.protonmail.android.mailsettings.presentation.webprivacysettings.WebPrivacyAndSecuritySettingsScreen
 import ch.protonmail.android.mailsettings.presentation.websettings.WebSettingsScreenActions
-import ch.protonmail.android.mailsettings.presentation.webspamsettings.WebSpamFilterSettingsScreen
-import ch.protonmail.android.mailupselling.domain.model.UpsellingEntryPoint
-import ch.protonmail.android.mailupselling.domain.model.UpsellingTrigger
 import ch.protonmail.android.navigation.model.Destination.Screen
 import ch.protonmail.android.navigation.transitions.RouteTransitionSpec
 import ch.protonmail.android.navigation.transitions.composableWithTransitions
@@ -82,57 +61,6 @@ fun NavGraphBuilder.addWebAccountSettings(navController: NavHostController) {
             WebAccountSettingScreen(
                 actions = WebSettingsScreenActions.Empty.copy(
                     onBackClick = { navController.navigateBack() }
-                )
-            )
-        }
-    }
-}
-
-fun NavGraphBuilder.addWebEmailSettings(navController: NavHostController) {
-    composableWithTransitions(
-        route = Screen.EmailSettings.route,
-        transitions = RouteTransitionSpec.SettingsSubScreen
-    ) {
-        ProtonInvertedTheme {
-            WebEmailSettingScreen(
-                actions = WebSettingsScreenActions.Empty.copy(
-                    onBackClick = { navController.navigateBack() }
-                )
-            )
-        }
-    }
-}
-
-fun NavGraphBuilder.addWebFolderAndLabelSettings(navController: NavHostController) {
-    composableWithTransitions(
-        route = Screen.FolderAndLabelSettings.route,
-        transitions = RouteTransitionSpec.SettingsSubScreen
-    ) {
-        ProtonInvertedTheme {
-            WebFoldersAndLabelsSettingScreen(
-                actions = WebSettingsScreenActions.Empty.copy(
-                    onBackClick = { navController.navigateBack() },
-                    onUpsellNavigation = { entryPoint, visibility ->
-                        navController.navigate(
-                            Screen.FeatureUpselling(entryPoint, visibility, UpsellingTrigger.UserTap)
-                        )
-                    }
-                )
-            )
-        }
-    }
-}
-
-fun NavGraphBuilder.addWebEmailCategoriesSettings(navController: NavHostController) {
-    composableWithTransitions(
-        route = Screen.EmailCategoriesSettings.route,
-        transitions = RouteTransitionSpec.SettingsSubScreen
-    ) {
-        ProtonInvertedTheme {
-            WebCategorySettingScreen(
-                actions = WebSettingsScreenActions.Empty.copy(
-                    onBackClick = { navController.navigateBack() },
-                    onUpsellNavigation = { _, _ -> }
                 )
             )
         }
@@ -154,30 +82,6 @@ fun NavGraphBuilder.addWebPrivacyAndSecuritySettings(navController: NavHostContr
     }
 }
 
-fun NavGraphBuilder.addWebSpamFilterSettings(navController: NavHostController) {
-    composableWithTransitions(
-        route = Screen.SpamFilterSettings.route,
-        transitions = RouteTransitionSpec.SettingsSubScreen
-    ) {
-        ProtonInvertedTheme {
-            WebSpamFilterSettingsScreen(
-                actions = WebSettingsScreenActions.Empty.copy(
-                    onBackClick = { navController.navigateBack() }
-                )
-            )
-        }
-    }
-}
-
-internal fun NavGraphBuilder.addCombinedContactsSetting(navController: NavHostController) {
-    composableWithTransitions(route = Screen.CombinedContactsSettings.route) {
-        CombinedContactsSettingScreen(
-            modifier = Modifier,
-            onBackClick = { navController.navigateBack() }
-        )
-    }
-}
-
 internal fun NavGraphBuilder.addPrivacySettings(navController: NavHostController) {
     composableWithTransitions(route = Screen.PrivacySettings.route) {
         PrivacySettingsScreen(
@@ -193,99 +97,6 @@ internal fun NavGraphBuilder.addAppIconSettings(navController: NavHostController
             AppIconSettingsScreen(
                 modifier = Modifier,
                 onBackClick = { navController.navigateBack() }
-            )
-        }
-    }
-}
-
-internal fun NavGraphBuilder.addGmailConnection(navController: NavHostController, onImportStarted: () -> Unit) {
-    composableWithTransitions(route = Screen.GmailConnection.route) {
-        ProtonInvertedTheme {
-            GmailConnectionScreen(
-                onClose = { navController.navigateBack() },
-                onOpenInbox = { importEmails ->
-                    navController.popBackStack(Screen.Mailbox.route, inclusive = false)
-                    if (importEmails) onImportStarted()
-                },
-                onOpenUpsell = { visibility ->
-                    navController.navigate(
-                        Screen.FeatureUpselling(
-                            UpsellingEntryPoint.Feature.ByoeConnectionLimit,
-                            visibility,
-                            UpsellingTrigger.UserTap
-                        )
-                    ) {
-                        popUpTo(Screen.GmailConnection.route) { inclusive = true }
-                    }
-                }
-            )
-        }
-    }
-}
-
-internal fun NavGraphBuilder.addContentSearchSettings(navController: NavHostController) {
-    composableWithTransitions(route = Screen.ContentSearchSettings.route) {
-        ProtonInvertedTheme {
-            ContentSearchSettingsScreen(
-                modifier = Modifier,
-                onBackClick = { navController.navigateBack() }
-            )
-        }
-    }
-}
-
-internal fun NavGraphBuilder.addMobileSignatureSettings(navController: NavHostController) {
-    composableWithTransitions(
-        route = Screen.MobileSignatureSettings.route,
-        transitions = RouteTransitionSpec.ForwardBack
-    ) {
-        ProtonInvertedTheme {
-            MobileSignatureSettingsScreen(
-                modifier = Modifier,
-                signatureActions = MobileSignatureSettingsScreen.Actions.Empty.copy(
-                    onBackClick = { navController.navigateBack() }
-                )
-            )
-        }
-    }
-}
-
-internal fun NavGraphBuilder.addEmailSignatureSettings(navController: NavHostController) {
-    composableWithTransitions(
-        route = Screen.EmailSignatureSettings.route,
-        transitions = RouteTransitionSpec.ForwardBack
-    ) {
-        ProtonInvertedTheme {
-            EmailSignatureSettingScreen(
-                modifier = Modifier,
-                actions = WebSettingsScreenActions.Empty.copy(
-                    onBackClick = { navController.navigateBack() }
-                )
-            )
-        }
-    }
-}
-
-internal fun NavGraphBuilder.addSignatureMenuSettings(navController: NavHostController) {
-    composableWithTransitions(
-        route = Screen.SignatureSettingsMenu.route,
-        transitions = RouteTransitionSpec.SignatureSettingsMenu
-    ) {
-        ProtonInvertedTheme {
-            SignatureSettingsMenuScreen(
-                modifier = Modifier,
-                actions = SignatureSettingsMenuScreen.Actions(
-                    onBackClick = { navController.navigateBack() },
-                    onNavigateToMobileSignatureSettings = {
-                        navController.navigate(Screen.MobileSignatureSettings.route)
-                    },
-                    onNavigateToUpselling = { entryPoint, type ->
-                        navController.navigate(Screen.FeatureUpselling(entryPoint, type, UpsellingTrigger.UserTap))
-                    },
-                    onNavigateToEmailSignatureSettings = {
-                        navController.navigate(Screen.EmailSignatureSettings.route)
-                    }
-                )
             )
         }
     }
@@ -324,16 +135,6 @@ internal fun NavGraphBuilder.addAutoLockPinScreen(onClose: () -> Unit, onShowSuc
     }
 }
 
-internal fun NavGraphBuilder.addEditSwipeActionsSettings(navController: NavHostController) {
-    composableWithTransitions(route = Screen.EditSwipeActionSettings.route) {
-        EditSwipeActionPreferenceScreen(
-            modifier = Modifier,
-            direction = SwipeActionDirection(it.require(SWIPE_DIRECTION_KEY)),
-            onBack = { navController.navigateBack() }
-        )
-    }
-}
-
 internal fun NavGraphBuilder.addLanguageSettings(navController: NavHostController) {
     dialog(route = Screen.LanguageSettings.route) {
         LanguageSettingsDialog(
@@ -362,23 +163,6 @@ internal fun NavGraphBuilder.addPinDialog(navController: NavHostController) {
 }
 
 
-internal fun NavGraphBuilder.addSwipeActionsSettings(navController: NavHostController) {
-    composableWithTransitions(route = Screen.SwipeActionsSettings.route) {
-        SwipeActionsPreferenceScreen(
-            modifier = Modifier,
-            actions = SwipeActionsPreferenceScreen.Actions(
-                onBackClick = { navController.navigateBack() },
-                onChangeSwipeLeftClick = {
-                    navController.navigate(Screen.EditSwipeActionSettings(SwipeActionDirection.LEFT))
-                },
-                onChangeSwipeRightClick = {
-                    navController.navigate(Screen.EditSwipeActionSettings(SwipeActionDirection.RIGHT))
-                }
-            )
-        )
-    }
-}
-
 internal fun NavGraphBuilder.addAutoLockIntervalSettings(navController: NavHostController) {
     dialog(route = Screen.AutoLockInterval.route) {
         AutoLockIntervalDialog(
@@ -397,51 +181,20 @@ internal fun NavGraphBuilder.addThemeSettings(navController: NavHostController) 
     }
 }
 
-internal fun NavGraphBuilder.addNotificationsSettings(navController: NavHostController) {
-    composableWithTransitions(route = Screen.Notifications.route) {
-        PushNotificationsSettingsScreen(
-            modifier = Modifier,
-            onBackClick = { navController.navigateBack() }
-        )
-    }
-}
-
-internal fun NavGraphBuilder.addCustomizeToolbarSettings(navController: NavHostController) {
-    composableWithTransitions(route = Screen.CustomizeToolbar.route) {
-        CustomizeToolbarScreen(
-            modifier = Modifier,
-            onBack = { navController.navigateBack() },
-            onCustomize = { toolbarType ->
-                navController.navigate(Screen.EditToolbarScreen(toolbarType))
-            }
-        )
-    }
-    composableWithTransitions(route = Screen.EditToolbarScreen.route) {
-        CustomizeToolbarEditScreen(
-            modifier = Modifier,
-            onBackClick = { navController.navigateBack() }
-        )
-    }
-}
-
 internal fun NavGraphBuilder.addExportLogsSettings(navController: NavHostController) {
     composableWithTransitions(route = Screen.ApplicationLogs.route) {
+        val context = androidx.compose.ui.platform.LocalContext.current
         ApplicationLogsScreen(
             actions = ApplicationLogsScreen.Actions(
                 onBackClick = { navController.navigateBack() },
                 onViewItemClick = { navController.navigate(Screen.ApplicationLogsView(it)) },
-                // Reached from the home graph, so a user is logged in and the composer route is registered here too.
                 onComposeWithLogs = { logsUri ->
-                    val shareInfo = IntentShareInfo.Empty.copy(
-                        attachmentUris = listOf(logsUri.toString()),
-                        isExternal = false
-                    )
-                    navController.navigate(
-                        Screen.ShareFileComposer(
-                            draftAction = DraftAction.PrefillForShare(shareInfo.encode()),
-                            isExternal = false
-                        )
-                    )
+                    val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                        type = "application/zip"
+                        putExtra(android.content.Intent.EXTRA_STREAM, logsUri)
+                        addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    }
+                    VCardFiles.startSafely(context, android.content.Intent.createChooser(intent, null))
                 }
             )
         )

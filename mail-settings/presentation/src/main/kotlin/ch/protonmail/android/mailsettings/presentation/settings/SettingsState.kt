@@ -29,9 +29,7 @@ sealed class SettingsState {
         val userId: UserId?,
         val accountInfoUiModel: AccountInformationUiModel?,
         val storageQuotaUiModel: VisibilityUiModel<StorageQuotaUiModel>,
-        val appInformation: AppInformation,
-        val isContentSearchEnabled: Boolean,
-        val isConnectGmailVisible: Boolean
+        val appInformation: AppInformation
     ) : SettingsState()
 
     data object Loading : SettingsState()

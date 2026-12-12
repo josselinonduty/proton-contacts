@@ -71,6 +71,6 @@ data class ContactDetailsItemBadgeUiModel(
     val color: Color
 )
 
-enum class QuickActionType { Message, Call, Share }
+enum class QuickActionType { Message, Call, Sms, Share }
 
 enum class ContactDetailsItemType { Email, Phone, Url, Other }

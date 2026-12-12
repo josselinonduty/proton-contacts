@@ -54,8 +54,8 @@ class NewIntentObserver @Inject constructor() {
             // Standard intents (launch, notifications)
             addAll(listOf(Intent.ACTION_MAIN, Intent.ACTION_VIEW))
 
-            // Share via (Send) intents
-            addAll(listOf(Intent.ACTION_SEND, Intent.ACTION_SEND_MULTIPLE, Intent.ACTION_SENDTO))
+            // Contacts intents from the dialer, messaging and other apps
+            addAll(listOf(Intent.ACTION_INSERT, Intent.ACTION_INSERT_OR_EDIT, Intent.ACTION_EDIT))
         }
 
         intent.action in availableIntentActions

@@ -37,26 +37,17 @@ object SettingsScreenPreviewData {
                 isAboveAlertThreshold = true
             )
         ),
-        appInformation = AppInformation(appVersionName = "6.0.0-alpha"),
-        isContentSearchEnabled = true,
-        isConnectGmailVisible = true
+        appInformation = AppInformation(appVersionName = "6.0.0-alpha")
     )
 
     val Actions = MainSettingsScreen.Actions(
         onAccountClick = {},
         onAppSettingsClick = {},
-        onEmailSettingsClick = {},
-        onFolderAndLabelSettingsClicked = {},
-        onSpamFilterSettingsClicked = {},
+        onDeviceContactsClick = {},
         onPrivacyAndSecuritySettingsClicked = {},
         onSecurityKeysClicked = {},
         onPasswordManagementClicked = {},
         onAccountStorageClicked = {},
-        onBackClick = {},
-        onSignatureClicked = {},
-        onContentSearchSettingsClick = {},
-        onConnectGmailClick = {},
-        onPlusToUnlimitedUpsellClick = {},
-        onMonthlyToYearlyUpsellClick = {}
+        onBackClick = {}
     )
 }

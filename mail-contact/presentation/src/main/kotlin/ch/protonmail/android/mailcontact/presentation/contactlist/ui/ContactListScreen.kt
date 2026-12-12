@@ -1,5 +1,11 @@
 package ch.protonmail.android.mailcontact.presentation.contactlist.ui
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.LaunchedEffect
+import ch.protonmail.android.mailcontact.presentation.share.VCardFiles
+import ch.protonmail.android.mailcontact.presentation.tools.ContactToolsEffect
+import ch.protonmail.android.mailcontact.presentation.tools.ContactToolsViewModel
 import android.content.Context
 import android.content.Intent
 import androidx.activity.compose.BackHandler
@@ -62,6 +68,20 @@ fun ContactListScreen(listActions: ContactListScreen.Actions, viewModel: Contact
 
     val deleteDialogState = remember { mutableStateOf<ContactListItemUiModel.Contact?>(null) }
 
+    val toolsViewModel: ContactToolsViewModel = hiltViewModel()
+    val toolsBusy = toolsViewModel.busy.collectAsStateWithLifecycle().value
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri?.let(toolsViewModel::importVCardFile)
+    }
+    LaunchedEffect(Unit) {
+        toolsViewModel.effects.collect { effect ->
+            when (effect) {
+                is ContactToolsEffect.Message -> snackbarHostState.showSnackbar(ProtonSnackbarType.NORM, effect.text)
+                is ContactToolsEffect.Share -> VCardFiles.share(context, effect.fileName, effect.vCard)
+            }
+        }
+    }
+
     val actions = listActions.copy(
         onBackClick = listActions.onBackClick,
         onDeleteContactRequest = { contact ->
@@ -81,21 +101,20 @@ fun ContactListScreen(listActions: ContactListScreen.Actions, viewModel: Contact
         sheetContent = {
             if (state is ContactListState.Loaded) {
                 when (state.bottomSheetType) {
-                    ContactListState.BottomSheetType.RedirectToWeb -> {
-                        RedirectToWebBottomSheetContent(
-                            description = R.string.add_contact_bottom_sheet_redirect_to_web_descrption,
-                            buttonText = R.string.contact_bottom_sheet_redirect_to_web_button,
-                            onConfirm = { launchBrowser(context) },
-                            onDismiss = { showBottomSheet = false }
-                        )
-                    }
+                    ContactListState.BottomSheetType.RedirectToWeb -> Unit
 
                     ContactListState.BottomSheetType.Menu -> {
                         ContactBottomSheetContent(
                             actions = ContactBottomSheet.Actions(
-                                onNewContactClick = { /* No-op, unimplemented */ },
-                                onNewContactGroupClick = { /* No-op, unimplemented */ },
-                                onImportContactClick = { /* No-op, unimplemented */ }
+                                onNewContactClick = {
+                                    showBottomSheet = false
+                                    actions.onNavigateToNewContactForm()
+                                },
+                                onNewContactGroupClick = { showBottomSheet = false },
+                                onImportContactClick = {
+                                    showBottomSheet = false
+                                    importLauncher.launch(arrayOf("text/x-vcard", "text/vcard", "*/*"))
+                                }
                             )
                         )
                     }
@@ -113,14 +132,20 @@ fun ContactListScreen(listActions: ContactListScreen.Actions, viewModel: Contact
                 ContactListTopBar(
                     actions = ContactListTopBar.Actions(
                         onBackClick = actions.onBackClick,
-                        onAddClick = {
-                            viewModel.submit(ContactListViewAction.OnOpenBottomSheet)
-                        },
+                        onAddClick = actions.onNavigateToNewContactForm,
                         onSearchClick = {
                             viewModel.submit(ContactListViewAction.OnOpenContactSearch)
-                        }
+                        },
+                        onSettingsClick = actions.onNavigateToSettings,
+                        onImportVCard = {
+                            importLauncher.launch(arrayOf("text/x-vcard", "text/vcard", "text/directory", "*/*"))
+                        },
+                        onImportDeviceContacts = actions.onNavigateToImportDeviceContacts,
+                        onExportAll = toolsViewModel::exportAll,
+                        onMergeDuplicates = actions.onNavigateToMergeContacts
                     ),
-                    isAddButtonVisible = true
+                    isAddButtonVisible = true,
+                    isBusy = toolsBusy
                 )
             },
             content = { paddingValues ->
@@ -167,8 +192,8 @@ fun ContactListScreen(listActions: ContactListScreen.Actions, viewModel: Contact
                             title = stringResource(R.string.no_contacts),
                             description = stringResource(R.string.no_contacts_description),
                             buttonText = stringResource(R.string.add_contact),
-                            showAddButton = false, // Hide button as feature isn't currently on the roadmap
-                            onAddClick = { viewModel.submit(ContactListViewAction.OnOpenBottomSheet) }
+                            showAddButton = true,
+                            onAddClick = actions.onNavigateToNewContactForm
                         )
                     }
 
@@ -204,11 +229,6 @@ fun ContactListScreen(listActions: ContactListScreen.Actions, viewModel: Contact
     )
 }
 
-private fun launchBrowser(context: Context) {
-    val uri = "https://mail.proton.me/inbox#create-contact".toUri()
-    val intent = Intent(Intent.ACTION_VIEW, uri)
-    context.startActivity(intent)
-}
 
 object ContactListScreen {
 
@@ -224,7 +244,10 @@ object ContactListScreen {
         val onNewGroupClick: () -> Unit,
         val openImportContact: () -> Unit,
         val exitWithErrorMessage: (String) -> Unit,
-        val onDeleteContactRequest: (ContactListItemUiModel.Contact) -> Unit
+        val onDeleteContactRequest: (ContactListItemUiModel.Contact) -> Unit,
+        val onNavigateToSettings: () -> Unit = {},
+        val onNavigateToMergeContacts: () -> Unit = {},
+        val onNavigateToImportDeviceContacts: () -> Unit = {}
     ) {
 
         companion object {

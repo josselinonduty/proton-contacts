@@ -31,6 +31,8 @@ import ch.protonmail.android.mailcontact.domain.DeviceContactsSuggestionsPrompt
 import ch.protonmail.android.mailcontact.domain.repository.ContactGroupRepository
 import ch.protonmail.android.mailcontact.domain.repository.ContactRepository
 import ch.protonmail.android.mailcontact.domain.repository.DeviceContactsRepository
+import ch.protonmail.android.mailcontact.data.editor.RustContactEditorRepository
+import ch.protonmail.android.mailcontact.domain.repository.ContactEditorRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -62,6 +64,10 @@ object MailContactModule {
         @Binds
         @Singleton
         fun bindContactRepository(impl: ContactRepositoryImpl): ContactRepository
+
+        @Binds
+        @Singleton
+        fun bindContactEditorRepository(impl: RustContactEditorRepository): ContactEditorRepository
 
         @Binds
         @Reusable

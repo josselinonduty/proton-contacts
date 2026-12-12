@@ -86,71 +86,30 @@ include(":benchmark")
 include(":coverage")
 include(":detekt-rules")
 
-include(":mail-attachments:dagger")
-include(":mail-attachments:data")
-include(":mail-attachments:domain")
-include(":mail-attachments:presentation")
 
-include(":mail-tracking-protection:dagger")
-include(":mail-tracking-protection:data")
-include(":mail-tracking-protection:domain")
-include(":mail-tracking-protection:presentation")
 
 include(":mail-bugreport:dagger")
 include(":mail-bugreport:data")
 include(":mail-bugreport:domain")
 include(":mail-bugreport:presentation")
 
-include(":mail-byoe:dagger")
-include(":mail-byoe:data")
-include(":mail-byoe:domain")
-include(":mail-byoe:presentation")
 
-include(":mail-category-view:dagger")
-include(":mail-category-view:data")
-include(":mail-category-view:domain")
-include(":mail-category-view:presentation")
 
 include(":mail-common:dagger")
 include(":mail-common:data")
 include(":mail-common:domain")
 include(":mail-common:presentation")
 
-include(":mail-composer:dagger")
-include(":mail-composer:data")
-include(":mail-composer:domain")
-include(":mail-composer:presentation")
 
 include(":mail-contact:dagger")
 include(":mail-contact:data")
 include(":mail-contact:domain")
 include(":mail-contact:presentation")
 
-include(":mail-content-search")
-include(":mail-content-search:dagger")
-include(":mail-content-search:data")
-include(":mail-content-search:domain")
-include(":mail-content-search:presentation")
 
-include(":mail-pagination:dagger")
-include(":mail-pagination:data")
-include(":mail-pagination:domain")
-include(":mail-pagination:presentation")
 
-include(":mail-message:dagger")
-include(":mail-message:data")
-include(":mail-message:domain")
-include(":mail-message:presentation")
 
-include(":mail-conversation:dagger")
-include(":mail-conversation:data")
-include(":mail-conversation:domain")
-include(":mail-conversation:presentation")
 
-include(":mail-detail:dagger")
-include(":mail-detail:data")
-include(":mail-detail:domain")
-include(":mail-detail:presentation")
 
 include(":mail-events:dagger")
 include(":mail-events:data")
@@ -165,19 +124,9 @@ include(":mail-featureflags:presentation")
 include(":mail-label:dagger")
 include(":mail-label:data")
 include(":mail-label:domain")
-include(":mail-label:presentation")
 
-include(":mail-mailbox:dagger")
-include(":mail-mailbox:data")
-include(":mail-mailbox:domain")
-include(":mail-mailbox:presentation")
 
-include(":mail-onboarding:dagger")
-include(":mail-onboarding:data")
-include(":mail-onboarding:domain")
-include(":mail-onboarding:presentation")
 
-include(":mail-notifications")
 
 include(":mail-settings:dagger")
 include(":mail-settings:data")
@@ -189,54 +138,23 @@ include(":mail-pin-lock:domain")
 include(":mail-pin-lock:data")
 include(":mail-pin-lock:presentation")
 
-include(":mail-padlocks:dagger")
-include(":mail-padlocks:data")
-include(":mail-padlocks:domain")
-include(":mail-padlocks:presentation")
 
-include(":mail-nps:dagger")
-include(":mail-nps:data")
-include(":mail-nps:domain")
-include(":mail-nps:presentation")
 
-include(":mail-sidebar:dagger")
-include(":mail-sidebar:data")
-include(":mail-sidebar:domain")
-include(":mail-sidebar:presentation")
 
 include(":mail-session:dagger")
 include(":mail-session:data")
 include(":mail-session:domain")
 include(":mail-session:presentation")
 
-include(":mail-spotlight:dagger")
-include(":mail-spotlight:data")
-include(":mail-spotlight:domain")
-include(":mail-spotlight:presentation")
 
-include(":mail-upselling:dagger")
-include(":mail-upselling:data")
-include(":mail-upselling:domain")
-include(":mail-upselling:presentation")
 
-include(":mail-snooze:dagger")
-include(":mail-snooze:data")
 include(":mail-snooze:domain")
-include(":mail-snooze:presentation")
 
-include(":mail-legacy-migration:dagger")
-include(":mail-legacy-migration:data")
-include(":mail-legacy-migration:domain")
-include(":mail-legacy-migration:presentation")
 
 include(":mail-crash-record:dagger")
 include(":mail-crash-record:data")
 include(":mail-crash-record:domain")
 
-include(":mail-telemetry:dagger")
-include(":mail-telemetry:data")
-include(":mail-telemetry:debug")
-include(":mail-telemetry:domain")
 
 include(":uicomponents")
 include(":design-system")

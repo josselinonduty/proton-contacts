@@ -37,8 +37,6 @@ import ch.protonmail.android.feature.lockscreen.LockScreenActivity
 import ch.protonmail.android.mailcommon.data.file.IntentExtraKeys
 import ch.protonmail.android.mailcommon.domain.system.DeviceCapabilities
 import ch.protonmail.android.mailcommon.presentation.system.LocalDeviceCapabilitiesProvider
-import ch.protonmail.android.maildetail.domain.model.OpenProtonCalendarIntentValues
-import ch.protonmail.android.maildetail.presentation.util.ProtonCalendarUtil
 import ch.protonmail.android.navigation.Launcher
 import ch.protonmail.android.navigation.LauncherViewModel
 import ch.protonmail.android.navigation.model.LauncherState
@@ -105,7 +103,6 @@ class MainActivity : AppCompatActivity() {
                     Launcher(
                         Actions(
                             openInActivityInNewTask = { openInActivityInNewTask(it) },
-                            openProtonCalendarIntentValues = { handleProtonCalendarRequest(it) },
                             openSecurityKeys = {
                                 launcherViewModel.submit(LauncherViewModel.Action.OpenSecurityKeys)
                             },
@@ -197,29 +194,6 @@ class MainActivity : AppCompatActivity() {
     }
 
 
-    private fun handleProtonCalendarRequest(values: OpenProtonCalendarIntentValues) {
-        val intent = when (values) {
-            is OpenProtonCalendarIntentValues.OpenIcsInProtonCalendar ->
-                ProtonCalendarUtil.getIntentToOpenIcsInProtonCalendar(
-                    values.uriToIcsAttachment,
-                    values.sender,
-                    values.recipient
-                )
-
-            is OpenProtonCalendarIntentValues.OpenUriInProtonCalendar -> {
-                ProtonCalendarUtil.getIntentToOpenEventInProtonCalendar(
-                    values.eventId,
-                    values.calendarId,
-                    values.recurrenceId
-                )
-            }
-
-            is OpenProtonCalendarIntentValues.OpenProtonCalendarOnPlayStore ->
-                ProtonCalendarUtil.getIntentToProtonCalendarOnPlayStore()
-        }
-        startActivity(intent)
-    }
-
     private fun handleLaunchInAppReview() {
         val request = reviewManager.requestReviewFlow()
         Timber.d("ReviewFlow - Requesting Review Flow...")
@@ -241,7 +215,6 @@ class MainActivity : AppCompatActivity() {
 
     data class Actions(
         val openInActivityInNewTask: (uri: Uri) -> Unit,
-        val openProtonCalendarIntentValues: (values: OpenProtonCalendarIntentValues) -> Unit,
         val onNavigateToLockScreen: () -> Unit,
         val launchRatingBooster: () -> Unit,
         val openSecurityKeys: () -> Unit,

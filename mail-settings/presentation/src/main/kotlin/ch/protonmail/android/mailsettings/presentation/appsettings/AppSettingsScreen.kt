@@ -60,8 +60,6 @@ import ch.protonmail.android.mailcommon.presentation.model.string
 import ch.protonmail.android.mailsettings.presentation.R
 import ch.protonmail.android.mailsettings.presentation.settings.MainSettingsHeader
 import ch.protonmail.android.mailsettings.presentation.settings.SettingsItemDivider
-import ch.protonmail.android.mailupselling.domain.model.UpsellingEntryPoint
-import ch.protonmail.android.mailupselling.presentation.model.UpsellingVisibility
 
 const val TEST_TAG_ALTERNATIVE_ROUTING_TOGGLE_ITEM = "AlternativeRoutingToggleItem"
 
@@ -118,13 +116,6 @@ private fun AppSettingsScreenContent(
             ) {
                 Spacer(modifier = Modifier.height(ProtonDimens.Spacing.Standard))
 
-                NotificationSettingsItem(
-                    notificationStatus = state.settings.notificationsEnabledStatus.string(),
-                    onNotificationClick = { launchNotificationSettingsIntent(context) }
-                )
-
-                Spacer(modifier = Modifier.height(ProtonDimens.Spacing.ExtraLarge))
-
                 LanguageSettingsItem(
                     language = state.settings.customLanguage
                         ?: stringResource(R.string.mail_settings_app_language_sys_default),
@@ -154,22 +145,6 @@ private fun AppSettingsScreenContent(
                 AppIconSettingsItem(appIconName = state.settings.appIconName, onClick = actions.onAppIconSettingsClick)
                 Spacer(modifier = Modifier.height(ProtonDimens.Spacing.ExtraLarge))
 
-                UseCombinedContactsSettingsItem(
-                    useCombinedContacts = state.settings.deviceContactsEnabled,
-                    onIntent = onIntent
-                )
-
-                Spacer(modifier = Modifier.height(ProtonDimens.Spacing.Medium))
-
-                MainSettingsHeader(titleRes = R.string.mail_settings_app_customization_mail_experience_header)
-
-                MailExperienceSettingsItem(
-                    swipeToNextEmail = state.settings.swipeNextEnabled,
-                    onIntent = onIntent,
-                    actions = actions
-                )
-
-                Spacer(modifier = Modifier.height(ProtonDimens.Spacing.Medium))
 
                 MainSettingsHeader(
                     titleRes = R.string.mail_settings_app_customization_advanced_header,
@@ -188,45 +163,7 @@ private fun AppSettingsScreenContent(
     )
 }
 
-private fun launchNotificationSettingsIntent(context: Context) {
-    val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-    intent.putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-    context.startActivity(intent, null)
-}
-
 private const val APP_LOGS_ENTRY_TAP_THRESHOLD = 5
-
-@Composable
-private fun NotificationSettingsItem(
-    modifier: Modifier = Modifier,
-    notificationStatus: String,
-    onNotificationClick: () -> Unit = {}
-) {
-
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        shape = ProtonTheme.shapes.extraLarge,
-        elevation = CardDefaults.cardElevation(),
-        colors = CardDefaults.cardColors().copy(
-            containerColor = ProtonTheme.colors.backgroundInvertedSecondary
-        )
-    ) {
-        Column {
-            ProtonAppSettingsItemInvert(
-                name = stringResource(id = R.string.mail_settings_app_customization_notification),
-                hint = notificationStatus,
-                onClick = onNotificationClick,
-                icon = {
-                    ProtonMainSettingsIcon(
-                        iconRes = R.drawable.ic_proton_arrow_out_over_square,
-                        contentDescription = "",
-                        tint = ProtonTheme.colors.iconHint
-                    )
-                }
-            )
-        }
-    }
-}
 
 @Composable
 private fun LanguageSettingsItem(
@@ -351,86 +288,6 @@ private fun AppIconSettingsItem(
 }
 
 @Composable
-private fun UseCombinedContactsSettingsItem(
-    modifier: Modifier = Modifier,
-    useCombinedContacts: Boolean,
-    onIntent: (AppSettingsAction) -> Unit
-) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        shape = ProtonTheme.shapes.extraLarge,
-        elevation = CardDefaults.cardElevation(),
-        colors = CardDefaults.cardColors().copy(
-            containerColor = ProtonTheme.colors.backgroundInvertedSecondary
-        )
-    ) {
-
-        ProtonSettingsToggleItem(
-            modifier = Modifier.padding(ProtonDimens.Spacing.Large),
-            name = stringResource(id = R.string.mail_settings_combined_contacts),
-            hint = stringResource(id = R.string.mail_settings_combined_contacts_hint),
-            value = useCombinedContacts,
-            onToggle = { onIntent(ToggleUseCombinedContacts(it)) }
-        )
-    }
-}
-
-@Composable
-private fun MailExperienceSettingsItem(
-    modifier: Modifier = Modifier,
-    swipeToNextEmail: Boolean,
-    actions: AppSettingsScreen.Actions,
-    onIntent: (AppSettingsAction) -> Unit
-) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        shape = ProtonTheme.shapes.extraLarge,
-        elevation = CardDefaults.cardElevation(),
-        colors = CardDefaults.cardColors().copy(
-            containerColor = ProtonTheme.colors.backgroundInvertedSecondary
-        )
-    ) {
-        Column {
-            ProtonSettingsToggleItem(
-                modifier = Modifier.padding(ProtonDimens.Spacing.Large),
-                name = stringResource(id = R.string.mail_settings_app_customization_swipe_to_next_email),
-                hint = stringResource(id = R.string.mail_settings_app_customization_swipe_to_next_email_hint),
-                value = swipeToNextEmail,
-                onToggle = { onIntent(ToggleSwipeToNextEmail(it)) }
-            )
-
-            SettingsItemDivider()
-
-            ProtonAppSettingsItemNorm(
-                name = stringResource(id = R.string.mail_settings_app_customization_customize_toolbar),
-                onClick = { actions.onCustomizeToolbarClick() },
-                icon = {
-                    ProtonMainSettingsIcon(
-                        iconRes = R.drawable.ic_proton_chevron_right,
-                        contentDescription = "",
-                        tint = ProtonTheme.colors.iconHint
-                    )
-                }
-            )
-
-            SettingsItemDivider()
-
-            ProtonAppSettingsItemNorm(
-                name = stringResource(id = R.string.mail_settings_app_customization_email_categories),
-                onClick = { actions.onEmailCategoriesClick() },
-                icon = {
-                    ProtonMainSettingsIcon(
-                        iconRes = R.drawable.ic_proton_chevron_right,
-                        contentDescription = "",
-                        tint = ProtonTheme.colors.iconHint
-                    )
-                }
-            )
-        }
-    }
-}
-
-@Composable
 private fun AdvancedSettingsItem(
     modifier: Modifier = Modifier,
     alternativeRouting: Boolean,
@@ -484,16 +341,9 @@ object AppSettingsScreen {
 
     data class Actions(
         val onThemeClick: () -> Unit,
-        val onPushNotificationsClick: () -> Unit,
         val onAutoLockClick: () -> Unit,
         val onAppIconSettingsClick: () -> Unit,
         val onAppLanguageClick: () -> Unit,
-        val onSwipeToNextEmailClick: () -> Unit,
-        val onSwipeActionsClick: () -> Unit,
-        val onNavigateToSignatureSettings: () -> Unit,
-        val onNavigateToUpselling: (UpsellingEntryPoint.Feature, UpsellingVisibility) -> Unit,
-        val onCustomizeToolbarClick: () -> Unit,
-        val onEmailCategoriesClick: () -> Unit,
         val onViewApplicationLogsClick: () -> Unit,
         val onBackClick: () -> Unit
     )

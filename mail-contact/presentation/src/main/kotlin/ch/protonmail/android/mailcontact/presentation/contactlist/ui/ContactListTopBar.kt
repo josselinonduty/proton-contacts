@@ -18,6 +18,20 @@
 
 package ch.protonmail.android.mailcontact.presentation.contactlist.ui
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.unit.dp
+import ch.protonmail.android.design.compose.theme.ProtonDimens
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
@@ -40,8 +54,10 @@ import ch.protonmail.android.mailcontact.presentation.R
 internal fun ContactListTopBar(
     modifier: Modifier = Modifier,
     actions: ContactListTopBar.Actions,
-    isAddButtonVisible: Boolean
+    isAddButtonVisible: Boolean,
+    isBusy: Boolean = false
 ) {
+    var menuExpanded by remember { mutableStateOf(false) }
     ProtonMediumTopAppBar(
         modifier = modifier.fillMaxWidth(),
         backgroundColor = ProtonTheme.colors.backgroundSecondary,
@@ -52,16 +68,16 @@ internal fun ContactListTopBar(
                 color = ProtonTheme.colors.textNorm
             )
         },
-        navigationIcon = {
-            IconButton(onClick = actions.onBackClick) {
-                Icon(
-                    tint = ProtonTheme.colors.iconNorm,
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(id = R.string.presentation_back)
+        navigationIcon = {},
+        actions = {
+            if (isBusy) {
+                CircularProgressIndicator(
+                    modifier = Modifier
+                        .padding(horizontal = ProtonDimens.Spacing.Standard)
+                        .size(20.dp),
+                    strokeWidth = 2.dp
                 )
             }
-        },
-        actions = {
             IconButton(onClick = actions.onSearchClick) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_proton_magnifier),
@@ -72,13 +88,55 @@ internal fun ContactListTopBar(
             if (isAddButtonVisible) {
                 IconButton(onClick = actions.onAddClick) {
                     Icon(
-                        painter = painterResource(id = R.drawable.ic_proton_plus),
+                        painter = painterResource(id = R.drawable.ic_proton_user_plus),
                         tint = ProtonTheme.colors.iconNorm,
                         contentDescription = stringResource(R.string.add_contact_content_description)
                     )
                 }
             }
+            Box {
+                IconButton(onClick = { menuExpanded = true }) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_proton_three_dots_vertical),
+                        tint = ProtonTheme.colors.iconNorm,
+                        contentDescription = stringResource(R.string.contact_list_more)
+                    )
+                }
+                DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
+                    MenuItem(R.drawable.ic_proton_file_arrow_in, R.string.contact_list_import_vcard) {
+                        menuExpanded = false
+                        actions.onImportVCard()
+                    }
+                    MenuItem(R.drawable.ic_proton_mobile, R.string.contact_list_import_device) {
+                        menuExpanded = false
+                        actions.onImportDeviceContacts()
+                    }
+                    MenuItem(R.drawable.ic_proton_file_arrow_out, R.string.contact_list_export_all) {
+                        menuExpanded = false
+                        actions.onExportAll()
+                    }
+                    MenuItem(R.drawable.ic_proton_users_merge, R.string.contact_list_merge_duplicates) {
+                        menuExpanded = false
+                        actions.onMergeDuplicates()
+                    }
+                    MenuItem(R.drawable.ic_proton_cog_wheel, R.string.contact_list_settings) {
+                        menuExpanded = false
+                        actions.onSettingsClick()
+                    }
+                }
+            }
         }
+    )
+}
+
+@Composable
+private fun MenuItem(@DrawableRes icon: Int, @StringRes label: Int, onClick: () -> Unit) {
+    DropdownMenuItem(
+        leadingIcon = {
+            Icon(painter = painterResource(icon), contentDescription = null, tint = ProtonTheme.colors.iconNorm)
+        },
+        text = { Text(stringResource(label), style = ProtonTheme.typography.bodyLarge) },
+        onClick = onClick
     )
 }
 
@@ -87,7 +145,12 @@ internal object ContactListTopBar {
     data class Actions(
         val onBackClick: () -> Unit,
         val onAddClick: () -> Unit,
-        val onSearchClick: () -> Unit
+        val onSearchClick: () -> Unit,
+        val onSettingsClick: () -> Unit = {},
+        val onImportVCard: () -> Unit = {},
+        val onImportDeviceContacts: () -> Unit = {},
+        val onExportAll: () -> Unit = {},
+        val onMergeDuplicates: () -> Unit = {}
     ) {
 
         companion object {

@@ -21,12 +21,7 @@ package ch.protonmail.android.mailsettings.presentation.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import ch.protonmail.android.design.compose.viewmodel.stopTimeoutMillis
-import ch.protonmail.android.mailbyoe.domain.model.ByoeTelemetryEvent
-import ch.protonmail.android.mailbyoe.domain.model.GmailConnectionSettingsAccess
-import ch.protonmail.android.mailbyoe.domain.usecase.GetGmailConnectionSettingsAccess
-import ch.protonmail.android.mailbyoe.domain.usecase.ReportByoeTelemetryEvent
 import ch.protonmail.android.mailcommon.domain.AppInformation
-import ch.protonmail.android.mailcontentsearch.domain.usecase.IsContentSearchFeatureEnabled
 import ch.protonmail.android.mailsession.domain.usecase.ObservePrimaryAccount
 import ch.protonmail.android.mailsession.presentation.mapper.AccountInformationMapper
 import ch.protonmail.android.design.compose.model.VisibilityUiModel
@@ -36,14 +31,10 @@ import ch.protonmail.android.mailsettings.presentation.settings.SettingsState.Lo
 import ch.protonmail.android.mailsettings.presentation.settings.converter.toUiModel
 import ch.protonmail.android.mailsession.domain.model.Account
 import ch.protonmail.android.mailsettings.domain.model.StorageQuota
-import ch.protonmail.android.mailspotlight.domain.model.ByoeEntryPoint
-import ch.protonmail.android.mailspotlight.domain.model.FeatureEntryPoint
-import ch.protonmail.android.mailspotlight.domain.usecase.ObserveFeatureEntryPointEnabled
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOf
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
@@ -52,67 +43,23 @@ class SettingsViewModel @Inject constructor(
     private val appInformation: AppInformation,
     observePrimaryAccount: ObservePrimaryAccount,
     observeStorageQuotaUseCase: ObserveStorageQuotaUseCase,
-    private val accountInformationMapper: AccountInformationMapper,
-    private val isContentSearchFeatureEnabled: IsContentSearchFeatureEnabled,
-    private val getGmailConnectionSettingsAccess: GetGmailConnectionSettingsAccess,
-    private val observeFeatureEntryPointEnabled: ObserveFeatureEntryPointEnabled,
-    private val reportByoeTelemetryEvent: ReportByoeTelemetryEvent
+    private val accountInformationMapper: AccountInformationMapper
 ) : ViewModel() {
 
     val state = observePrimaryAccount().flatMapLatest { account ->
-        combine(observeStorageQuotaUseCase(), observeIsByoeSettingsEnabled(account)) { storageQuota, isByoeEnabled ->
-            buildData(account, storageQuota.getOrNull(), isByoeEnabled)
-        }
+        observeStorageQuotaUseCase().map { storageQuota -> buildData(account, storageQuota.getOrNull()) }
     }.stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(stopTimeoutMillis),
         Loading
     )
 
-    // Coming back from the Gmail connection page resumes the screen, but is not a new settings view (as on iOS).
-    private var isReturningFromGmailConnection = false
-
-    private fun observeIsByoeSettingsEnabled(account: Account?) = account
-        ?.let { observeFeatureEntryPointEnabled(it.userId, FeatureEntryPoint.Byoe(ByoeEntryPoint.Settings)) }
-        ?: flowOf(false)
-
-    private suspend fun buildData(
-        account: Account?,
-        storageQuota: StorageQuota?,
-        isByoeEnabled: Boolean
-    ) = Data(
+    private fun buildData(account: Account?, storageQuota: StorageQuota?) = Data(
         userId = account?.userId,
         accountInfoUiModel = account?.let { accountInformationMapper.toUiModel(it) },
         storageQuotaUiModel = storageQuota?.let { quota ->
             VisibilityUiModel.Visible(quota.toUiModel())
         } ?: VisibilityUiModel.Hidden,
-        appInformation = appInformation,
-        isContentSearchEnabled = account != null && isContentSearchFeatureEnabled(account.userId),
-        // The feature gate decides whether the row shows. ListOnly stays hidden until the connected-addresses
-        // list exists (DAWG-111).
-        isConnectGmailVisible = account != null && isByoeEnabled &&
-            getGmailConnectionSettingsAccess(account.userId) == GmailConnectionSettingsAccess.Full
+        appInformation = appInformation
     )
-
-    /**
-     * The settings show Connect Gmail: on each resume, and when the row appears on a resumed screen. This is the
-     * Android counterpart of the SDK's BYOE settings page with Connect.
-     */
-    fun onConnectGmailShown() {
-        if (isReturningFromGmailConnection) {
-            isReturningFromGmailConnection = false
-            return
-        }
-        val userId = (state.value as? Data)?.takeIf { it.isConnectGmailVisible }?.userId ?: return
-        reportByoeTelemetryEvent(ByoeTelemetryEvent.SettingsShown, userId)
-        reportByoeTelemetryEvent(ByoeTelemetryEvent.SettingsView, userId)
-    }
-
-    /**
-     * Not reported: from Settings the web page runs the connection and reports it, and iOS sends no explore click
-     * for this row either.
-     */
-    fun onConnectGmailClicked() {
-        isReturningFromGmailConnection = true
-    }
 }
