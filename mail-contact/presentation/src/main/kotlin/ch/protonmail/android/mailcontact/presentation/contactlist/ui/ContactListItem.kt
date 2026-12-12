@@ -85,20 +85,24 @@ fun ContactListItemCard(
         )
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            Box(modifier = Modifier.padding(ProtonDimens.Spacing.Standard)) {
-                when (contact) {
-                    is ContactListItemUiModel.ContactGroup -> ContactListGroupItem(
+            when (contact) {
+                is ContactListItemUiModel.ContactGroup -> Box(modifier = Modifier.padding(ProtonDimens.Spacing.Standard)) {
+                    ContactListGroupItem(
                         contactGroup = contact,
                         actions = actions
                     )
+                }
 
-                    is ContactListItemUiModel.Contact -> {
-                        if (isSwipable) {
-                            SwipeableContactListItem(
-                                contact = contact,
-                                actions = actions
-                            )
-                        } else {
+                is ContactListItemUiModel.Contact -> {
+                    // The swipe container wraps the whole row (padding included) so the delete
+                    // background fills it instead of only the inset content.
+                    if (isSwipable) {
+                        SwipeableContactListItem(
+                            contact = contact,
+                            actions = actions
+                        )
+                    } else {
+                        Box(modifier = Modifier.padding(ProtonDimens.Spacing.Standard)) {
                             ContactListItem(
                                 contact = contact,
                                 actions = actions

@@ -57,7 +57,9 @@ fun SwipeableContactListItem(contact: ContactListItemUiModel.Contact, actions: C
         onSwipeToDeleteContact = { actions.onDeleteContactRequest(contact) },
         itemKey = contact.id.id,
         content = {
-            ContactListItem(contact = contact, actions = actions)
+            Box(modifier = Modifier.padding(ProtonDimens.Spacing.Standard)) {
+                ContactListItem(contact = contact, actions = actions)
+            }
         }
     )
 }
