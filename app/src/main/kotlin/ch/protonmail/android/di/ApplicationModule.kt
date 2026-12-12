@@ -37,6 +37,7 @@ import dagger.hilt.components.SingletonComponent
 import me.proton.core.account.domain.entity.AccountType
 import me.proton.core.domain.entity.AppStore
 import me.proton.core.domain.entity.Product
+
 import javax.inject.Singleton
 
 @Module

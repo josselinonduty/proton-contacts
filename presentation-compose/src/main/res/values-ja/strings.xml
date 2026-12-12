@@ -18,5 +18,4 @@
   -->
 <resources>
   <string name="drawer_menu_description">メニュー</string>
-  <string name="topbar_back_description">戻る</string>
 </resources>

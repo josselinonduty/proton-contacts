@@ -25,6 +25,7 @@ import ch.protonmail.android.mailbugreport.presentation.ui.ApplicationLogsPeekVi
 import ch.protonmail.android.mailcontact.domain.model.ContactGroupId
 import ch.protonmail.android.mailcontact.domain.model.ContactId
 import ch.protonmail.android.mailcontact.presentation.contactdetails.ui.ContactDetailsScreen.CONTACT_DETAILS_ID_KEY
+import ch.protonmail.android.mailcontact.presentation.contactform.ContactFormScreen
 import ch.protonmail.android.mailcontact.presentation.contactform.ContactFormScreen.CONTACT_FORM_ID_KEY
 import ch.protonmail.android.mailcontact.presentation.contactgroupdetails.ContactGroupDetailsScreen.CONTACT_GROUP_DETAILS_ID_KEY
 import ch.protonmail.android.mailpinlock.presentation.autolock.model.AutoLockInsertionMode
@@ -51,12 +52,10 @@ sealed class Destination(val route: String) {
                 route.replace(CONTACT_GROUP_DETAILS_ID_KEY.wrap(), contactGroupId.id)
         }
 
-        /** Create (id = "new") or edit (id = contact id) a contact. */
+        /** Create or edit a contact: the id is [ContactFormScreen.NEW_CONTACT] for a new one. */
         object ContactForm : Destination("contacts/form/${CONTACT_FORM_ID_KEY.wrap()}") {
 
-            const val NEW = "new"
-
-            fun create() = route.replace(CONTACT_FORM_ID_KEY.wrap(), NEW)
+            fun create() = route.replace(CONTACT_FORM_ID_KEY.wrap(), ContactFormScreen.NEW_CONTACT)
             fun edit(contactId: ContactId) = route.replace(CONTACT_FORM_ID_KEY.wrap(), contactId.id)
         }
 
@@ -100,7 +99,6 @@ sealed class Destination(val route: String) {
         object ApplicationDebug : Destination("settings/appDebug")
         object ApplicationDebugDangerZone : Destination("settings/appDebug/dangerZone")
         object ApplicationDebugDatabaseExport : Destination("settings/appDebug/databaseExport")
-        object ApplicationDebugAppState : Destination("settings/appDebug/appState")
         object ApplicationLogs : Destination("settings/applicationLogs")
         object ApplicationLogsView : Destination("settings/applicationLogs/view/${ApplicationLogsViewMode.wrap()}") {
 

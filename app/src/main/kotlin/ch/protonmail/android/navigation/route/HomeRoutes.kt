@@ -18,7 +18,10 @@
 
 package ch.protonmail.android.navigation.route
 
-import ch.protonmail.android.feature.devicecontacts.DeviceContactScreen
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.net.toUri
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.dialog
@@ -27,6 +30,7 @@ import ch.protonmail.android.design.compose.navigation.get
 import ch.protonmail.android.design.compose.theme.ProtonInvertedTheme
 import ch.protonmail.android.feature.account.RemoveAccountDialog
 import ch.protonmail.android.feature.account.SignOutAccountDialog
+import ch.protonmail.android.feature.devicecontacts.DeviceContactScreen
 import ch.protonmail.android.feature.devicecontacts.ImportDeviceContactsScreen
 import ch.protonmail.android.mailcommon.presentation.extension.navigateBack
 import ch.protonmail.android.mailcontact.domain.model.ContactId
@@ -112,7 +116,10 @@ internal fun NavGraphBuilder.addAppSettings(navController: NavHostController) {
     }
 }
 
-internal fun NavGraphBuilder.addContacts(navController: NavHostController, showErrorSnackbar: (message: String) -> Unit) {
+internal fun NavGraphBuilder.addContacts(
+    navController: NavHostController,
+    showErrorSnackbar: (message: String) -> Unit
+) {
     composableWithTransitions(
         route = Destination.Screen.Contacts.route,
         transitions = RouteTransitionSpec.Contacts
@@ -121,11 +128,12 @@ internal fun NavGraphBuilder.addContacts(navController: NavHostController, showE
             listActions = ContactListScreen.Actions.Empty.copy(
                 onNavigateToNewContactForm = { navController.navigate(Destination.Screen.ContactForm.create()) },
                 onNavigateToContactSearch = { navController.navigate(Destination.Screen.ContactSearch.route) },
-                onContactSelected = { contactId -> navController.navigate(Destination.Screen.ContactDetails(contactId)) },
+                onContactSelected = { contactId ->
+                    navController.navigate(Destination.Screen.ContactDetails(contactId))
+                },
                 onContactGroupSelected = { contactGroupId ->
                     navController.navigate(Destination.Screen.ContactGroupDetails(contactGroupId))
                 },
-                onBackClick = {},
                 exitWithErrorMessage = { message -> showErrorSnackbar(message) },
                 onNavigateToSettings = { navController.navigate(Destination.Screen.Settings.route) },
                 onNavigateToMergeContacts = { navController.navigate(Destination.Screen.MergeContacts.route) },
@@ -213,20 +221,15 @@ internal fun NavGraphBuilder.addContactGroupDetails(
     onOpenContact: (ContactId) -> Unit,
     showFeatureMissingSnackbar: () -> Unit
 ) {
-    composableWithTransitions(route = Destination.Screen.ContactGroupDetails.route) { entry ->
-        val context = androidx.compose.ui.platform.LocalContext.current
+    composableWithTransitions(route = Destination.Screen.ContactGroupDetails.route) {
+        val context = LocalContext.current
         ContactGroupDetailsScreen(
             actions = ContactGroupDetailsScreen.Actions(
                 onBack = { navController.navigateBack() },
                 onShowErrorSnackbar = onShowErrorSnackbar,
                 onSendGroupMessage = { _, members ->
-                    VCardFiles.startSafely(
-                        context,
-                        android.content.Intent(
-                            android.content.Intent.ACTION_SENDTO,
-                            android.net.Uri.parse("mailto:" + members.joinToString(",") { android.net.Uri.encode(it, "@+") })
-                        )
-                    )
+                    val recipients = members.joinToString(",") { Uri.encode(it, "@+") }
+                    VCardFiles.startSafely(context, Intent(Intent.ACTION_SENDTO, "mailto:$recipients".toUri()))
                 },
                 onOpenContact = onOpenContact,
                 showFeatureMissingSnackbar = showFeatureMissingSnackbar

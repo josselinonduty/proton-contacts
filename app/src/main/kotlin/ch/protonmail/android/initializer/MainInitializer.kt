@@ -22,9 +22,9 @@ import android.content.Context
 import androidx.startup.AppInitializer
 import androidx.startup.Initializer
 import ch.protonmail.android.BuildConfig
+import ch.protonmail.android.feature.devicecontacts.DeviceContactsSyncInitializer
 import ch.protonmail.android.initializer.background.BackgroundExecutionInitializer
 import ch.protonmail.android.initializer.strictmode.StrictModeInitializer
-import ch.protonmail.android.feature.devicecontacts.DeviceContactsSyncInitializer
 import me.proton.android.core.humanverification.presentation.ChallengeInitializer
 
 class MainInitializer : Initializer<Unit> {

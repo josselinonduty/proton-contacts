@@ -22,7 +22,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import ch.protonmail.android.api.AccountApiProvider
-import ch.protonmail.android.mailcommon.presentation.Effect
 import ch.protonmail.android.mailfeatureflags.domain.annotation.IsUpsellEnabled
 import ch.protonmail.android.mailfeatureflags.domain.model.FeatureFlag
 import ch.protonmail.android.mailsession.domain.model.Account
@@ -33,7 +32,6 @@ import ch.protonmail.android.navigation.model.LauncherState
 import ch.protonmail.android.navigation.model.LauncherState.AccountNeeded
 import ch.protonmail.android.navigation.model.LauncherState.PrimaryExist
 import ch.protonmail.android.navigation.model.LauncherState.Processing
-import ch.protonmail.android.navigation.model.LauncherState.ProcessingAfterMigration
 import ch.protonmail.android.navigation.model.LauncherState.StepNeeded
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,10 +44,10 @@ import kotlinx.coroutines.launch
 import me.proton.android.core.payment.presentation.PaymentOrchestrator
 import me.proton.android.core.payment.presentation.onUpgradeResult
 import me.proton.core.domain.entity.UserId
+
 import javax.inject.Inject
 
 @HiltViewModel
-@SuppressWarnings("NotImplementedDeclaration", "UnusedPrivateMember")
 class LauncherViewModel @Inject constructor(
     private val accountApiProvider: AccountApiProvider,
     private val paymentOrchestrator: PaymentOrchestrator,
@@ -58,33 +56,27 @@ class LauncherViewModel @Inject constructor(
     @IsUpsellEnabled private val isUpsellEnabled: FeatureFlag<Boolean>
 ) : ViewModel() {
 
-    private val _duplicateDialogErrorEffect = MutableStateFlow<Effect<Unit>>(Effect.empty())
-    val duplicateDialogErrorEffect = _duplicateDialogErrorEffect.asStateFlow()
-
     private val mutableState = MutableStateFlow(Processing)
     val state: StateFlow<LauncherState> = mutableState.asStateFlow()
-
-    private val mutableOpenInBrowserEffect = MutableStateFlow<Effect<OpenInBrowser>>(Effect.empty())
-    val openInBrowserEffect = mutableOpenInBrowserEffect.asStateFlow()
 
     init {
         viewModelScope.launch { observeStoredAccounts() }
     }
 
-    private suspend fun observeStoredAccounts(afterMigration: Boolean = false) {
-        // A cold start already has the flags of the last session, so only a sign-in, sign-up or migration waits.
+    private suspend fun observeStoredAccounts() {
+        // A cold start already has the flags of the last session, so only a sign-in or sign-up waits.
         // The accounts ready at launch are read from the store: the accounts flow can start with an empty list while
         // the stored accounts load. After that, an account that becomes ready, or leaving PrimaryExist (a sign-out or
         // a login step), arms the wait again.
         val storedReadyUserIds = userSessionRepository.getReadyUserIds()
-        var waitForFeatureFlags = afterMigration || storedReadyUserIds.isEmpty()
+        var waitForFeatureFlags = storedReadyUserIds.isEmpty()
         var previousState: LauncherState? = null
         var previousReadyUserIds = storedReadyUserIds
         userSessionRepository.observeAccounts()
             // A repeated value would cancel and restart a running wait.
             .distinctUntilChanged()
             .mapLatest { accounts ->
-                val state = accounts.toLauncherState(afterMigration)
+                val state = accounts.toLauncherState()
                 val readyUserIds = accounts.filter { it.state == AccountState.Ready }.map { it.userId }.toSet()
                 val signedInUserId = (readyUserIds - previousReadyUserIds).firstOrNull()
                 // An empty list is the store loading, or every account removed, so the known accounts stay.
@@ -94,7 +86,7 @@ class LauncherViewModel @Inject constructor(
                 if (previousState == PrimaryExist && state != PrimaryExist) waitForFeatureFlags = true
                 previousState = state
                 if (state == PrimaryExist && waitForFeatureFlags) {
-                    setState(if (afterMigration) ProcessingAfterMigration else Processing)
+                    setState(Processing)
                     // The account that just became ready is the one signing in. An added account becomes the
                     // primary one only seconds later, so the primary account is only the fallback.
                     (signedInUserId ?: userSessionRepository.observePrimaryUserId().first())
@@ -110,7 +102,7 @@ class LauncherViewModel @Inject constructor(
         mutableState.value = state
     }
 
-    private fun List<Account>.toLauncherState(afterMigration: Boolean): LauncherState = when {
+    private fun List<Account>.toLauncherState(): LauncherState = when {
         isEmpty() || all { it.state == AccountState.Disabled } -> AccountNeeded
 
         any { it.state == AccountState.TwoPasswordNeeded } ||
@@ -118,8 +110,6 @@ class LauncherViewModel @Inject constructor(
             any { it.state == AccountState.NewPassNeeded } -> StepNeeded
 
         any { it.state == AccountState.Ready } -> PrimaryExist
-
-        afterMigration -> ProcessingAfterMigration
 
         else -> Processing
     }
@@ -147,15 +137,10 @@ class LauncherViewModel @Inject constructor(
             when (action) {
                 is Action.AddAccount -> onAddAccount()
                 is Action.OpenPasswordManagement -> onOpenPasswordManagement(action.userId)
-                is Action.OpenRecoveryEmail -> onOpenRecoveryEmail()
-                is Action.OpenReport -> onOpenReport()
                 is Action.OpenSecurityKeys -> onOpenSecurityKeys()
                 is Action.OpenSubscription -> onOpenSubscription()
-                is Action.RequestNotificationPermission -> onRequestNotificationPermission()
                 is Action.SignIn -> onSignIn(action.userId)
-                is Action.SignUp -> onSignUp()
                 is Action.SwitchToAccount -> onSwitchToAccount(action.userId)
-                is Action.BrowserUnavailable -> Unit
             }
         }
     }
@@ -166,14 +151,6 @@ class LauncherViewModel @Inject constructor(
 
     private fun onOpenPasswordManagement(userId: UserId?) {
         accountApiProvider.startSettings(requireNotNull(userId))
-    }
-
-    private fun onOpenRecoveryEmail() {
-        TODO("ET - Not yet implemented")
-    }
-
-    private fun onOpenReport() {
-        TODO("ET - Not yet implemented")
     }
 
     private fun onOpenSubscription() = viewModelScope.launch {
@@ -191,34 +168,17 @@ class LauncherViewModel @Inject constructor(
         accountApiProvider.startSignIn(address)
     }
 
-    private fun onSignUp() = viewModelScope.launch {
-        accountApiProvider.startSignUp()
-    }
-
     private fun onSwitchToAccount(userId: UserId) = viewModelScope.launch {
         accountApiProvider.switchAccount(userId)
     }
-
-    private fun onDuplicateAccountError() = _duplicateDialogErrorEffect.tryEmit(Effect.of(Unit))
-
-    private fun onRequestNotificationPermission() = Unit
-
-    data class OpenInBrowser(val link: String, val closeApp: Boolean)
 
     sealed interface Action {
 
         data object AddAccount : Action
         data class OpenPasswordManagement(val userId: UserId?) : Action
-        data object OpenRecoveryEmail : Action
-        data object OpenReport : Action
         data object OpenSecurityKeys : Action
         data object OpenSubscription : Action
-        data object RequestNotificationPermission : Action
         data class SignIn(val userId: UserId?) : Action
-        data object SignUp : Action
         data class SwitchToAccount(val userId: UserId) : Action
-
-        /** The connect Gmail web link could not be opened in a browser, so the app stays open. */
-        data object BrowserUnavailable : Action
     }
 }

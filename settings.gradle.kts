@@ -86,30 +86,20 @@ include(":benchmark")
 include(":coverage")
 include(":detekt-rules")
 
-
-
 include(":mail-bugreport:dagger")
 include(":mail-bugreport:data")
 include(":mail-bugreport:domain")
 include(":mail-bugreport:presentation")
-
-
 
 include(":mail-common:dagger")
 include(":mail-common:data")
 include(":mail-common:domain")
 include(":mail-common:presentation")
 
-
 include(":mail-contact:dagger")
 include(":mail-contact:data")
 include(":mail-contact:domain")
 include(":mail-contact:presentation")
-
-
-
-
-
 
 include(":mail-events:dagger")
 include(":mail-events:data")
@@ -125,9 +115,6 @@ include(":mail-label:dagger")
 include(":mail-label:data")
 include(":mail-label:domain")
 
-
-
-
 include(":mail-settings:dagger")
 include(":mail-settings:data")
 include(":mail-settings:domain")
@@ -138,23 +125,16 @@ include(":mail-pin-lock:domain")
 include(":mail-pin-lock:data")
 include(":mail-pin-lock:presentation")
 
-
-
-
 include(":mail-session:dagger")
 include(":mail-session:data")
 include(":mail-session:domain")
 include(":mail-session:presentation")
 
-
-
 include(":mail-snooze:domain")
-
 
 include(":mail-crash-record:dagger")
 include(":mail-crash-record:data")
 include(":mail-crash-record:domain")
-
 
 include(":uicomponents")
 include(":design-system")

@@ -26,8 +26,11 @@ import android.os.Bundle
 import android.provider.ContactsContract
 import ch.protonmail.android.R
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import me.proton.core.domain.entity.UserId
 import timber.log.Timber
+
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -48,22 +51,29 @@ class DeviceContactsAccounts @Inject constructor(
 
     fun userIdOf(account: Account): UserId? = accountManager.getUserData(account, KEY_USER_ID)?.let(::UserId)
 
-    fun accountFor(userId: UserId): Account? = accounts().firstOrNull { userIdOf(it) == userId }
+    suspend fun accountFor(userId: UserId): Account? = withContext(Dispatchers.IO) {
+        accounts().firstOrNull { userIdOf(it) == userId }
+    }
 
     /** Creates or renames the account of [userId], and turns automatic sync on. */
-    fun ensureAccount(userId: UserId, name: String): Account {
-        val existing = accountFor(userId)
-        val account = when {
-            existing == null -> Account(name, accountType).also {
-                val added = accountManager.addAccountExplicitly(it, null, Bundle().apply { putString(KEY_USER_ID, userId.id) })
-                if (!added) Timber.w("Device contacts: could not add account")
-                makeContactsVisible(it)
+    suspend fun ensureAccount(userId: UserId, name: String): Account {
+        val account = withContext(Dispatchers.IO) {
+            val existing = accounts().firstOrNull { userIdOf(it) == userId }
+            when {
+                existing == null -> Account(name, accountType).also {
+                    val userData = Bundle().apply { putString(KEY_USER_ID, userId.id) }
+                    val added = accountManager.addAccountExplicitly(it, null, userData)
+                    if (!added) Timber.w("Device contacts: could not add account")
+                    makeContactsVisible(it)
+                }
+
+                // Renaming blocks until the account manager answers, so it must not run on the caller's thread.
+                existing.name != name -> runCatching {
+                    accountManager.renameAccount(existing, name, null, null).result
+                }.getOrNull() ?: existing
+
+                else -> existing
             }
-
-            existing.name != name -> runCatching { accountManager.renameAccount(existing, name, null, null).result }
-                .getOrNull() ?: existing
-
-            else -> existing
         }
         ContentResolver.setIsSyncable(account, ContactsContract.AUTHORITY, 1)
         ContentResolver.setSyncAutomatically(account, ContactsContract.AUTHORITY, true)
@@ -79,7 +89,11 @@ class DeviceContactsAccounts @Inject constructor(
         }
     }
 
-    fun requestSync(account: Account, manual: Boolean = false, upload: Boolean = false) {
+    fun requestSync(
+        account: Account,
+        manual: Boolean = false,
+        upload: Boolean = false
+    ) {
         val extras = Bundle().apply {
             if (upload) putBoolean(ContentResolver.SYNC_EXTRAS_UPLOAD, true)
             if (manual) {

@@ -88,10 +88,6 @@
   <string name="common_error_loading_actions">Încărcarea acțiunilor a eșuat.</string>
   <string name="yesterday">Ieri</string>
   <!-- notification channels -->
-  <string name="email_notification_channel_name">Mesaje</string>
-  <string name="login_notification_channel_name">Alerte de autentificare</string>
-  <string name="email_notification_channel_description">Notificări mesaje primite</string>
-  <string name="login_notification_channel_description">Notificări conectări noi</string>
   <string name="auth_badge_official">Oficial</string>
   <string name="intent_failure_no_app_found_to_handle_this_action">Nu există vreo aplicație asociată acestei acțiuni.</string>
   <string name="mailbox_action_delete_dialog_button_cancel">Anulare</string>

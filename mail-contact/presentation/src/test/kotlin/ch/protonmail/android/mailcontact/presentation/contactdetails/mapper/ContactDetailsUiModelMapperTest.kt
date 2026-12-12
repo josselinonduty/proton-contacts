@@ -1,8 +1,23 @@
+/*
+ * Copyright (c) 2022 Proton Technologies AG
+ * This file is part of Proton Technologies AG and Proton Mail.
+ *
+ * Proton Mail is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Proton Mail is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Proton Mail. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 package ch.protonmail.android.mailcontact.presentation.contactdetails.mapper
 
-import java.time.Month
-import java.time.format.TextStyle
-import java.util.Locale
 import androidx.compose.ui.graphics.Color
 import arrow.core.right
 import ch.protonmail.android.mailcommon.domain.model.AvatarInformation
@@ -33,6 +48,10 @@ import ch.protonmail.android.mailcontact.presentation.contactdetails.model.Quick
 import ch.protonmail.android.testdata.contact.ContactIdTestData
 import io.mockk.every
 import io.mockk.mockk
+
+import java.time.Month
+import java.time.format.TextStyle
+import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -138,16 +157,22 @@ internal class ContactDetailsUiModelMapperTest {
             ),
             quickActionUiModels = listOf(
                 QuickActionUiModel(
-                    quickActionType = QuickActionType.Message,
-                    icon = R.drawable.ic_proton_pen_square,
-                    label = R.string.contact_details_quick_action_message,
-                    isEnabled = true
-                ),
-                QuickActionUiModel(
                     quickActionType = QuickActionType.Call,
                     icon = R.drawable.ic_proton_phone,
                     label = R.string.contact_details_quick_action_call,
                     isEnabled = false
+                ),
+                QuickActionUiModel(
+                    quickActionType = QuickActionType.Sms,
+                    icon = R.drawable.ic_proton_speech_bubble,
+                    label = R.string.contact_details_quick_action_sms,
+                    isEnabled = false
+                ),
+                QuickActionUiModel(
+                    quickActionType = QuickActionType.Message,
+                    icon = R.drawable.ic_proton_envelope,
+                    label = R.string.contact_details_quick_action_email,
+                    isEnabled = true
                 ),
                 QuickActionUiModel(
                     quickActionType = QuickActionType.Share,
@@ -276,5 +301,5 @@ internal class ContactDetailsUiModelMapperTest {
         assertEquals(expectedBadges, emailItem.badges)
     }
 
-    private fun getMonthName(month: Int): String = Month.of(month).getDisplayName(TextStyle.FULL, Locale.US)
+    private fun getMonthName(month: Int): String = Month.of(month).getDisplayName(TextStyle.FULL, Locale.getDefault())
 }

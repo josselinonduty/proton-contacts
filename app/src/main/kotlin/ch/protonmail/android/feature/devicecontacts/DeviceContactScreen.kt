@@ -72,8 +72,10 @@ import ch.protonmail.android.mailcontact.domain.model.form.ContactFormDate
 import ch.protonmail.android.mailcontact.domain.model.form.EmailKind
 import ch.protonmail.android.mailcontact.domain.model.form.OtherKind
 import ch.protonmail.android.mailcontact.domain.model.form.PhoneKind
+import ch.protonmail.android.mailcontact.domain.model.form.bestName
 import ch.protonmail.android.mailcontact.domain.usecase.MergeContacts
 import ch.protonmail.android.mailcontact.domain.usecase.SaveContactForm
+import ch.protonmail.android.mailcontact.presentation.R as ContactR
 import ch.protonmail.android.mailcontact.presentation.share.VCardFiles
 import ch.protonmail.android.mailsession.domain.usecase.ObservePrimaryUserId
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -88,8 +90,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+
 import javax.inject.Inject
-import ch.protonmail.android.mailcontact.presentation.R as ContactR
 
 object DeviceContactScreen {
 
@@ -115,7 +117,9 @@ class DeviceContactViewModel @Inject constructor(
     private val saveContactForm: SaveContactForm
 ) : ViewModel() {
 
-    private val contactId: Long? = savedStateHandle.get<String>(DeviceContactScreen.DEVICE_CONTACT_ID_KEY)?.toLongOrNull()
+    private val contactId: Long? = savedStateHandle
+        .get<String>(DeviceContactScreen.DEVICE_CONTACT_ID_KEY)
+        ?.toLongOrNull()
     private val primaryUserId = observePrimaryUserId().filterNotNull()
 
     private val mutableState = MutableStateFlow(DeviceContactState())
@@ -128,7 +132,7 @@ class DeviceContactViewModel @Inject constructor(
                 it.copy(
                     isLoading = false,
                     form = loaded?.first,
-                    name = loaded?.first?.let(::nameOf).orEmpty(),
+                    name = loaded?.first?.bestName.orEmpty(),
                     accounts = loaded?.second.orEmpty()
                 )
             }
@@ -174,10 +178,6 @@ class DeviceContactViewModel @Inject constructor(
         if (forms.isEmpty()) return@runCatching null
         forms.values.reduce { acc, form -> MergeContacts.mergeForms(acc, form) } to accountNames.joinToString(", ")
     }.onFailure { Timber.w(it, "Could not read device contact") }.getOrNull()
-
-    private fun nameOf(form: ContactForm) = form.displayName
-        .ifBlank { listOf(form.firstName, form.lastName).joinToString(" ").trim() }
-        .ifBlank { form.emails.firstOrNull()?.address ?: form.phones.firstOrNull()?.number.orEmpty() }
 }
 
 @Composable
@@ -290,7 +290,11 @@ fun DeviceContactScreen(
                     }
                 }
                 form.emails.forEach { email ->
-                    DetailCard(email.kind.label(), email.address, onClick = { VCardFiles.email(context, email.address) })
+                    DetailCard(
+                        email.kind.label(),
+                        email.address,
+                        onClick = { VCardFiles.email(context, email.address) }
+                    )
                 }
                 form.addresses.filterNot { it.isBlank }.forEach { address ->
                     val text = listOf(

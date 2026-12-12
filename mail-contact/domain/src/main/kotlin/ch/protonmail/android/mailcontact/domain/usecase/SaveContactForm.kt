@@ -31,6 +31,7 @@ import ch.protonmail.android.mailcontact.domain.repository.ContactEditorReposito
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import me.proton.core.domain.entity.UserId
+
 import javax.inject.Inject
 
 /**
@@ -47,11 +48,14 @@ class SaveContactForm @Inject constructor(
             ifRight = { editor -> editor.saveAs(form) }
         )
 
-    suspend fun update(userId: UserId, contactId: ContactId, form: ContactForm): Either<DataError, Unit> =
-        contactEditorRepository.editContact(userId, contactId).fold(
-            ifLeft = { it.left() },
-            ifRight = { editor -> editor.saveAs(form) }
-        )
+    suspend fun update(
+        userId: UserId,
+        contactId: ContactId,
+        form: ContactForm
+    ): Either<DataError, Unit> = contactEditorRepository.editContact(userId, contactId).fold(
+        ifLeft = { it.left() },
+        ifRight = { editor -> editor.saveAs(form) }
+    )
 
     private suspend fun ContactEditor.saveAs(target: ContactForm): Either<DataError, Unit> = try {
         replay(form.value, target).forEach { send(it) }
@@ -120,6 +124,10 @@ class SaveContactForm @Inject constructor(
                     add(ContactFormEvent.UpdateOtherValue(i, other.value))
                 }
             }
+            addDateAndGenderChanges(current, target)
+        }
+
+        private fun MutableList<ContactFormEvent>.addDateAndGenderChanges(current: ContactForm, target: ContactForm) {
             if (current.birthday != target.birthday) {
                 add(target.birthday?.let { ContactFormEvent.UpdateBirthday(it) } ?: ContactFormEvent.DeleteBirthday)
             }

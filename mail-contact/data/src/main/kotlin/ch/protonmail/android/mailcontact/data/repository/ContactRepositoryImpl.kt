@@ -32,10 +32,10 @@ import ch.protonmail.android.mailcontact.domain.model.GroupedContacts
 import ch.protonmail.android.mailcontact.domain.repository.ContactRepository
 import kotlinx.coroutines.flow.Flow
 import me.proton.core.domain.entity.UserId
+
 import javax.inject.Inject
 import javax.inject.Singleton
 
-@Suppress("NotImplementedDeclaration")
 @Singleton
 class ContactRepositoryImpl @Inject constructor(
     private val localContactDataSource: RustContactDataSource
@@ -64,7 +64,6 @@ class ContactRepositoryImpl @Inject constructor(
         userId: UserId,
         deviceContacts: DeviceContactsWithSignature
     ): Either<DataError, Unit> = localContactDataSource.preloadContactSuggestions(userId, deviceContacts)
-
 
     override suspend fun getContactDetails(userId: UserId, contactId: ContactId): Either<DataError, ContactDetailCard> =
         localContactDataSource.getContactDetails(userId, contactId.toLocalContactId())

@@ -18,19 +18,18 @@
 
 package ch.protonmail.android.navigation.route
 
-import ch.protonmail.android.mailcontact.presentation.share.VCardFiles
 import android.net.Uri
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.dialog
-import ch.protonmail.android.design.compose.navigation.require
 import ch.protonmail.android.design.compose.theme.ProtonInvertedTheme
 import ch.protonmail.android.mailbugreport.presentation.ui.ApplicationLogsPeekView
 import ch.protonmail.android.mailbugreport.presentation.ui.ApplicationLogsScreen
 import ch.protonmail.android.mailbugreport.presentation.ui.report.BugReportScreen
 import ch.protonmail.android.mailcommon.presentation.extension.navigateBack
+import ch.protonmail.android.mailcontact.presentation.share.VCardFiles
 import ch.protonmail.android.mailfeatureflags.presentation.ui.FeatureFlagOverridesScreen
 import ch.protonmail.android.mailpinlock.presentation.autolock.model.DialogType
 import ch.protonmail.android.mailpinlock.presentation.autolock.ui.AutoLockIntervalDialog
@@ -102,7 +101,6 @@ internal fun NavGraphBuilder.addAppIconSettings(navController: NavHostController
     }
 }
 
-@Suppress("ForbiddenComment")
 internal fun NavGraphBuilder.addAutoLockSettings(navController: NavHostController) {
     composableWithTransitions(route = Screen.AutoLockSettings.route) {
         ProtonInvertedTheme {
@@ -161,7 +159,6 @@ internal fun NavGraphBuilder.addPinDialog(navController: NavHostController) {
         )
     }
 }
-
 
 internal fun NavGraphBuilder.addAutoLockIntervalSettings(navController: NavHostController) {
     dialog(route = Screen.AutoLockInterval.route) {

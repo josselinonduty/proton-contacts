@@ -40,11 +40,9 @@ interface AccountApiProvider {
     fun unregister()
     fun startAddAccount()
     fun startSignIn(username: String?)
-    fun startSignUp()
     fun startSettings(userId: UserId)
     fun startSecurityKeys()
 
-    suspend fun disableAccount(userId: UserId)
     suspend fun deleteAccount(userId: UserId)
     suspend fun switchAccount(userId: UserId)
 }

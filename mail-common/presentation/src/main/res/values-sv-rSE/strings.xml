@@ -88,10 +88,6 @@
   <string name="common_error_loading_actions">Misslyckades ladda åtgärder</string>
   <string name="yesterday">Igår</string>
   <!-- notification channels -->
-  <string name="email_notification_channel_name">E-post</string>
-  <string name="login_notification_channel_name">Inloggningsvarningar</string>
-  <string name="email_notification_channel_description">Inkommande e-postaviseringar</string>
-  <string name="login_notification_channel_description">Nya inloggningsaviseringar</string>
   <string name="auth_badge_official">Officiell</string>
   <string name="intent_failure_no_app_found_to_handle_this_action">Ingen app hittades för att hantera denna åtgärd</string>
   <string name="mailbox_action_delete_dialog_button_cancel">Avbryt</string>

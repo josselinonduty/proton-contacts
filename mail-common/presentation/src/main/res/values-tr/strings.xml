@@ -88,10 +88,6 @@
   <string name="common_error_loading_actions">İşlemler yüklenemedi</string>
   <string name="yesterday">Dün</string>
   <!-- notification channels -->
-  <string name="email_notification_channel_name">E-postalar</string>
-  <string name="login_notification_channel_name">Oturum açma uyarıları</string>
-  <string name="email_notification_channel_description">Gelen e-posta bildirimleri</string>
-  <string name="login_notification_channel_description">Yeni oturumların bildirimleri</string>
   <string name="auth_badge_official">Resmi</string>
   <string name="intent_failure_no_app_found_to_handle_this_action">Bu işlemi yapacak bir uygulama bulunamadı</string>
   <string name="mailbox_action_delete_dialog_button_cancel">İptal</string>

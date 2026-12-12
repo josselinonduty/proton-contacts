@@ -36,9 +36,6 @@
   <string name="add_contact">添加联系人</string>
   <string name="add_contact_group">添加联系人群组</string>
   <string name="add_contact_content_description">添加联系人</string>
-  <string name="new_contact">新建联系人</string>
-  <string name="new_group">新建群组</string>
-  <string name="import_contact">上传本机通讯录</string>
   <string name="contact_deleted">联系人已删除</string>
   <string name="contact_delete_dialog_title">是否删除 %1$s？</string>
   <string name="contact_delete_dialog_text">该联系人将从您的联系人列表中删除。</string>
@@ -89,9 +86,4 @@
   <plurals name="contact_group_details_number_of_contacts">
     <item quantity="other">%1$d 个联系人</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">网络应用中可用</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">忽略</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">暂不支持在应用中创建联系人或群组。目前您可以通过网络应用进行创建，并同步到您的设备。</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">暂不支持在应用中编辑联系人或群组。目前您可以通过网络应用进行创建，并同步到您的设备。</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">在网页上继续</string>
 </resources>

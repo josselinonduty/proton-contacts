@@ -39,17 +39,16 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import ch.protonmail.android.mailcommon.presentation.compose.Avatar
-import ch.protonmail.android.mailcommon.presentation.model.string
-import ch.protonmail.android.mailcontact.presentation.model.ContactListItemUiModel
-import ch.protonmail.android.mailcontact.presentation.utils.ContactFeatureFlags.ContactDetails
 import ch.protonmail.android.design.compose.theme.ProtonDimens
 import ch.protonmail.android.design.compose.theme.ProtonTheme
 import ch.protonmail.android.design.compose.theme.bodyLargeNorm
 import ch.protonmail.android.design.compose.theme.bodyMediumWeak
+import ch.protonmail.android.mailcommon.presentation.compose.Avatar
 import ch.protonmail.android.mailcommon.presentation.compose.MailDimens
+import ch.protonmail.android.mailcommon.presentation.model.string
+import ch.protonmail.android.mailcontact.presentation.model.ContactListItemUiModel
 import ch.protonmail.android.mailcontact.presentation.previewdata.ContactListPreviewData
-
+import ch.protonmail.android.mailcontact.presentation.utils.ContactFeatureFlags.ContactDetails
 
 @Composable
 fun ContactListItemCard(
@@ -86,7 +85,9 @@ fun ContactListItemCard(
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             when (contact) {
-                is ContactListItemUiModel.ContactGroup -> Box(modifier = Modifier.padding(ProtonDimens.Spacing.Standard)) {
+                is ContactListItemUiModel.ContactGroup -> Box(
+                    modifier = Modifier.padding(ProtonDimens.Spacing.Standard)
+                ) {
                     ContactListGroupItem(
                         contactGroup = contact,
                         actions = actions

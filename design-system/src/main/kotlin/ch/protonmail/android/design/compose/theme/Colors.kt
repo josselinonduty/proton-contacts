@@ -336,7 +336,6 @@ class ProtonColors(
     )
         internal set
 
-
     var interactionFabNorm: Color by mutableStateOf(interactionFabNorm, structuralEqualityPolicy())
         internal set
     var interactionFabPressed: Color by mutableStateOf(interactionFabPressed, structuralEqualityPolicy())

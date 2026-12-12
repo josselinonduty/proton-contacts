@@ -19,7 +19,6 @@
 package ch.protonmail.android.mailcontact.presentation.contactlist
 
 import ch.protonmail.android.mailcommon.presentation.Effect
-import ch.protonmail.android.mailcommon.presentation.model.BottomSheetVisibilityEffect
 import ch.protonmail.android.mailcommon.presentation.model.TextUiModel
 import ch.protonmail.android.mailcontact.presentation.model.ContactListItemUiModel
 import ch.protonmail.android.mailcontact.presentation.model.GroupedContactListItemsUiModel
@@ -33,30 +32,18 @@ sealed interface ContactListState {
 
     sealed interface Loaded : ContactListState {
 
-        val bottomSheetVisibilityEffect: Effect<BottomSheetVisibilityEffect>
         val openContactSearch: Effect<Boolean>
-        val bottomSheetType: BottomSheetType
 
         data class Data(
-            override val bottomSheetVisibilityEffect: Effect<BottomSheetVisibilityEffect> = Effect.empty(),
             override val openContactSearch: Effect<Boolean> = Effect.empty(),
-            override val bottomSheetType: BottomSheetType = BottomSheetType.Menu,
             val showDeleteConfirmDialog: Effect<ContactListItemUiModel.Contact> = Effect.empty(),
             val showDeleteConfirmationSnackbar: Effect<TextUiModel> = Effect.empty(),
             val groupedContacts: ImmutableList<GroupedContactListItemsUiModel>
         ) : Loaded
 
         data class Empty(
-            override val bottomSheetVisibilityEffect: Effect<BottomSheetVisibilityEffect> = Effect.empty(),
-            override val openContactSearch: Effect<Boolean> = Effect.empty(),
-            override val bottomSheetType: BottomSheetType = BottomSheetType.RedirectToWeb
+            override val openContactSearch: Effect<Boolean> = Effect.empty()
         ) : Loaded
-    }
-
-    sealed interface BottomSheetType {
-        data object RedirectToWeb : BottomSheetType
-        data object Menu : BottomSheetType
-        data object Upselling : BottomSheetType
     }
 }
 

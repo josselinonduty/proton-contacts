@@ -85,13 +85,6 @@ class LegacyAccountApiProviderTest {
     }
 
     @Test
-    fun `startSignUp starts the sign up workflow`() {
-        provider.startSignUp()
-
-        verify(exactly = 1) { orchestrator.startSignUpWorkflow() }
-    }
-
-    @Test
     fun `switchAccount sets the given account as primary`() = runTest(mainDispatcherRule.testDispatcher) {
         val userId = UserIdSample.Primary
 

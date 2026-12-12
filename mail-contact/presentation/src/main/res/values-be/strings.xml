@@ -39,9 +39,6 @@
   <string name="add_contact">Дадаць кантакт</string>
   <string name="add_contact_group">Дадаць групу кантактаў</string>
   <string name="add_contact_content_description">Дадаць кантакт</string>
-  <string name="new_contact">Новы кантакт</string>
-  <string name="new_group">Новая група</string>
-  <string name="import_contact">Запампаваць кантакты з прылады</string>
   <string name="contact_deleted">Кантакт выдалены</string>
   <string name="contact_delete_dialog_title">Выдаліць %1$s?</string>
   <string name="contact_delete_dialog_text">Гэты кантакт будзе выдалены з вашага спіса кантактаў.</string>
@@ -95,9 +92,4 @@
     <item quantity="many">%1$d кантактаў</item>
     <item quantity="other">%1$d кантактаў</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">Даступна ў вэб-праграме</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">Адхіліць</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">Стварэнне кантактаў або груп у праграме пакуль немагчыма. Яны могуць быць створаны ў вэб-праграме, а потым сінхранізаваны з вашай прыладай.</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">Рэдагаванне кантактаў або груп у праграме пакуль недаступна. У цяперашні час вы можаце зрабіць гэта ў вэб-праграме, а змены будуць сінхранізавацца з вашай прыладай.</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">Працягнуць у вэб-праграме</string>
 </resources>

@@ -18,5 +18,4 @@
   -->
 <resources>
   <string name="drawer_menu_description">選單</string>
-  <string name="topbar_back_description">返回</string>
 </resources>

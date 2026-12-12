@@ -19,10 +19,10 @@
 package ch.protonmail.android.mailcontact.presentation.contactlist
 
 import ch.protonmail.android.mailcommon.presentation.Effect
-import ch.protonmail.android.mailcommon.presentation.model.BottomSheetVisibilityEffect
 import ch.protonmail.android.mailcommon.presentation.model.TextUiModel
 import ch.protonmail.android.mailcontact.presentation.R
 import kotlinx.collections.immutable.toImmutableList
+
 import javax.inject.Inject
 
 class ContactListReducer @Inject constructor() {
@@ -31,8 +31,6 @@ class ContactListReducer @Inject constructor() {
         return when (event) {
             is ContactListEvent.ContactListLoaded -> reduceContactListLoaded(currentState, event)
             is ContactListEvent.ErrorLoadingContactList -> reduceErrorLoadingContactList()
-            is ContactListEvent.DismissBottomSheet -> reduceDismissBottomSheet(currentState)
-            is ContactListEvent.OpenBottomSheet -> reduceOpenBottomSheet(currentState)
             is ContactListEvent.OpenContactSearch -> reduceOpenContactSearch(currentState)
             is ContactListEvent.DeleteContactConfirmed -> reduceDeleteConfirmed(currentState)
             is ContactListEvent.DeleteContactRequested -> reduceDeleteRequested(currentState, event)
@@ -52,14 +50,9 @@ class ContactListReducer @Inject constructor() {
 
             is ContactListState.Loaded -> {
                 if (event.groupedContactsList.isNotEmpty()) {
-                    ContactListState.Loaded.Data(
-                        bottomSheetVisibilityEffect = currentState.bottomSheetVisibilityEffect,
-                        groupedContacts = event.groupedContactsList.toImmutableList()
-                    )
+                    ContactListState.Loaded.Data(groupedContacts = event.groupedContactsList.toImmutableList())
                 } else {
-                    ContactListState.Loaded.Empty(
-                        bottomSheetVisibilityEffect = currentState.bottomSheetVisibilityEffect
-                    )
+                    ContactListState.Loaded.Empty()
                 }
             }
         }
@@ -67,21 +60,6 @@ class ContactListReducer @Inject constructor() {
 
     private fun reduceErrorLoadingContactList() =
         ContactListState.Loading(errorLoading = Effect.of(TextUiModel(R.string.contact_list_loading_error)))
-
-    private fun reduceOpenBottomSheet(currentState: ContactListState): ContactListState {
-        return when (currentState) {
-            is ContactListState.Loading -> currentState
-            is ContactListState.Loaded.Data -> currentState.copy(
-                bottomSheetVisibilityEffect = Effect.of(BottomSheetVisibilityEffect.Show),
-                bottomSheetType = ContactListState.BottomSheetType.RedirectToWeb
-            )
-
-            is ContactListState.Loaded.Empty -> currentState.copy(
-                bottomSheetVisibilityEffect = Effect.of(BottomSheetVisibilityEffect.Show),
-                bottomSheetType = ContactListState.BottomSheetType.RedirectToWeb
-            )
-        }
-    }
 
     private fun reduceOpenContactSearch(currentState: ContactListState): ContactListState {
         return when (currentState) {
@@ -92,19 +70,6 @@ class ContactListReducer @Inject constructor() {
 
             is ContactListState.Loaded.Empty -> currentState.copy(
                 openContactSearch = Effect.of(true)
-            )
-        }
-    }
-
-    private fun reduceDismissBottomSheet(currentState: ContactListState): ContactListState {
-        return when (currentState) {
-            is ContactListState.Loading -> currentState
-            is ContactListState.Loaded.Data -> currentState.copy(
-                bottomSheetVisibilityEffect = Effect.of(BottomSheetVisibilityEffect.Hide)
-            )
-
-            is ContactListState.Loaded.Empty -> currentState.copy(
-                bottomSheetVisibilityEffect = Effect.of(BottomSheetVisibilityEffect.Hide)
             )
         }
     }

@@ -19,14 +19,15 @@
 package ch.protonmail.android.navigation
 
 import android.content.Intent
+import android.provider.ContactsContract
 import app.cash.turbine.test
-import ch.protonmail.android.mailnotifications.domain.NotificationsDeepLinkHelper
 import ch.protonmail.android.navigation.share.NewIntentObserver
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
+
 import kotlin.test.assertEquals
 
 class NewIntentObserverTest {
@@ -39,7 +40,32 @@ class NewIntentObserverTest {
     }
 
     @Test
-    fun `should emit intent for action send`() = runTest {
+    fun `should emit intent for action insert`() = runTest {
+        assertEmits(Intent.ACTION_INSERT)
+    }
+
+    @Test
+    fun `should emit intent for action insert or edit`() = runTest {
+        assertEmits(Intent.ACTION_INSERT_OR_EDIT)
+    }
+
+    @Test
+    fun `should emit intent for action edit`() = runTest {
+        assertEmits(Intent.ACTION_EDIT)
+    }
+
+    @Test
+    fun `should emit intent for action quick contact`() = runTest {
+        assertEmits(ContactsContract.QuickContact.ACTION_QUICK_CONTACT)
+    }
+
+    @Test
+    fun `should emit intent for action view`() = runTest {
+        assertEmits(Intent.ACTION_VIEW)
+    }
+
+    @Test
+    fun `should ignore intents not related to contacts`() = runTest {
         // Given
         val intent = mockk<Intent>(relaxed = true) {
             every { action } returns Intent.ACTION_SEND
@@ -50,89 +76,22 @@ class NewIntentObserverTest {
 
         // Then
         newIntentObserver().test {
-            assertEquals(intent, awaitItem())
-        }
-    }
-
-    @Test
-    fun `should emit intent for action view`() = runTest {
-        // Given
-        val intent = mockk<Intent>(relaxed = true) {
-            every { action } returns Intent.ACTION_VIEW
-        }
-
-        // When
-        newIntentObserver.onNewIntent(intent)
-
-        // Then
-        newIntentObserver().test {
-            assertEquals(intent, awaitItem())
-        }
-    }
-
-    @Test
-    fun `should emit intent for action sendto`() = runTest {
-        // Given
-        val intent = mockk<Intent>(relaxed = true) {
-            every { action } returns Intent.ACTION_SENDTO
-        }
-
-        // When
-        newIntentObserver.onNewIntent(intent)
-
-        // Then
-        newIntentObserver().test {
-            assertEquals(intent, awaitItem())
-        }
-    }
-
-    @Test
-    fun `should emit intent for action send multiple`() = runTest {
-        // Given
-        val intent = mockk<Intent>(relaxed = true) {
-            every { action } returns Intent.ACTION_SEND_MULTIPLE
-        }
-
-        // When
-        newIntentObserver.onNewIntent(intent)
-
-        // Then
-        newIntentObserver().test {
-            assertEquals(intent, awaitItem())
-        }
-    }
-
-
-    @Test
-    fun `should emit share intent for a notification action`() = runTest {
-        // Given
-        val intent = mockk<Intent>(relaxed = true) {
-            every { action } returns Intent.ACTION_VIEW
-            every { data?.host } returns NotificationsDeepLinkHelper.NotificationHost
-        }
-
-        // When
-        newIntentObserver.onNewIntent(intent)
-
-        // Then
-        newIntentObserver().test {
-            assertEquals(intent, awaitItem())
-        }
-    }
-
-    @Test
-    fun `should not emit intent for an unhandled action`() = runTest {
-        // Given
-        val intent = mockk<Intent>(relaxed = true) {
-            every { action } returns Intent.ACTION_APP_ERROR
-        }
-
-        // When
-        newIntentObserver.onNewIntent(intent)
-
-        // Then
-        newIntentObserver().test {
             expectNoEvents()
+        }
+    }
+
+    private suspend fun assertEmits(action: String) {
+        // Given
+        val intent = mockk<Intent>(relaxed = true) {
+            every { this@mockk.action } returns action
+        }
+
+        // When
+        newIntentObserver.onNewIntent(intent)
+
+        // Then
+        newIntentObserver().test {
+            assertEquals(intent, awaitItem())
         }
     }
 }

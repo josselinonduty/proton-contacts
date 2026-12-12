@@ -39,9 +39,6 @@
   <string name="add_contact">Pridať kontakt</string>
   <string name="add_contact_group">Pridať skupinu kontaktov</string>
   <string name="add_contact_content_description">Pridať kontakt</string>
-  <string name="new_contact">Nový kontakt</string>
-  <string name="new_group">Nová skupina</string>
-  <string name="import_contact">Nahrať kontakty zo zariadenia</string>
   <string name="contact_deleted">Kontakt vymazaný</string>
   <string name="contact_delete_dialog_title">Vymazať %1$s?</string>
   <string name="contact_delete_dialog_text">Tento kontakt bude vymazaný zo zoznamu kontaktov.</string>
@@ -95,9 +92,4 @@
     <item quantity="many">%1$d kontaktov</item>
     <item quantity="other">%1$d kontaktov</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">Dostupné na webe</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">Zavrieť</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">Vytváranie kontaktov alebo skupín v aplikácii ešte nie je dostupné. Nateraz ich môžete vytvoriť vo webovej aplikácii a synchronizujú sa do vášho zariadenia.</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">Úprava kontaktov alebo skupín v aplikácii ešte nie je pripravená. Zatiaľ ich môžete upraviť vo webovej aplikácii a zmeny sa synchronizujú s vaším zariadením.</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">Pokračovať na webe</string>
 </resources>

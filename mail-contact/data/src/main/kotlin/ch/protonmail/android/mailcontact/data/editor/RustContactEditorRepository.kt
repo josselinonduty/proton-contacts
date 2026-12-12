@@ -57,6 +57,7 @@ import uniffi.mail_uniffi.MailUserSession
 import uniffi.mail_uniffi.VoidActionResult
 import uniffi.mail_uniffi.exportContact
 import uniffi.mail_uniffi.importContact
+
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.time.Duration.Companion.milliseconds
@@ -109,10 +110,12 @@ class RustContactEditorRepository @Inject constructor(
                         FfiContactEditEffectOutput.ON_VALIDATION_ERROR.also { editor.onNameMissing() }
                 }
             }
-            val widget = Either.catch { ContactEditWidget.newContactEditWidget(session, localId, initial, handler) }.getOrElse {
-                Timber.e(it, "contact-editor: failed to create the contact edit widget")
-                return@withSession DataError.Local.Other(it.message.orEmpty()).left()
-            }
+            val widget = Either
+                .catch { ContactEditWidget.newContactEditWidget(session, localId, initial, handler) }
+                .getOrElse {
+                    Timber.e(it, "contact-editor: failed to create the contact edit widget")
+                    return@withSession DataError.Local.Other(it.message.orEmpty()).left()
+                }
             editor.attach(
                 update = { widget.update(it.toFfiContactEditEvent()) },
                 view = { widget.view().toContactForm() },

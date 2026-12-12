@@ -19,7 +19,6 @@
 package ch.protonmail.android.mailcontact.domain.usecase
 
 import arrow.core.Either
-import arrow.core.left
 import arrow.core.raise.either
 import ch.protonmail.android.mailcommon.domain.model.DataError
 import ch.protonmail.android.mailcontact.domain.model.ContactId
@@ -28,6 +27,7 @@ import ch.protonmail.android.mailcontact.domain.model.form.ContactForm
 import ch.protonmail.android.mailcontact.domain.repository.ContactEditorRepository
 import ch.protonmail.android.mailcontact.domain.repository.ContactRepository
 import me.proton.core.domain.entity.UserId
+
 import java.text.Normalizer
 import javax.inject.Inject
 
@@ -77,7 +77,7 @@ class MergeContacts @Inject constructor(
 
     /** Merges [contactIds] into the first one, then deletes the others. */
     suspend operator fun invoke(userId: UserId, contactIds: List<ContactId>): Either<DataError, Unit> = either {
-        if (contactIds.size < 2) return DataError.Local.InvalidRequest.left()
+        if (contactIds.size < 2) raise(DataError.Local.InvalidRequest)
         val forms = contactIds.map { id -> contactEditorRepository.getContactForm(userId, id).bind() }
         val merged = forms.drop(1).fold(forms.first()) { acc, form -> mergeForms(acc, form) }
         saveContactForm.update(userId, contactIds.first(), merged).bind()

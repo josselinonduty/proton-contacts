@@ -146,26 +146,6 @@ private fun ApplicationDebugScreen(
             )
         }
 
-        debugMenuSection(title = R.string.app_debug_screen_app_state_section_title) {
-            DebugMenuRow(
-                icon = R.drawable.ic_proton_arrows_rotate,
-                title = R.string.app_debug_screen_app_state_subtitle,
-                description = R.string.app_debug_screen_app_state_description,
-                trailing = { DebugMenuChevron() },
-                onClick = actions.onAppStateNavigation
-            )
-        }
-
-        debugMenuSection(title = R.string.app_debug_screen_telemetry_section_title) {
-            DebugMenuRow(
-                icon = R.drawable.ic_proton_chart_line,
-                title = R.string.app_debug_screen_telemetry_subtitle,
-                description = R.string.app_debug_screen_telemetry_description,
-                trailing = { DebugMenuChevron() },
-                onClick = actions.onTelemetryNavigation
-            )
-        }
-
         debugMenuSection(title = R.string.app_debug_screen_database_export_section_title) {
             DebugMenuRow(
                 icon = R.drawable.ic_proton_storage,
@@ -230,8 +210,6 @@ object ApplicationDebugScreen {
         val onLogsNavigation: () -> Unit,
         val onDangerZoneNavigation: () -> Unit,
         val onDatabaseExportNavigation: () -> Unit,
-        val onTelemetryNavigation: () -> Unit,
-        val onAppStateNavigation: () -> Unit,
         val onFeatureFlagsNavigation: () -> Unit
     ) {
 
@@ -242,8 +220,6 @@ object ApplicationDebugScreen {
                 onLogsNavigation = {},
                 onDangerZoneNavigation = {},
                 onDatabaseExportNavigation = {},
-                onTelemetryNavigation = {},
-                onAppStateNavigation = {},
                 onFeatureFlagsNavigation = {}
             )
         }

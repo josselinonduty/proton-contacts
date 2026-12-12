@@ -55,13 +55,6 @@ class NewAccountApiProviderTest {
     }
 
     @Test
-    fun `startSignUp launches the SDK sign up`() {
-        provider.startSignUp()
-
-        verify(exactly = 1) { accountApi.launchSignUp() }
-    }
-
-    @Test
     fun `deleteAccount removes the account from the SDK`() = runTest(mainDispatcherRule.testDispatcher) {
         val userId = UserIdSample.Primary
 

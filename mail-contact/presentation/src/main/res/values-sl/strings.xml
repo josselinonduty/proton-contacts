@@ -39,9 +39,6 @@
   <string name="add_contact">Dodaj stik</string>
   <string name="add_contact_group">Dodaj skupino stikov</string>
   <string name="add_contact_content_description">Dodaj stik</string>
-  <string name="new_contact">Nov stik</string>
-  <string name="new_group">Nova skupina</string>
-  <string name="import_contact">Naloži stike naprave</string>
   <string name="contact_deleted">Stik izbrisan</string>
   <string name="contact_delete_dialog_title">Izbriši %1$s?</string>
   <string name="contact_delete_dialog_text">Ta stik bo izbrisan iz vašega imenika.</string>
@@ -95,9 +92,4 @@
     <item quantity="few">%1$d stiki</item>
     <item quantity="other">%1$d stikov</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">Na voljo na spletu</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">Skrij</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">Ustvarjanje stikov ali skupin v aplikaciji še ni pripravljeno. Zaenkrat jih lahko ustvarite v spletni različici, od koder se bodo sinhronizirali na vašo napravo.</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">Urejanje stikov ali skupin v aplikaciji še ni pripravljeno. Zaenkrat jih lahko uredite v spletni različici, od koder se bodo spremembe sinhronizirale na vašo napravo.</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">Nadaljuj na spletu</string>
 </resources>

@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+
 import javax.inject.Inject
 
 /** Turns intents from other apps (dialer, messaging, "add to contacts"...) into in-app navigation. */
@@ -39,10 +40,6 @@ class HomeViewModel @Inject constructor(
     private val syncCoordinator: DeviceContactsSyncCoordinator
 ) : ViewModel() {
 
-    fun onContactsPermissionResult(granted: Boolean) {
-        if (granted) viewModelScope.launch { syncCoordinator.onPermissionGranted() }
-    }
-
     private val navigationChannel = Channel<String>(Channel.BUFFERED)
     val navigation: Flow<String> = navigationChannel.receiveAsFlow()
 
@@ -51,5 +48,9 @@ class HomeViewModel @Inject constructor(
             newIntentObserver.consume(intent)
             contactIntentResolver.resolve(intent)?.let { navigationChannel.send(it) }
         }.launchIn(viewModelScope)
+    }
+
+    fun onContactsPermissionResult(granted: Boolean) {
+        if (granted) viewModelScope.launch { syncCoordinator.onPermissionGranted() }
     }
 }

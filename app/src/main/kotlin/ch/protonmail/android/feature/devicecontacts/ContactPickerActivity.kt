@@ -68,10 +68,11 @@ import ch.protonmail.android.design.compose.theme.ProtonDimens
 import ch.protonmail.android.design.compose.theme.ProtonTheme
 import ch.protonmail.android.design.compose.theme.bodyLargeNorm
 import ch.protonmail.android.design.compose.theme.bodyMediumWeak
+import ch.protonmail.android.mailcontact.presentation.R as ContactR
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import timber.log.Timber
-import ch.protonmail.android.mailcontact.presentation.R as ContactR
 
 /**
  * Answers ACTION_PICK / ACTION_GET_CONTENT for contacts, phone numbers, emails and postal addresses, so other apps
@@ -126,11 +127,19 @@ class ContactPickerActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun PickerScreen(mode: Mode, granted: Boolean, onPick: (PickRow) -> Unit, onClose: () -> Unit) {
+    private fun PickerScreen(
+        mode: Mode,
+        granted: Boolean,
+        onPick: (PickRow) -> Unit,
+        onClose: () -> Unit
+    ) {
         var query by remember { mutableStateOf("") }
         var rows by remember { mutableStateOf<List<PickRow>>(emptyList()) }
         LaunchedEffect(granted, query) {
-            if (granted) rows = withContext(Dispatchers.IO) { load(mode, query) }
+            if (!granted) return@LaunchedEffect
+            // Typing cancels the previous effect: wait a little so every keystroke does not query the contacts.
+            if (query.isNotEmpty()) delay(QUERY_DEBOUNCE_MS)
+            rows = withContext(Dispatchers.IO) { load(mode, query) }
         }
         Scaffold(
             containerColor = ProtonTheme.colors.backgroundNorm,
@@ -235,7 +244,8 @@ class ContactPickerActivity : ComponentActivity() {
         val queryUri = if (mode.dataBased) {
             uri.buildUpon().appendQueryParameter(ContactsContract.REMOVE_DUPLICATE_ENTRIES, "true").build()
         } else uri
-        contentResolver.query(queryUri, projection, selection, args, "${Contacts.DISPLAY_NAME_PRIMARY} COLLATE LOCALIZED ASC")
+        val sortOrder = "${Contacts.DISPLAY_NAME_PRIMARY} COLLATE LOCALIZED ASC"
+        contentResolver.query(queryUri, projection, selection, args, sortOrder)
             ?.use { c ->
                 buildList {
                     while (c.moveToNext()) {
@@ -246,11 +256,16 @@ class ContactPickerActivity : ComponentActivity() {
                             add(owner to PickRow(c.getLong(0), c.getString(1), name.ifBlank { detail }, detail))
                         }
                     }
-                }.distinctBy { (owner, row) ->
-                    owner to row.detail.lowercase().filterNot { it.isWhitespace() || it == '-' || it == '.' }
-                }.map { it.second }
-            }.orEmpty()
-    }.onFailure { Timber.w(it, "Could not load contacts for picker") }.getOrDefault(emptyList())
+                }
+                    .distinctBy { (owner, row) ->
+                        owner to row.detail.lowercase().filterNot { it.isWhitespace() || it == '-' || it == '.' }
+                    }
+                    .map { it.second }
+            }
+            .orEmpty()
+    }
+        .onFailure { Timber.w(it, "Could not load contacts for picker") }
+        .getOrDefault(emptyList())
 
     private fun pick(mode: Mode, row: PickRow) {
         val result = if (mode.dataBased) {
@@ -272,7 +287,8 @@ class ContactPickerActivity : ComponentActivity() {
 
     private fun modeOf(intent: Intent): Mode? {
         val type = (intent.type ?: intent.data?.let { runCatching { contentResolver.getType(it) }.getOrNull() })
-            ?.lowercase() ?: return null
+            ?.lowercase()
+            ?: return null
         return when (type) {
             Contacts.CONTENT_TYPE, Contacts.CONTENT_ITEM_TYPE, "vnd.android.cursor.dir/person",
             "vnd.android.cursor.item/person" -> Mode.Contact
@@ -284,5 +300,10 @@ class ContactPickerActivity : ComponentActivity() {
             StructuredPostal.CONTENT_TYPE, StructuredPostal.CONTENT_ITEM_TYPE -> Mode.Postal
             else -> null
         }
+    }
+
+    private companion object {
+
+        const val QUERY_DEBOUNCE_MS = 250L
     }
 }

@@ -37,9 +37,6 @@
   <string name="add_contact">Afegeix un contacte</string>
   <string name="add_contact_group">Afegeix un grup de contactes</string>
   <string name="add_contact_content_description">Afegeix un contacte</string>
-  <string name="new_contact">Contacte nou</string>
-  <string name="new_group">Grup nou</string>
-  <string name="import_contact">Carrega els contactes del dispositiu</string>
   <string name="contact_deleted">S\'ha eliminat el contacte.</string>
   <string name="contact_delete_dialog_title">Voleu eliminar %1$s?</string>
   <string name="contact_delete_dialog_text">Aquest contacte se suprimirà de la llista de contactes.</string>
@@ -91,9 +88,4 @@
     <item quantity="one">%1$d contacte</item>
     <item quantity="other">%1$d contactes</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">Disponible al web</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">Descarta</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">La creació de contactes o grups a l\'aplicació encara no està disponible. De moment, els podeu crear a l\'aplicació web i se sincronitzaran al dispositiu.</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">L\'edició de contactes o grups a l\'aplicació encara no està disponible. De moment, els podeu editar a l\'aplicació web i els canvis se sincronitzaran al dispositiu.</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">Continueu al web</string>
 </resources>

@@ -88,10 +88,6 @@
   <string name="common_error_loading_actions">Feil ved henting av handlinger</string>
   <string name="yesterday">I går</string>
   <!-- notification channels -->
-  <string name="email_notification_channel_name">E-poster</string>
-  <string name="login_notification_channel_name">Varsler om pålogging</string>
-  <string name="email_notification_channel_description">Inkommende e-postvarsler</string>
-  <string name="login_notification_channel_description">Varsler om nye pålogginger</string>
   <string name="auth_badge_official">Offisiell</string>
   <string name="intent_failure_no_app_found_to_handle_this_action">Ingen app ble funnet til å håndtere denne handlingen.</string>
   <string name="mailbox_action_delete_dialog_button_cancel">Avbryt</string>

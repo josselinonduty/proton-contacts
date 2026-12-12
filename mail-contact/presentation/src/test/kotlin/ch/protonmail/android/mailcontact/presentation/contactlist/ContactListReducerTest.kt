@@ -21,7 +21,6 @@ package ch.protonmail.android.mailcontact.presentation.contactlist
 import androidx.compose.ui.graphics.Color
 import ch.protonmail.android.mailcommon.presentation.Effect
 import ch.protonmail.android.mailcommon.presentation.model.AvatarUiModel
-import ch.protonmail.android.mailcommon.presentation.model.BottomSheetVisibilityEffect
 import ch.protonmail.android.mailcommon.presentation.model.TextUiModel
 import ch.protonmail.android.mailcontact.domain.model.ContactGroupId
 import ch.protonmail.android.mailcontact.domain.model.ContactId
@@ -32,6 +31,7 @@ import kotlinx.collections.immutable.toImmutableList
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.Parameterized
+
 import kotlin.test.assertEquals
 
 @RunWith(Parameterized::class)
@@ -120,17 +120,7 @@ internal class ContactListReducerTest(
             ),
             TestInput(
                 currentState = emptyLoadingState,
-                event = ContactListEvent.OpenBottomSheet,
-                expectedState = emptyLoadingState
-            ),
-            TestInput(
-                currentState = emptyLoadingState,
                 event = ContactListEvent.OpenContactSearch,
-                expectedState = emptyLoadingState
-            ),
-            TestInput(
-                currentState = emptyLoadingState,
-                event = ContactListEvent.DismissBottomSheet,
                 expectedState = emptyLoadingState
             )
         )
@@ -142,13 +132,9 @@ internal class ContactListReducerTest(
                 expectedState = dataLoadedState
             ),
             TestInput(
-                currentState = emptyLoadedState.copy(
-                    bottomSheetVisibilityEffect = Effect.of(BottomSheetVisibilityEffect.Hide)
-                ),
+                currentState = emptyLoadedState,
                 event = ContactListEvent.ContactListLoaded(emptyList()),
-                expectedState = ContactListState.Loaded.Empty().copy(
-                    bottomSheetVisibilityEffect = Effect.of(BottomSheetVisibilityEffect.Hide)
-                )
+                expectedState = ContactListState.Loaded.Empty()
             ),
             TestInput(
                 currentState = emptyLoadedState,
@@ -157,23 +143,9 @@ internal class ContactListReducerTest(
             ),
             TestInput(
                 currentState = emptyLoadedState,
-                event = ContactListEvent.OpenBottomSheet,
-                expectedState = emptyLoadedState.copy(
-                    bottomSheetVisibilityEffect = Effect.of(BottomSheetVisibilityEffect.Show)
-                )
-            ),
-            TestInput(
-                currentState = emptyLoadedState,
                 event = ContactListEvent.OpenContactSearch,
                 expectedState = emptyLoadedState.copy(
                     openContactSearch = Effect.of(true)
-                )
-            ),
-            TestInput(
-                currentState = emptyLoadedState,
-                event = ContactListEvent.DismissBottomSheet,
-                expectedState = emptyLoadedState.copy(
-                    bottomSheetVisibilityEffect = Effect.of(BottomSheetVisibilityEffect.Hide)
                 )
             )
         )
@@ -196,24 +168,9 @@ internal class ContactListReducerTest(
             ),
             TestInput(
                 currentState = dataLoadedState,
-                event = ContactListEvent.OpenBottomSheet,
-                expectedState = dataLoadedState.copy(
-                    bottomSheetVisibilityEffect = Effect.of(BottomSheetVisibilityEffect.Show),
-                    bottomSheetType = ContactListState.BottomSheetType.RedirectToWeb
-                )
-            ),
-            TestInput(
-                currentState = dataLoadedState,
                 event = ContactListEvent.OpenContactSearch,
                 expectedState = dataLoadedState.copy(
                     openContactSearch = Effect.of(true)
-                )
-            ),
-            TestInput(
-                currentState = dataLoadedState,
-                event = ContactListEvent.DismissBottomSheet,
-                expectedState = dataLoadedState.copy(
-                    bottomSheetVisibilityEffect = Effect.of(BottomSheetVisibilityEffect.Hide)
                 )
             )
         )

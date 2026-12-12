@@ -25,9 +25,7 @@ import ch.protonmail.android.mailcontact.presentation.model.GroupedContactListIt
 sealed interface ContactListOperation
 
 internal sealed interface ContactListViewAction : ContactListOperation {
-    data object OnOpenBottomSheet : ContactListViewAction
     data object OnOpenContactSearch : ContactListViewAction
-    data object OnDismissBottomSheet : ContactListViewAction
     data class OnDeleteContactRequested(val contact: ContactListItemUiModel.Contact) : ContactListViewAction
     data class OnDeleteContactConfirmed(val contactId: ContactId) : ContactListViewAction
 }
@@ -35,9 +33,7 @@ internal sealed interface ContactListViewAction : ContactListOperation {
 internal sealed interface ContactListEvent : ContactListOperation {
     data class ContactListLoaded(val groupedContactsList: List<GroupedContactListItemsUiModel>) : ContactListEvent
     data object ErrorLoadingContactList : ContactListEvent
-    data object OpenBottomSheet : ContactListEvent
     data object OpenContactSearch : ContactListEvent
-    data object DismissBottomSheet : ContactListEvent
     data class DeleteContactRequested(val contact: ContactListItemUiModel.Contact) : ContactListEvent
     data object DeleteContactConfirmed : ContactListEvent
 }

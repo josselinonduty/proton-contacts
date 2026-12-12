@@ -1,18 +1,25 @@
+/*
+ * Copyright (c) 2022 Proton Technologies AG
+ * This file is part of Proton Technologies AG and Proton Mail.
+ *
+ * Proton Mail is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Proton Mail is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Proton Mail. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 package ch.protonmail.android.mailcontact.presentation.contactlist.ui
 
-import ch.protonmail.android.mailcontact.presentation.tools.PendingVCardImport
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.AlertDialog
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.runtime.LaunchedEffect
-import ch.protonmail.android.mailcontact.presentation.share.VCardFiles
-import ch.protonmail.android.mailcontact.presentation.tools.ContactToolsEffect
-import ch.protonmail.android.mailcontact.presentation.tools.ContactToolsViewModel
-import android.content.Context
-import android.content.Intent
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
@@ -21,10 +28,13 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,17 +43,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ch.protonmail.android.design.compose.component.ProtonCenteredProgress
-import ch.protonmail.android.design.compose.component.ProtonModalBottomSheetLayout
 import ch.protonmail.android.design.compose.component.ProtonSnackbarHostState
 import ch.protonmail.android.design.compose.component.ProtonSnackbarType
 import ch.protonmail.android.design.compose.theme.ProtonTheme
 import ch.protonmail.android.mailcommon.presentation.ConsumableLaunchedEffect
 import ch.protonmail.android.mailcommon.presentation.ConsumableTextEffect
-import ch.protonmail.android.mailcommon.presentation.model.BottomSheetVisibilityEffect
 import ch.protonmail.android.mailcommon.presentation.ui.CommonTestTags
 import ch.protonmail.android.mailcontact.domain.model.ContactGroupId
 import ch.protonmail.android.mailcontact.domain.model.ContactId
@@ -51,21 +58,23 @@ import ch.protonmail.android.mailcontact.presentation.R
 import ch.protonmail.android.mailcontact.presentation.contactlist.ContactListState
 import ch.protonmail.android.mailcontact.presentation.contactlist.ContactListViewAction
 import ch.protonmail.android.mailcontact.presentation.contactlist.ContactListViewModel
-import ch.protonmail.android.mailcontact.presentation.contactlist.ui.ContactListScreen.DELAY_SHOWING
 import ch.protonmail.android.mailcontact.presentation.dialogs.ContactDeleteConfirmationDialog
 import ch.protonmail.android.mailcontact.presentation.model.ContactListItemUiModel
-import ch.protonmail.android.mailcontact.presentation.ui.RedirectToWebBottomSheetContent
+import ch.protonmail.android.mailcontact.presentation.share.VCardFiles
+import ch.protonmail.android.mailcontact.presentation.tools.ContactToolsEffect
+import ch.protonmail.android.mailcontact.presentation.tools.ContactToolsViewModel
+import ch.protonmail.android.mailcontact.presentation.tools.PendingVCardImport
 import ch.protonmail.android.uicomponents.snackbar.DismissableSnackbarHost
-import kotlinx.coroutines.delay
+
+// Some providers report vCards as octet-stream, so any file can be picked; the importer validates the content.
+private val IMPORT_MIME_TYPES = arrayOf("text/x-vcard", "text/vcard", "text/directory", "*/*")
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ContactListScreen(listActions: ContactListScreen.Actions, viewModel: ContactListViewModel = hiltViewModel()) {
-    val bottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val snackbarHostState = remember { ProtonSnackbarHostState() }
 
     val state = viewModel.state.collectAsStateWithLifecycle().value
-    var showBottomSheet by remember { mutableStateOf(false) }
 
     val backgroundColor = ProtonTheme.colors.backgroundSecondary
     val context = LocalContext.current
@@ -91,7 +100,12 @@ fun ContactListScreen(listActions: ContactListScreen.Actions, viewModel: Contact
         AlertDialog(
             onDismissRequest = { PendingVCardImport.dismiss() },
             containerColor = ProtonTheme.colors.backgroundNorm,
-            title = { Text(stringResource(R.string.contact_list_import_vcard_title), color = ProtonTheme.colors.textNorm) },
+            title = {
+                Text(
+                    text = stringResource(R.string.contact_list_import_vcard_title),
+                    color = ProtonTheme.colors.textNorm
+                )
+            },
             text = {
                 Text(stringResource(R.string.contact_list_import_vcard_message), color = ProtonTheme.colors.textWeak)
             },
@@ -102,151 +116,94 @@ fun ContactListScreen(listActions: ContactListScreen.Actions, viewModel: Contact
             },
             dismissButton = {
                 TextButton(onClick = { PendingVCardImport.dismiss() }) {
-                    Text(stringResource(R.string.contact_details_delete_cancel))
+                    Text(stringResource(R.string.contact_list_import_vcard_cancel))
                 }
             }
         )
     }
 
     val actions = listActions.copy(
-        onBackClick = listActions.onBackClick,
         onDeleteContactRequest = { contact ->
             viewModel.submit(ContactListViewAction.OnDeleteContactRequested(contact))
         }
     )
 
-    BackHandler(bottomSheetState.isVisible) {
-        viewModel.submit(ContactListViewAction.OnDismissBottomSheet)
-    }
-
-    ProtonModalBottomSheetLayout(
-        showBottomSheet = showBottomSheet,
-        sheetState = bottomSheetState,
-        onDismissed = { showBottomSheet = false },
-        dismissOnBack = true,
-        sheetContent = {
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal),
+        containerColor = backgroundColor,
+        topBar = {
+            ContactListTopBar(
+                actions = ContactListTopBar.Actions(
+                    onAddClick = actions.onNavigateToNewContactForm,
+                    onSearchClick = { viewModel.submit(ContactListViewAction.OnOpenContactSearch) },
+                    onSettingsClick = actions.onNavigateToSettings,
+                    onImportVCard = { importLauncher.launch(IMPORT_MIME_TYPES) },
+                    onImportDeviceContacts = actions.onNavigateToImportDeviceContacts,
+                    onExportAll = toolsViewModel::exportAll,
+                    onMergeDuplicates = actions.onNavigateToMergeContacts
+                ),
+                isAddButtonVisible = true,
+                isBusy = toolsBusy
+            )
+        },
+        content = { paddingValues ->
             if (state is ContactListState.Loaded) {
-                when (state.bottomSheetType) {
-                    ContactListState.BottomSheetType.RedirectToWeb -> Unit
-
-                    ContactListState.BottomSheetType.Menu -> {
-                        ContactBottomSheetContent(
-                            actions = ContactBottomSheet.Actions(
-                                onNewContactClick = {
-                                    showBottomSheet = false
-                                    actions.onNavigateToNewContactForm()
-                                },
-                                onNewContactGroupClick = { showBottomSheet = false },
-                                onImportContactClick = {
-                                    showBottomSheet = false
-                                    importLauncher.launch(arrayOf("text/x-vcard", "text/vcard", "*/*"))
-                                }
-                            )
-                        )
-                    }
-
-                    ContactListState.BottomSheetType.Upselling -> Unit
+                ConsumableLaunchedEffect(effect = state.openContactSearch) {
+                    actions.onNavigateToContactSearch()
                 }
             }
-        }
-    ) {
-        Scaffold(
-            modifier = Modifier.fillMaxSize(),
-            contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal),
-            containerColor = backgroundColor,
-            topBar = {
-                ContactListTopBar(
-                    actions = ContactListTopBar.Actions(
-                        onBackClick = actions.onBackClick,
-                        onAddClick = actions.onNavigateToNewContactForm,
-                        onSearchClick = {
-                            viewModel.submit(ContactListViewAction.OnOpenContactSearch)
-                        },
-                        onSettingsClick = actions.onNavigateToSettings,
-                        onImportVCard = {
-                            importLauncher.launch(arrayOf("text/x-vcard", "text/vcard", "text/directory", "*/*"))
-                        },
-                        onImportDeviceContacts = actions.onNavigateToImportDeviceContacts,
-                        onExportAll = toolsViewModel::exportAll,
-                        onMergeDuplicates = actions.onNavigateToMergeContacts
+
+            when (state) {
+                is ContactListState.Loaded.Data -> {
+                    ConsumableLaunchedEffect(effect = state.showDeleteConfirmDialog) { contact ->
+                        deleteDialogState.value = contact
+                    }
+                    ConsumableTextEffect(effect = state.showDeleteConfirmationSnackbar) { message ->
+                        snackbarHostState.showSnackbar(ProtonSnackbarType.NORM, message)
+                    }
+
+                    ContactListScreenContent(
+                        modifier = Modifier.padding(paddingValues),
+                        state = state,
+                        actions = actions
+                    )
+                }
+
+                is ContactListState.Loaded.Empty -> {
+                    ContactEmptyDataScreen(
+                        iconResId = R.drawable.ic_proton_users_plus,
+                        title = stringResource(R.string.no_contacts),
+                        description = stringResource(R.string.no_contacts_description),
+                        buttonText = stringResource(R.string.add_contact),
+                        showAddButton = true,
+                        onAddClick = actions.onNavigateToNewContactForm
+                    )
+                }
+
+                is ContactListState.Loading -> {
+                    ProtonCenteredProgress(modifier = Modifier.fillMaxSize())
+
+                    ConsumableTextEffect(effect = state.errorLoading) { message ->
+                        actions.exitWithErrorMessage(message)
+                    }
+                }
+            }
+        },
+        snackbarHost = {
+            DismissableSnackbarHost(
+                modifier = Modifier
+                    .testTag(CommonTestTags.SnackbarHost)
+                    .padding(
+                        bottom = WindowInsets.navigationBars
+                            .only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)
+                            .asPaddingValues()
+                            .calculateBottomPadding()
                     ),
-                    isAddButtonVisible = true,
-                    isBusy = toolsBusy
-                )
-            },
-            content = { paddingValues ->
-                if (state is ContactListState.Loaded) {
-                    ConsumableLaunchedEffect(effect = state.openContactSearch) {
-                        actions.onNavigateToContactSearch()
-                    }
-                    ConsumableLaunchedEffect(effect = state.bottomSheetVisibilityEffect) { bottomSheetEffect ->
-                        when (bottomSheetEffect) {
-                            BottomSheetVisibilityEffect.Hide -> {
-                                bottomSheetState.hide()
-                            }
-
-                            BottomSheetVisibilityEffect.Show -> {
-                                if (!showBottomSheet) {
-                                    showBottomSheet = true
-                                    delay(DELAY_SHOWING)
-                                }
-                                bottomSheetState.show()
-                            }
-                        }
-                    }
-                }
-
-                when (state) {
-                    is ContactListState.Loaded.Data -> {
-                        ConsumableLaunchedEffect(effect = state.showDeleteConfirmDialog) { contact ->
-                            deleteDialogState.value = contact
-                        }
-                        ConsumableTextEffect(effect = state.showDeleteConfirmationSnackbar) { message ->
-                            snackbarHostState.showSnackbar(ProtonSnackbarType.NORM, message)
-                        }
-
-                        ContactListScreenContent(
-                            modifier = Modifier.padding(paddingValues),
-                            state = state,
-                            actions = actions
-                        )
-                    }
-
-                    is ContactListState.Loaded.Empty -> {
-                        ContactEmptyDataScreen(
-                            iconResId = R.drawable.ic_proton_users_plus,
-                            title = stringResource(R.string.no_contacts),
-                            description = stringResource(R.string.no_contacts_description),
-                            buttonText = stringResource(R.string.add_contact),
-                            showAddButton = true,
-                            onAddClick = actions.onNavigateToNewContactForm
-                        )
-                    }
-
-                    is ContactListState.Loading -> {
-                        ProtonCenteredProgress(modifier = Modifier.fillMaxSize())
-
-                        ConsumableTextEffect(effect = state.errorLoading) { message ->
-                            actions.exitWithErrorMessage(message)
-                        }
-                    }
-                }
-            },
-            snackbarHost = {
-                DismissableSnackbarHost(
-                    modifier = Modifier
-                        .testTag(CommonTestTags.SnackbarHost)
-                        .padding(
-                            bottom = WindowInsets.navigationBars
-                                .only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)
-                                .asPaddingValues()
-                                .calculateBottomPadding()
-                        ),
-                    protonSnackbarHostState = snackbarHostState
-                )
-            }
-        )
-    }
+                protonSnackbarHostState = snackbarHostState
+            )
+        }
+    )
 
     ContactDeleteConfirmationDialog(
         contactToDelete = deleteDialogState.value,
@@ -255,20 +212,13 @@ fun ContactListScreen(listActions: ContactListScreen.Actions, viewModel: Contact
     )
 }
 
-
 object ContactListScreen {
 
-    const val DELAY_SHOWING = 100L
-
     data class Actions(
-        val onBackClick: () -> Unit,
         val onContactSelected: (ContactId) -> Unit,
         val onContactGroupSelected: (ContactGroupId) -> Unit,
         val onNavigateToNewContactForm: () -> Unit,
-        val onNavigateToNewGroupForm: () -> Unit,
         val onNavigateToContactSearch: () -> Unit,
-        val onNewGroupClick: () -> Unit,
-        val openImportContact: () -> Unit,
         val exitWithErrorMessage: (String) -> Unit,
         val onDeleteContactRequest: (ContactListItemUiModel.Contact) -> Unit,
         val onNavigateToSettings: () -> Unit = {},
@@ -279,14 +229,10 @@ object ContactListScreen {
         companion object {
 
             val Empty = Actions(
-                onBackClick = {},
                 onContactSelected = {},
                 onContactGroupSelected = {},
                 onNavigateToNewContactForm = {},
-                onNavigateToNewGroupForm = {},
                 onNavigateToContactSearch = {},
-                openImportContact = {},
-                onNewGroupClick = {},
                 exitWithErrorMessage = {},
                 onDeleteContactRequest = {}
             )

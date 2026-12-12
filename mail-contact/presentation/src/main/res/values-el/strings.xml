@@ -37,9 +37,6 @@
   <string name="add_contact">Προσθήκη επαφής</string>
   <string name="add_contact_group">Προσθήκη ομάδας επαφών</string>
   <string name="add_contact_content_description">Προσθήκη επαφής</string>
-  <string name="new_contact">Νέα επαφή</string>
-  <string name="new_group">Νέα ομάδα</string>
-  <string name="import_contact">Ανέβασμα επαφών συσκευής</string>
   <string name="contact_deleted">Η επαφή διαγράφηκε</string>
   <string name="contact_delete_dialog_title">Διαγραφή %1$s;</string>
   <string name="contact_delete_dialog_text">Αυτή η επαφή θα διαγραφεί από τη λίστα επαφών σας.</string>
@@ -91,9 +88,4 @@
     <item quantity="one">%1$d επαφή</item>
     <item quantity="other">%1$d επαφές</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">Διατίθεται στον ιστό</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">Παράβλεψη</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">Η δημιουργία επαφών ή ομάδων στην εφαρμογή δεν είναι ακόμα δυνατή. Προς το παρόν, μπορείτε να τις δημιουργήσετε στην εφαρμογή ιστού και θα συγχρονιστούν στη συσκευή σας.</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">Η επεξεργασία επαφών ή ομάδων στην εφαρμογή δεν είναι ακόμα δυνατή. Προς το παρόν, μπορείτε να τις επεξεργαστείτε στην εφαρμογή ιστού και οι αλλαγές θα συγχρονιστούν στη συσκευή σας.</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">Συνέχεια στο διαδίκτυο</string>
 </resources>

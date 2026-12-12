@@ -48,19 +48,11 @@ class NewAccountApiProvider @Inject constructor(
         accountApi.launchSignIn()
     }
 
-    override fun startSignUp() {
-        accountApi.launchSignUp()
-    }
-
     override fun startSettings(userId: UserId) {
         TODO("Not yet implemented")
     }
 
     override fun startSecurityKeys() {
-        TODO("Not yet implemented")
-    }
-
-    override suspend fun disableAccount(userId: UserId) {
         TODO("Not yet implemented")
     }
 

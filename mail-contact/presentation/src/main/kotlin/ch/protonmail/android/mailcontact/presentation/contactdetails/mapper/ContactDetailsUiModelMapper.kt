@@ -47,6 +47,7 @@ import ch.protonmail.android.mailcontact.presentation.contactdetails.model.Heade
 import ch.protonmail.android.mailcontact.presentation.contactdetails.model.QuickActionType
 import ch.protonmail.android.mailcontact.presentation.contactdetails.model.QuickActionUiModel
 import me.proton.core.util.kotlin.takeIfNotEmpty
+
 import javax.inject.Inject
 
 class ContactDetailsUiModelMapper @Inject constructor(

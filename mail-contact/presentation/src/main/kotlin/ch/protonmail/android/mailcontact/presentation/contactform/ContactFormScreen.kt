@@ -84,6 +84,7 @@ import ch.protonmail.android.mailcontact.domain.model.form.EmailKind
 import ch.protonmail.android.mailcontact.domain.model.form.OtherKind
 import ch.protonmail.android.mailcontact.domain.model.form.PhoneKind
 import ch.protonmail.android.mailcontact.presentation.R
+
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -498,7 +499,11 @@ private fun DateField(
     } else {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(stringResource(label), style = ProtonTheme.typography.bodySmall, color = ProtonTheme.colors.textHint)
+                Text(
+                    text = stringResource(label),
+                    style = ProtonTheme.typography.bodySmall,
+                    color = ProtonTheme.colors.textHint
+                )
                 TextButton(onClick = { showPicker = true }) {
                     Text(date.format(), style = ProtonTheme.typography.bodyLarge, color = ProtonTheme.colors.textNorm)
                 }
@@ -515,7 +520,9 @@ private fun DateField(
                 TextButton(onClick = {
                     pickerState.selectedDateMillis?.let { millis ->
                         val picked = Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate()
-                        onSet(ContactFormDate(picked.year, picked.monthValue, picked.dayOfMonth))
+                        // Keep a birthday without a year (vCard "--MM-DD") year-less: the picker always picks one.
+                        val year = if (date != null && date.year == null) null else picked.year
+                        onSet(ContactFormDate(year, picked.monthValue, picked.dayOfMonth))
                     }
                     showPicker = false
                 }) { Text(stringResource(R.string.contact_form_date_ok)) }
@@ -529,8 +536,10 @@ private fun DateField(
     }
 }
 
+private const val DEFAULT_BIRTH_YEAR = 2000
+
 private fun ContactFormDate.toLocalDate(): LocalDate? =
-    runCatching { LocalDate.of(year ?: 2000, month ?: 1, day ?: 1) }.getOrNull()
+    runCatching { LocalDate.of(year ?: DEFAULT_BIRTH_YEAR, month ?: 1, day ?: 1) }.getOrNull()
 
 private fun ContactFormDate.format(): String {
     val local = toLocalDate()

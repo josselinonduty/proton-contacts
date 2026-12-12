@@ -24,6 +24,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import ch.protonmail.android.mailcontact.domain.model.ContactMetadata
 import ch.protonmail.android.mailcontact.domain.model.form.ContactForm
+import ch.protonmail.android.mailcontact.domain.model.form.bestName
 import ch.protonmail.android.mailcontact.domain.repository.ContactRepository
 import ch.protonmail.android.mailcontact.domain.usecase.MergeContacts
 import ch.protonmail.android.mailcontact.domain.usecase.SaveContactForm
@@ -39,6 +40,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
 import javax.inject.Inject
 
 data class DeviceContactItem(
@@ -94,7 +96,9 @@ class ImportDeviceContactsViewModel @Inject constructor(
     }
 
     fun selectAll(select: Boolean) = mutableState.update { state ->
-        state.copy(selected = if (select) state.items.filterNot { it.alreadyInProton }.map { it.key }.toSet() else emptySet())
+        state.copy(
+            selected = if (select) state.items.filterNot { it.alreadyInProton }.map { it.key }.toSet() else emptySet()
+        )
     }
 
     fun import() {
@@ -127,8 +131,7 @@ class ImportDeviceContactsViewModel @Inject constructor(
             val protonNames = proton.mapNotNull { MergeContacts.normaliseName(it.name) }.toSet()
             val protonEmails = proton.flatMap { c -> c.emails.map { it.email.trim().lowercase() } }.toSet()
             val items = withContext(Dispatchers.IO) { readDeviceContacts() }.map { (key, form) ->
-                val name = form.displayName.ifBlank { listOf(form.firstName, form.lastName).joinToString(" ").trim() }
-                    .ifBlank { form.emails.firstOrNull()?.address ?: form.phones.firstOrNull()?.number.orEmpty() }
+                val name = form.bestName
                 val already = MergeContacts.normaliseName(name) in protonNames ||
                     form.emails.any { it.address.trim().lowercase() in protonEmails }
                 DeviceContactItem(

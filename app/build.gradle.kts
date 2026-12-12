@@ -189,15 +189,15 @@ android {
     sourceSets {
         getByName("main").java.srcDirs("src/main/kotlin")
         getByName("test").java.srcDirs("src/test/kotlin")
-        getByName("androidTest").java.srcDirs("src/androidTest/kotlin", "src/uiTest/kotlin")
-        getByName("androidTest").assets.srcDirs("src/uiTest/assets")
-        getByName("androidTest").res.srcDirs("src/uiTest/res")
+        getByName("androidTest").java.srcDirs("src/androidTest/kotlin")
         getByName("dev").res.srcDirs("src/dev/res")
         getByName("alpha").res.srcDirs("src/alpha/res")
         // Debug menu is available on dev and alpha builds, but not on prod.
         debugMenuFlavors.forEach { flavor ->
             getByName(flavor).kotlin.srcDirs("src/debugMenu/kotlin")
             getByName(flavor).res.srcDirs("src/debugMenu/res")
+            val testFlavor = "test" + flavor.replaceFirstChar { it.uppercase() }
+            getByName(testFlavor).kotlin.srcDirs("src/testDebugMenu/kotlin")
         }
     }
 }

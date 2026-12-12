@@ -88,10 +88,6 @@
   <string name="common_error_loading_actions">Не вдалося завантажити дії</string>
   <string name="yesterday">Учора</string>
   <!-- notification channels -->
-  <string name="email_notification_channel_name">Листи</string>
-  <string name="login_notification_channel_name">Сповіщення про вхід</string>
-  <string name="email_notification_channel_description">Сповіщення про вхідну пошту</string>
-  <string name="login_notification_channel_description">Сповіщення про новий вхід</string>
   <string name="auth_badge_official">Офіційний</string>
   <string name="intent_failure_no_app_found_to_handle_this_action">Не знайдено програми для обробки цієї дії</string>
   <string name="mailbox_action_delete_dialog_button_cancel">Скасувати</string>

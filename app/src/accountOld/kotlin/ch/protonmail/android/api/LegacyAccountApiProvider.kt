@@ -62,10 +62,6 @@ class LegacyAccountApiProvider @Inject constructor(
         orchestrator.startLoginWorkflow(LoginInput(username = username))
     }
 
-    override fun startSignUp() {
-        orchestrator.startSignUpWorkflow()
-    }
-
     override fun startSettings(userId: UserId) {
         orchestrator.startPassManagement(userId.toLocalUserId())
     }
@@ -76,10 +72,6 @@ class LegacyAccountApiProvider @Inject constructor(
 
     override suspend fun switchAccount(userId: UserId) {
         setPrimaryAccount(userId)
-    }
-
-    override suspend fun disableAccount(userId: UserId) {
-        TODO("Not yet implemented")
     }
 
     override suspend fun deleteAccount(userId: UserId) {

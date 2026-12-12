@@ -54,6 +54,12 @@ data class ContactFormAddress(
 
 data class ContactFormOther(val kind: OtherKind, val value: String)
 
+/** The best label for a contact: its display name, then its full name, then an email or a phone number. */
+val ContactForm.bestName: String
+    get() = displayName.ifBlank { listOf(firstName, lastName).joinToString(" ").trim() }
+        .ifBlank { emails.firstOrNull { it.address.isNotBlank() }?.address.orEmpty() }
+        .ifBlank { phones.firstOrNull { it.number.isNotBlank() }?.number.orEmpty() }
+
 /** A possibly partial date (e.g. a birthday without a year). */
 data class ContactFormDate(val year: Int?, val month: Int?, val day: Int?)
 

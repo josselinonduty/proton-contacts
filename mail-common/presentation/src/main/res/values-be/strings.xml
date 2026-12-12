@@ -88,10 +88,6 @@
   <string name="common_error_loading_actions">Не ўдалося загрузіць дзеянні</string>
   <string name="yesterday">Учора</string>
   <!-- notification channels -->
-  <string name="email_notification_channel_name">Лісты</string>
-  <string name="login_notification_channel_name">Папярэджанні ўваходу</string>
-  <string name="email_notification_channel_description">Апавяшчэнні пра ўваходную электронную пошту</string>
-  <string name="login_notification_channel_description">Новыя апавяшчэнні пра ўваходы</string>
   <string name="auth_badge_official">Афіцыйны</string>
   <string name="intent_failure_no_app_found_to_handle_this_action">Не знойдзена праграм для апрацоўкі гэтага дзеяння</string>
   <string name="mailbox_action_delete_dialog_button_cancel">Скасаваць</string>

@@ -86,7 +86,7 @@ fun MainSettingsScreen(
             activity?.window?.statusBarColor = defaultColor.toArgb()
 
             actions.onBackClick()
-        },
+        }
     )
     val settingsState = settingsViewModel.state.collectAsStateWithLifecycle(Loading).value
 

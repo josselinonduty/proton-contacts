@@ -36,9 +36,6 @@
   <string name="add_contact">เพิ่มรายชื่อผู้ติดต่อ</string>
   <string name="add_contact_group">เพิ่มกลุ่มผู้ติดต่อ</string>
   <string name="add_contact_content_description">เพิ่มรายชื่อผู้ติดต่อ</string>
-  <string name="new_contact">รายชื่อผู้ติดต่อใหม่</string>
-  <string name="new_group">กลุ่มใหม่</string>
-  <string name="import_contact">อัปโหลดรายชื่อผู้ติดต่อจากอุปกรณ์</string>
   <string name="contact_deleted">ลบรายชื่อผู้ติดต่อแล้ว</string>
   <string name="contact_delete_dialog_title">ลบ %1$s หรือไม่</string>
   <string name="contact_delete_dialog_text">รายชื่อผู้ติดต่อนี้จะถูกลบออกจากรายการรายชื่อผู้ติดต่อ</string>
@@ -89,9 +86,4 @@
   <plurals name="contact_group_details_number_of_contacts">
     <item quantity="other">ผู้ติดต่อ %1$d ราย</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">พร้อมใช้งานบนเว็บ</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">ปิด</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">การสร้างรายชื่อติดต่อหรือกลุ่มในแอปยังไม่พร้อมใช้งาน ขณะนี้สามารถสร้างในเว็บแอปได้และข้อมูลจะซิงค์มายังอุปกรณ์</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">การแก้ไขรายชื่อติดต่อหรือกลุ่มในแอปยังไม่พร้อมใช้งาน ขณะนี้สามารถแก้ไขในเว็บแอปได้และการเปลี่ยนแปลงจะซิงค์มายังอุปกรณ์</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">ดำเนินการต่อบนเว็บ</string>
 </resources>

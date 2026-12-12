@@ -88,10 +88,6 @@
   <string name="common_error_loading_actions">โหลดการกระทำไม่สำเร็จ</string>
   <string name="yesterday">เมื่อวาน</string>
   <!-- notification channels -->
-  <string name="email_notification_channel_name">อีเมล</string>
-  <string name="login_notification_channel_name">การแจ้งเตือนการเข้าสู่ระบบ</string>
-  <string name="email_notification_channel_description">การแจ้งเตือนอีเมลขาเข้า</string>
-  <string name="login_notification_channel_description">การแจ้งเตือนการเข้าสู่ระบบใหม่</string>
   <string name="auth_badge_official">ทางการ</string>
   <string name="intent_failure_no_app_found_to_handle_this_action">ไม่พบแอปที่รองรับการดำเนินการนี้</string>
   <string name="mailbox_action_delete_dialog_button_cancel">ยกเลิก</string>

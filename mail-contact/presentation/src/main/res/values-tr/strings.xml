@@ -37,9 +37,6 @@
   <string name="add_contact">Kişi ekle</string>
   <string name="add_contact_group">Kişi grubu ekle</string>
   <string name="add_contact_content_description">Kişi ekle</string>
-  <string name="new_contact">Yeni kişi</string>
-  <string name="new_group">Yeni grup</string>
-  <string name="import_contact">Aygıt kişilerini yükle</string>
   <string name="contact_deleted">Kişi silindi</string>
   <string name="contact_delete_dialog_title">%1$s silinsin mi?</string>
   <string name="contact_delete_dialog_text">Bu kişi, kişi listenizden silinecek.</string>
@@ -91,9 +88,4 @@
     <item quantity="one">%1$d kişi</item>
     <item quantity="other">%1$d kişi</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">İnternet üzerinden kullanılabilir</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">Yok say</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">Uygulamada kişi veya grup oluşturma özellikleri henüz hazır değil. Bunları şimdilik internet uygulamasından oluşturabilirsiniz. Ardından aygıtınızla eşitlenirler.</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">Uygulamada kişileri ve grupları düzenleme özellikleri henüz hazır değil. Bunları şimdilik internet uygulamasından düzenleyebilirsiniz. Değişiklikler aygıtınızla eşitlenir.</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">İnternet uygulamasına geç</string>
 </resources>

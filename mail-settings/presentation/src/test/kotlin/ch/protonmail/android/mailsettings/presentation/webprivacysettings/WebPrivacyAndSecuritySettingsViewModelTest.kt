@@ -35,7 +35,6 @@ import ch.protonmail.android.mailsettings.domain.usecase.ObserveWebSettingsConfi
 import ch.protonmail.android.mailsettings.presentation.ObserveWebSettingsStateFlow
 import ch.protonmail.android.mailsettings.presentation.websettings.WebSettingsState
 import ch.protonmail.android.mailsettings.presentation.websettings.model.WebSettingsAction
-import ch.protonmail.android.mailupselling.presentation.usecase.ObserveUpsellingVisibility
 import ch.protonmail.android.test.utils.rule.MainDispatcherRule
 import ch.protonmail.android.testdata.user.UserIdTestData
 import io.mockk.Runs
@@ -83,15 +82,13 @@ class WebPrivacyAndSecuritySettingsViewModelTest {
     private val handleCloseWebSettings = mockk<HandleCloseWebSettings> {
         coEvery { this@mockk() } just Runs
     }
-    private val observeUpsellingVisibility = mockk<ObserveUpsellingVisibility>()
 
     private fun buildViewModel() = WebPrivacyAndSecuritySettingsViewModel(
         ObserveWebSettingsStateFlow(
             observePrimaryUserId = observePrimaryUserId,
             forkSession = forkSession,
             appSettingsRepository = appSettingsRepository,
-            observeWebSettingsConfig = observeWebSettingsConfig,
-            observeUpsellingVisibility = observeUpsellingVisibility
+            observeWebSettingsConfig = observeWebSettingsConfig
         ),
         handleCloseWebSettings = handleCloseWebSettings
     )

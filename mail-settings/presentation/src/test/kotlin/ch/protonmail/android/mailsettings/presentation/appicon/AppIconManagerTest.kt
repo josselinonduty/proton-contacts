@@ -18,20 +18,20 @@
 
 package ch.protonmail.android.mailsettings.presentation.appicon
 
-import ch.protonmail.android.mailcommon.domain.AppInformation
-import ch.protonmail.android.mailnotifications.domain.proxy.NotificationManagerCompatProxy
+import android.content.Context
+import androidx.core.app.NotificationManagerCompat
 import ch.protonmail.android.mailsettings.presentation.settings.appicon.ActivityAliasProxy
 import ch.protonmail.android.mailsettings.presentation.settings.appicon.AppIconManager
 import ch.protonmail.android.mailsettings.presentation.settings.appicon.model.AppIconData
 import ch.protonmail.android.mailsettings.presentation.settings.appicon.model.activityAliasName
 import ch.protonmail.android.mailsettings.presentation.settings.appicon.usecase.CreateLaunchIntent
-import io.mockk.clearAllMocks
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
+import io.mockk.mockkStatic
 import io.mockk.runs
+import io.mockk.unmockkAll
 import io.mockk.verify
-import kotlinx.coroutines.test.runTest
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -39,9 +39,11 @@ import kotlin.test.assertEquals
 
 internal class AppIconManagerTest {
 
-    private val mockAppInformation: AppInformation = mockk()
     private val mockCreateLaunchIntent: CreateLaunchIntent = mockk()
-    private val mockNotificationManager: NotificationManagerCompatProxy = mockk()
+    private val context: Context = mockk {
+        every { packageName } returns ALIAS_PREFIX
+    }
+    private val notificationManager: NotificationManagerCompat = mockk(relaxed = true)
 
     // Stands in for PackageManager's component state.
     private val enabledAliases = mutableSetOf<String>()
@@ -56,27 +58,26 @@ internal class AppIconManagerTest {
 
     @BeforeTest
     fun setup() {
-        every { mockAppInformation.appBuildFlavor } returns MOCK_FLAVOR
-        every { mockNotificationManager.dismissAllNotifications() } just runs
+        mockkStatic(NotificationManagerCompat::class)
+        every { NotificationManagerCompat.from(context) } returns notificationManager
         every { mockCreateLaunchIntent.invalidateCache() } just runs
 
         appIconManager = AppIconManager(
             activityAliasProxy = activityAliasProxy,
-            appInformation = mockAppInformation,
-            createLaunchIntent = mockCreateLaunchIntent,
-            notificationManagerCompatProxy = mockNotificationManager
+            context = context,
+            createLaunchIntent = mockCreateLaunchIntent
         )
     }
 
     @AfterTest
     fun teardown() {
-        clearAllMocks()
+        unmockkAll()
     }
 
     @Test
     fun `getAvailableIcons returns all icons`() {
         val availableIcons = appIconManager.getAvailableIcons()
-        assert(availableIcons == AppIconData.ALL_ICONS)
+        assertEquals(AppIconData.ALL_ICONS, availableIcons)
     }
 
     @Test
@@ -101,7 +102,7 @@ internal class AppIconManagerTest {
     }
 
     @Test
-    fun `setNewAppIcon updates icon state and executes side effects`() = runTest {
+    fun `setNewAppIcon updates icon state and executes side effects`() {
         // Given
         enabledAliases += DEFAULT_ICON.activityAliasName(ALIAS_PREFIX)
 
@@ -111,13 +112,12 @@ internal class AppIconManagerTest {
         // Then
         assertEquals(NEW_ICON, appIconManager.getCurrentIconData())
         assertEquals(setOf(NEW_ICON.activityAliasName(ALIAS_PREFIX)), enabledAliases)
-        verify { mockNotificationManager.dismissAllNotifications() }
+        verify { notificationManager.cancelAll() }
         verify { mockCreateLaunchIntent.invalidateCache() }
     }
 
     private companion object {
 
-        const val MOCK_FLAVOR = "dev"
         const val ALIAS_PREFIX = "ch.protonmail.android.dev"
         val DEFAULT_ICON = AppIconData.DEFAULT
         val NEW_ICON = AppIconData.CALCULATOR

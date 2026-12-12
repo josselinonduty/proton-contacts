@@ -25,7 +25,6 @@ import ch.protonmail.android.mailcommon.domain.sample.AvatarInformationSample
 import ch.protonmail.android.mailcommon.presentation.Effect
 import ch.protonmail.android.mailcommon.presentation.mapper.AvatarInformationMapper
 import ch.protonmail.android.mailcommon.presentation.mapper.ColorMapper
-import ch.protonmail.android.mailcommon.presentation.model.BottomSheetVisibilityEffect
 import ch.protonmail.android.mailcommon.presentation.model.TextUiModel
 import ch.protonmail.android.mailcontact.domain.model.ContactEmail
 import ch.protonmail.android.mailcontact.domain.model.ContactGroupId
@@ -187,76 +186,6 @@ class ContactListViewModelTest {
     }
 
     @Test
-    fun `given contact list, when action open bottom sheet, then emits open state`() = runTest {
-        // Given
-        expectContactsData()
-
-        // When
-        contactListViewModel.state.test {
-            awaitItem()
-
-            contactListViewModel.submit(ContactListViewAction.OnOpenBottomSheet)
-
-            val actual = awaitItem()
-            val expected = ContactListState.Loaded.Data(
-                groupedContacts = listOf(defaultTestGroupedContacts).map {
-                    groupedContactListItemsUiModelMapper.toUiModel(it)
-                }.toImmutableList(),
-                bottomSheetVisibilityEffect = Effect.of(BottomSheetVisibilityEffect.Show),
-                bottomSheetType = ContactListState.BottomSheetType.RedirectToWeb
-            )
-
-            assertEquals(expected, actual)
-        }
-    }
-
-    @Test
-    fun `given contact list, when action dismiss bottom sheet, then emits open state`() = runTest {
-        // Given
-        expectContactsData()
-
-        // When
-        contactListViewModel.state.test {
-            awaitItem()
-
-            contactListViewModel.submit(ContactListViewAction.OnDismissBottomSheet)
-
-            val actual = awaitItem()
-            val expected = ContactListState.Loaded.Data(
-                groupedContacts = listOf(defaultTestGroupedContacts).map {
-                    groupedContactListItemsUiModelMapper.toUiModel(it)
-                }.toImmutableList(),
-                bottomSheetVisibilityEffect = Effect.of(BottomSheetVisibilityEffect.Hide)
-            )
-
-            assertEquals(expected, actual)
-        }
-    }
-
-    @Test
-    fun `given contact list, when action dismiss bottom sheet, then emits hide state`() = runTest {
-        // Given
-        expectContactsData()
-
-        // When
-        contactListViewModel.state.test {
-            awaitItem()
-
-            contactListViewModel.submit(ContactListViewAction.OnDismissBottomSheet)
-
-            val actual = awaitItem()
-            val expected = ContactListState.Loaded.Data(
-                groupedContacts = listOf(defaultTestGroupedContacts).map {
-                    groupedContactListItemsUiModelMapper.toUiModel(it)
-                }.toImmutableList(),
-                bottomSheetVisibilityEffect = Effect.of(BottomSheetVisibilityEffect.Hide)
-            )
-
-            assertEquals(expected, actual)
-        }
-    }
-
-    @Test
     fun `when contact deletion request action is submitted, then shows confirmation dialog`() = runTest {
         // Given
         val contactId = ContactId("1")
@@ -278,8 +207,7 @@ class ContactListViewModelTest {
                 groupedContacts = listOf(defaultTestGroupedContacts).map {
                     groupedContactListItemsUiModelMapper.toUiModel(it)
                 }.toImmutableList(),
-                showDeleteConfirmDialog = Effect.of(contactUiModel),
-                bottomSheetType = ContactListState.BottomSheetType.Menu
+                showDeleteConfirmDialog = Effect.of(contactUiModel)
             )
 
             assertEquals(expected, actual)

@@ -18,7 +18,6 @@
 
 package me.proton.android.core.auth.presentation.secondfactor
 
-import java.util.Optional
 import android.app.Activity
 import android.os.Bundle
 import androidx.activity.compose.setContent
@@ -41,6 +40,8 @@ import me.proton.core.presentation.utils.ProtectScreenConfiguration
 import me.proton.core.presentation.utils.ScreenContentProtector
 import me.proton.core.presentation.utils.addOnBackPressedCallback
 import me.proton.core.presentation.utils.errorToast
+
+import java.util.Optional
 import javax.inject.Inject
 import kotlin.jvm.optionals.getOrNull
 

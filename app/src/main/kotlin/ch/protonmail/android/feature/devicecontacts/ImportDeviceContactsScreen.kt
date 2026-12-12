@@ -98,8 +98,9 @@ fun ImportDeviceContactsScreen(onBack: () -> Unit, viewModel: ImportDeviceContac
                     }
                 },
                 actions = {
-                    if (state.items.isNotEmpty() && !state.isImporting) {
-                        val allSelected = state.selected.size == state.items.count { !it.alreadyInProton }
+                    val selectableCount = state.items.count { !it.alreadyInProton }
+                    if (selectableCount > 0 && !state.isImporting) {
+                        val allSelected = state.selected.size == selectableCount
                         TextButton(onClick = { viewModel.selectAll(!allSelected) }) {
                             Text(
                                 stringResource(
@@ -209,7 +210,11 @@ fun ImportDeviceContactsScreen(onBack: () -> Unit, viewModel: ImportDeviceContac
                                 item.subtitle
                             }
                             if (subtitle.isNotBlank()) {
-                                Text(subtitle, style = ProtonTheme.typography.bodySmall, color = ProtonTheme.colors.textWeak)
+                                Text(
+                                    text = subtitle,
+                                    style = ProtonTheme.typography.bodySmall,
+                                    color = ProtonTheme.colors.textWeak
+                                )
                             }
                         }
                     }

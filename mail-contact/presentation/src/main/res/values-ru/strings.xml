@@ -39,9 +39,6 @@
   <string name="add_contact">Добавить контакт</string>
   <string name="add_contact_group">Добавить группу контактов</string>
   <string name="add_contact_content_description">Добавить контакт</string>
-  <string name="new_contact">Новый контакт</string>
-  <string name="new_group">Новая группа</string>
-  <string name="import_contact">Загрузить контакты с устройства</string>
   <string name="contact_deleted">Контакт удалён</string>
   <string name="contact_delete_dialog_title">Удалить %1$s?</string>
   <string name="contact_delete_dialog_text">Этот контакт будет удален из вашего списка контактов.</string>
@@ -95,9 +92,4 @@
     <item quantity="many">%1$d контактов</item>
     <item quantity="other">%1$d контактов</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">Доступно в Сети</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">Отклонить</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">Создание контактов и групп в приложении пока не поддерживается. Сейчас вы можете создать их в веб-версии приложения, и они синхронизируются с вашим устройством.</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">Редактирование контактов и групп в приложении пока не поддерживается. Сейчас вы можете изменить их в веб-версии приложения, и изменения синхронизируются с вашим устройством.</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">Продолжить в Сети</string>
 </resources>

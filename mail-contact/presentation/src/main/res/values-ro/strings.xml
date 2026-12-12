@@ -38,9 +38,6 @@
   <string name="add_contact">Adăugare contact</string>
   <string name="add_contact_group">Adăugare grup contacte</string>
   <string name="add_contact_content_description">Adăugare contact</string>
-  <string name="new_contact">Contact nou</string>
-  <string name="new_group">Grup nou</string>
-  <string name="import_contact">Încărcare contacte din dispozitiv</string>
   <string name="contact_deleted">Contact șters</string>
   <string name="contact_delete_dialog_title">Ștergeți %1$s?</string>
   <string name="contact_delete_dialog_text">Acest contact va fi șters din lista de contacte.</string>
@@ -93,9 +90,4 @@
     <item quantity="few">%1$d contacte</item>
     <item quantity="other">%1$d de contacte</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">Disponibil pe web</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">Renunțare</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">Crearea de contacte sau grupuri în aplicație nu este încă gata. Momentan, le puteți crea în aplicația web și se vor sincroniza cu dispozitivul personal.</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">Editarea contactelor sau a grupurilor în aplicație nu este încă gata. Momentan, le puteți edita în aplicația web iar modificările se vor sincroniza cu dispozitivul.</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">Continuare pe web</string>
 </resources>

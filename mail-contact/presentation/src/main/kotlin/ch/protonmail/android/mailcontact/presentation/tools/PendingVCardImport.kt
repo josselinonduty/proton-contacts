@@ -22,6 +22,7 @@ import android.net.Uri
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.updateAndGet
 
 /**
  * A vCard file opened from another app (file manager, messaging attachment, …), waiting for the user to confirm
@@ -36,16 +37,9 @@ object PendingVCardImport {
         pending.value = uri
     }
 
-    fun take(): Uri? = pending.getAndUpdate { null }
+    fun take(): Uri? = pending.updateAndGet { null }
 
     fun dismiss() {
         pending.value = null
-    }
-
-    private inline fun <T> MutableStateFlow<T>.getAndUpdate(function: (T) -> T): T {
-        while (true) {
-            val prev = value
-            if (compareAndSet(prev, function(prev))) return prev
-        }
     }
 }

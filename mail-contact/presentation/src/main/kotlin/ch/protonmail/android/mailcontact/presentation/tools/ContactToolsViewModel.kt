@@ -41,6 +41,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
 import javax.inject.Inject
 
 sealed interface ContactToolsEffect {
@@ -145,7 +146,8 @@ class ContactToolsViewModel @Inject constructor(
     private suspend fun loadContacts(): List<ContactMetadata.Contact> {
         val userId = primaryUserId.first()
         return contactRepository.observeAllContacts(userId).first()
-            .getOrNull().orEmpty()
+            .getOrNull()
+            .orEmpty()
             .filterIsInstance<ContactMetadata.Contact>()
     }
 

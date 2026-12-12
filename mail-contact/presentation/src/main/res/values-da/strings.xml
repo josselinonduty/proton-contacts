@@ -37,9 +37,6 @@
   <string name="add_contact">Tilføj kontakt</string>
   <string name="add_contact_group">Tilføj kontaktgruppe</string>
   <string name="add_contact_content_description">Tilføj kontakt</string>
-  <string name="new_contact">Ny kontakt</string>
-  <string name="new_group">Ny gruppe</string>
-  <string name="import_contact">Upload enhedens kontakter</string>
   <string name="contact_deleted">Kontakt slettet</string>
   <string name="contact_delete_dialog_title">Slet %1$s?</string>
   <string name="contact_delete_dialog_text">Denne kontakt vil blive slettet fra din kontaktliste.</string>
@@ -91,9 +88,4 @@
     <item quantity="one">%1$d kontakt</item>
     <item quantity="other">%1$d kontakter</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">Tilgængelig på nettet</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">Afvis</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">Oprettelse af kontakter eller grupper i appen er endnu ikke klar. Du kan foreløbig oprette dem i webappen, og de synkroniseres til din enhed.</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">Redigering af kontakter eller grupper i appen er endnu ikke klar. Indtil videre kan du redigere dem i web-appen, og ændringer synkroniseres med din enhed.</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">Fortsæt på nettet</string>
 </resources>

@@ -36,9 +36,6 @@
   <string name="add_contact">Tambah kontak</string>
   <string name="add_contact_group">Tambah grup kontak</string>
   <string name="add_contact_content_description">Tambah kontak</string>
-  <string name="new_contact">Kontak baru</string>
-  <string name="new_group">Grup baru</string>
-  <string name="import_contact">Unggah kontak perangkat</string>
   <string name="contact_deleted">Kontak dihapus</string>
   <string name="contact_delete_dialog_title">Hapus %1$s?</string>
   <string name="contact_delete_dialog_text">Kontak ini akan dihapus dari daftar kontak Anda.</string>
@@ -89,9 +86,4 @@
   <plurals name="contact_group_details_number_of_contacts">
     <item quantity="other">%1$d kontak</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">Tersedia di web</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">Tutup</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">Fitur pembuatan kontak atau grup di aplikasi saat ini belum tersedia. Untuk saat ini, Anda dapat membuat kontak/grup ini pada aplikasi web, dan segala perubahan yang Anda buat akan disinkronkan ke perangkat Anda.</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">Fitur penyuntingan kontak atau grup di aplikasi saat ini belum tersedia. Untuk saat ini, Anda dapat menyunting kontak/grup ini pada aplikasi web, dan segala perubahan yang Anda buat akan disinkronkan ke perangkat Anda.</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">Lanjut di web</string>
 </resources>

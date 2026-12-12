@@ -25,20 +25,21 @@ import ch.protonmail.android.mailcontact.domain.model.ContactId
 import ch.protonmail.android.mailcontact.domain.repository.ContactEditorRepository
 import ch.protonmail.android.mailcontact.domain.usecase.DeleteContact
 import ch.protonmail.android.mailcontact.domain.usecase.GetContactDetails
-import ch.protonmail.android.mailcontact.presentation.share.VCardFiles
 import ch.protonmail.android.mailcontact.presentation.contactdetails.mapper.ContactDetailsUiModelMapper
 import ch.protonmail.android.mailcontact.presentation.contactdetails.model.ContactDetailsState
 import ch.protonmail.android.mailcontact.presentation.contactdetails.ui.ContactDetailsScreen
+import ch.protonmail.android.mailcontact.presentation.share.VCardFiles
 import ch.protonmail.android.mailsession.domain.usecase.ObservePrimaryUserId
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+
 import javax.inject.Inject
 
 sealed interface ContactDetailsEffect {

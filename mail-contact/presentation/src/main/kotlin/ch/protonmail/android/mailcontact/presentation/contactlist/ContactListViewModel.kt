@@ -39,6 +39,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import me.proton.core.domain.entity.UserId
 import timber.log.Timber
+
 import javax.inject.Inject
 
 @HiltViewModel
@@ -66,9 +67,7 @@ class ContactListViewModel @Inject constructor(
     internal fun submit(action: ContactListViewAction) {
         viewModelScope.launch {
             when (action) {
-                ContactListViewAction.OnOpenBottomSheet -> emitNewStateFor(ContactListEvent.OpenBottomSheet)
                 ContactListViewAction.OnOpenContactSearch -> emitNewStateFor(ContactListEvent.OpenContactSearch)
-                ContactListViewAction.OnDismissBottomSheet -> emitNewStateFor(ContactListEvent.DismissBottomSheet)
                 is ContactListViewAction.OnDeleteContactConfirmed -> handleOnDeleteContactConfirmed(action.contactId)
                 is ContactListViewAction.OnDeleteContactRequested -> emitNewStateFor(
                     ContactListEvent.DeleteContactRequested(action.contact)
@@ -82,7 +81,6 @@ class ContactListViewModel @Inject constructor(
 
         emitNewStateFor(ContactListEvent.DeleteContactConfirmed)
     }
-
 
     private suspend fun flowContactListEvent(userId: UserId): Flow<ContactListEvent> =
         observeGroupedContacts(userId).mapLatest { contactsEither ->
@@ -98,7 +96,6 @@ class ContactListViewModel @Inject constructor(
                 }
             )
         }
-
 
     private fun emitNewStateFor(event: ContactListEvent) {
         val currentState = state.value

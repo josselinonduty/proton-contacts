@@ -41,9 +41,6 @@
     <string name="add_contact">Add contact</string>
     <string name="add_contact_group">Add contact group</string>
     <string name="add_contact_content_description">Add contact</string>
-    <string name="new_contact">New contact</string>
-    <string name="new_group">New group</string>
-    <string name="import_contact">Upload device contacts</string>
     <string name="contact_deleted">Contact deleted</string>
 
     <string name="contact_delete_dialog_title">Delete %1$s?</string>
@@ -99,9 +96,4 @@
         <item quantity="other">%1$d contacts</item>
     </plurals>
 
-    <string name="contact_bottom_sheet_redirect_to_web_title">Available on web</string>
-    <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">Dismiss</string>
-    <string name="add_contact_bottom_sheet_redirect_to_web_descrption">Creating contacts or groups in the app is not yet ready. For now, you can create them in the web app and they’ll sync to your device.</string>
-    <string name="edit_contact_bottom_sheet_redirect_to_web_description">Editing contacts or groups in the app is not yet ready. For now, you can edit them in the web app and changes will sync to your device.</string>
-    <string name="contact_bottom_sheet_redirect_to_web_button">Continue on web</string>
 </resources>

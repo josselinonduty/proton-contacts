@@ -18,7 +18,6 @@
 
 package ch.protonmail.android.mailcontact.presentation.contactform
 
-import kotlinx.coroutines.withTimeoutOrNull
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -43,6 +42,8 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+
 import javax.inject.Inject
 
 sealed interface ContactFormState {
@@ -127,7 +128,12 @@ class ContactFormViewModel @Inject constructor(
      * targets a missing index and is dropped.
      */
     private suspend fun applyPrefill(editor: ContactEditor, prefill: ContactFormPrefill) {
-        suspend fun addRow(add: ContactFormEvent, size: (ContactForm) -> Int, index: Int, fill: ContactFormEvent) {
+        suspend fun addRow(
+            add: ContactFormEvent,
+            size: (ContactForm) -> Int,
+            index: Int,
+            fill: ContactFormEvent
+        ) {
             onEvent(add)
             withTimeoutOrNull(PREFILL_ROW_TIMEOUT_MS) { editor.form.first { size(it) > index } }
             onEvent(fill)
@@ -136,16 +142,36 @@ class ContactFormViewModel @Inject constructor(
         prefill.lastName?.let { onEvent(ContactFormEvent.UpdateLastName(it)) }
         prefill.displayName?.let { onEvent(ContactFormEvent.UpdateDisplayName(it)) }
         prefill.phones.forEachIndexed { index, phone ->
-            addRow(ContactFormEvent.AddPhone, { it.phones.size }, index, ContactFormEvent.UpdatePhoneValue(index, phone))
+            addRow(
+                add = ContactFormEvent.AddPhone,
+                size = { it.phones.size },
+                index = index,
+                fill = ContactFormEvent.UpdatePhoneValue(index, phone)
+            )
         }
         prefill.emails.forEachIndexed { index, email ->
-            addRow(ContactFormEvent.AddEmail, { it.emails.size }, index, ContactFormEvent.UpdateEmailValue(index, email))
+            addRow(
+                add = ContactFormEvent.AddEmail,
+                size = { it.emails.size },
+                index = index,
+                fill = ContactFormEvent.UpdateEmailValue(index, email)
+            )
         }
         prefill.notes.forEachIndexed { index, note ->
-            addRow(ContactFormEvent.AddNote, { it.notes.size }, index, ContactFormEvent.UpdateNote(index, note))
+            addRow(
+                add = ContactFormEvent.AddNote,
+                size = { it.notes.size },
+                index = index,
+                fill = ContactFormEvent.UpdateNote(index, note)
+            )
         }
         prefill.organization?.let { org ->
-            addRow(ContactFormEvent.AddOther, { it.others.size }, 0, ContactFormEvent.UpdateOtherKind(0, OtherKind.Organization))
+            addRow(
+                add = ContactFormEvent.AddOther,
+                size = { it.others.size },
+                index = 0,
+                fill = ContactFormEvent.UpdateOtherKind(0, OtherKind.Organization)
+            )
             onEvent(ContactFormEvent.UpdateOtherValue(0, org))
         }
     }
@@ -161,14 +187,14 @@ class ContactFormViewModel @Inject constructor(
         events.trySend(event)
     }
 
-    private companion object {
-        const val PREFILL_ROW_TIMEOUT_MS = 3_000L
-    }
-
     override fun onCleared() {
         events.close()
         editor?.close()
         super.onCleared()
+    }
+
+    private companion object {
+        const val PREFILL_ROW_TIMEOUT_MS = 3_000L
     }
 }
 
@@ -198,7 +224,8 @@ private fun ContactForm.applyTextEdit(event: ContactFormEvent): ContactForm = wh
     is ContactFormEvent.UpdateFirstName -> copy(firstName = event.value)
     is ContactFormEvent.UpdateLastName -> copy(lastName = event.value)
     is ContactFormEvent.UpdateDisplayName -> copy(displayName = event.value)
-    is ContactFormEvent.UpdateEmailValue -> copy(emails = emails.replace(event.index) { it.copy(address = event.value) })
+    is ContactFormEvent.UpdateEmailValue ->
+        copy(emails = emails.replace(event.index) { it.copy(address = event.value) })
     is ContactFormEvent.UpdatePhoneValue -> copy(phones = phones.replace(event.index) { it.copy(number = event.value) })
     is ContactFormEvent.UpdateAddressStreet ->
         copy(addresses = addresses.replace(event.index) { it.copy(street = event.value) })

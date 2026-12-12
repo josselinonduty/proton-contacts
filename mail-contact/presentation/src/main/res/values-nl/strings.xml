@@ -37,9 +37,6 @@
   <string name="add_contact">Contactpersoon toevoegen</string>
   <string name="add_contact_group">Contactgroep toevoegen</string>
   <string name="add_contact_content_description">Contactpersoon toevoegen</string>
-  <string name="new_contact">Nieuw contactpersoon</string>
-  <string name="new_group">Nieuwe groep</string>
-  <string name="import_contact">Apparaat contacten uploaden</string>
   <string name="contact_deleted">Contactpersoon verwijderd</string>
   <string name="contact_delete_dialog_title">%1$s verwijderen?</string>
   <string name="contact_delete_dialog_text">Dit contact wordt verwijderd uit uw contactenlijst</string>
@@ -91,9 +88,4 @@
     <item quantity="one">%1$d contact</item>
     <item quantity="other">%1$d contacten</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">Beschikbaar op het web</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">Negeren</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">Het aanmaken van contacten of groepen in de app is nog niet beschikbaar. Voorlopig kunt u ze aanmaken in de web-app. Ze worden dan gesynchroniseerd met uw apparaat.</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">Het bewerken van contacten of groepen in de app is nog niet beschikbaar. Voorlopig kunt u ze bewerken in de web app en worden de wijzigingen gesynchroniseerd met uw apparaat.</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">Ga verder op de website</string>
 </resources>

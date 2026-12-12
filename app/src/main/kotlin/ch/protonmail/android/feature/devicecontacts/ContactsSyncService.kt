@@ -55,6 +55,7 @@ class ContactsSyncAdapter(context: Context) : AbstractThreadedSyncAdapter(contex
         fun syncer(): DeviceContactsSyncer
     }
 
+    @Suppress("TooGenericExceptionCaught") // Any failure must be reported to the sync framework.
     override fun onPerformSync(
         account: Account,
         extras: Bundle,

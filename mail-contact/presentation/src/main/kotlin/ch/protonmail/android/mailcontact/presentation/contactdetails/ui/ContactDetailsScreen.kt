@@ -18,13 +18,6 @@
 
 package ch.protonmail.android.mailcontact.presentation.contactdetails.ui
 
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.LaunchedEffect
-import androidx.lifecycle.compose.LifecycleResumeEffect
-import ch.protonmail.android.mailcontact.domain.model.ContactId
-import ch.protonmail.android.mailcontact.presentation.contactdetails.ContactDetailsEffect
-import ch.protonmail.android.mailcontact.presentation.share.VCardFiles
 import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.background
@@ -47,12 +40,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -68,6 +64,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ch.protonmail.android.design.compose.component.ProtonCenteredProgress
 import ch.protonmail.android.design.compose.component.ProtonModalBottomSheetLayout
@@ -79,7 +76,9 @@ import ch.protonmail.android.mailcommon.presentation.NO_CONTENT_DESCRIPTION
 import ch.protonmail.android.mailcommon.presentation.extension.copyTextToClipboard
 import ch.protonmail.android.mailcommon.presentation.model.string
 import ch.protonmail.android.mailcommon.presentation.ui.MailDivider
+import ch.protonmail.android.mailcontact.domain.model.ContactId
 import ch.protonmail.android.mailcontact.presentation.R
+import ch.protonmail.android.mailcontact.presentation.contactdetails.ContactDetailsEffect
 import ch.protonmail.android.mailcontact.presentation.contactdetails.ContactDetailsViewModel
 import ch.protonmail.android.mailcontact.presentation.contactdetails.model.AvatarUiModel
 import ch.protonmail.android.mailcontact.presentation.contactdetails.model.ContactDetailsItemGroupUiModel
@@ -89,6 +88,7 @@ import ch.protonmail.android.mailcontact.presentation.contactdetails.model.Conta
 import ch.protonmail.android.mailcontact.presentation.contactdetails.model.QuickActionType
 import ch.protonmail.android.mailcontact.presentation.contactdetails.model.QuickActionUiModel
 import ch.protonmail.android.mailcontact.presentation.previewdata.ContactDetailsPreviewData
+import ch.protonmail.android.mailcontact.presentation.share.VCardFiles
 import ch.protonmail.android.mailcontact.presentation.ui.ContactDetailsError
 import ch.protonmail.android.mailcontact.presentation.ui.ContactDetailsTopBar
 import ch.protonmail.android.uicomponents.BottomNavigationBarSpacer
@@ -140,7 +140,12 @@ fun ContactDetailsScreen(
                 TextButton(onClick = {
                     showDeleteDialog = false
                     viewModel.delete()
-                }) { Text(stringResource(R.string.contact_details_delete_confirm), color = ProtonTheme.colors.notificationError) }
+                }) {
+                    Text(
+                        text = stringResource(R.string.contact_details_delete_confirm),
+                        color = ProtonTheme.colors.notificationError
+                    )
+                }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteDialog = false }) {
@@ -155,9 +160,11 @@ fun ContactDetailsScreen(
         actions = actions.copy(
             onMessageContact = { VCardFiles.email(context, it) }
         ),
-        onEdit = { viewModel.contactId?.let(actions.onEdit) },
-        onDelete = { showDeleteDialog = true },
-        onShare = { viewModel.share() }
+        callbacks = DetailsCallbacks(
+            onEdit = { viewModel.contactId?.let(actions.onEdit) },
+            onDelete = { showDeleteDialog = true },
+            onShare = { viewModel.share() }
+        )
     )
 }
 
@@ -166,15 +173,12 @@ fun ContactDetailsScreen(
 private fun ContactDetailsScreen(
     state: ContactDetailsState,
     actions: ContactDetailsScreen.Actions,
-    modifier: Modifier = Modifier,
-    onEdit: () -> Unit = {},
-    onDelete: () -> Unit = {},
-    onShare: () -> Unit = {}
+    callbacks: DetailsCallbacks = DetailsCallbacks(),
+    modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val bottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var showBottomSheet by remember { mutableStateOf(false) }
-    var bottomSheetType by remember { mutableStateOf(BottomSheetType.PhoneNumbers) }
     var phoneAction by remember { mutableStateOf(PhoneAction.Call) }
 
     ProtonModalBottomSheetLayout(
@@ -184,11 +188,7 @@ private fun ContactDetailsScreen(
         dismissOnBack = true,
         sheetContent = {
             if (state is ContactDetailsState.Data) {
-                when (bottomSheetType) {
-                    BottomSheetType.PhoneNumbers -> {
-                        PhoneNumbersBottomSheetContent(state, phoneAction)
-                    }
-                }
+                PhoneNumbersBottomSheetContent(state, phoneAction)
             }
         }
     ) {
@@ -201,8 +201,8 @@ private fun ContactDetailsScreen(
                     shouldShowActions = state is ContactDetailsState.Data,
                     actions = ContactDetailsTopBar.Actions(
                         onBack = actions.onBack,
-                        onEdit = onEdit,
-                        onDelete = onDelete
+                        onEdit = callbacks.onEdit,
+                        onDelete = callbacks.onDelete
                     )
                 )
             }
@@ -211,17 +211,20 @@ private fun ContactDetailsScreen(
                 is ContactDetailsState.Data -> ContactDetails(
                     uiModel = state.uiModel,
                     actions = actions,
-                    onCallQuickAction = {
-                        phoneAction = PhoneAction.Call
-                        bottomSheetType = BottomSheetType.PhoneNumbers
-                        showBottomSheet = true
-                    },
-                    onSmsQuickAction = {
-                        phoneAction = PhoneAction.Sms
-                        bottomSheetType = BottomSheetType.PhoneNumbers
-                        showBottomSheet = true
-                    },
-                    onShare = onShare,
+                    quickActions = ContactDetailsScreen.QuickActions(
+                        onMessageContact = {
+                            state.uiModel.headerUiModel.displayEmailAddress?.let(actions.onMessageContact)
+                        },
+                        onCallQuickAction = {
+                            phoneAction = PhoneAction.Call
+                            showBottomSheet = true
+                        },
+                        onSmsQuickAction = {
+                            phoneAction = PhoneAction.Sms
+                            showBottomSheet = true
+                        },
+                        onShare = callbacks.onShare
+                    ),
                     modifier = Modifier.padding(it)
                 )
 
@@ -242,9 +245,7 @@ private fun ContactDetailsScreen(
 private fun ContactDetails(
     uiModel: ContactDetailsUiModel,
     actions: ContactDetailsScreen.Actions,
-    onCallQuickAction: () -> Unit,
-    onSmsQuickAction: () -> Unit,
-    onShare: () -> Unit,
+    quickActions: ContactDetailsScreen.QuickActions,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -282,12 +283,7 @@ private fun ContactDetails(
 
         ContactDetailsQuickActions(
             quickActionUiModels = uiModel.quickActionUiModels,
-            actions = ContactDetailsScreen.QuickActions(
-                onMessageContact = { uiModel.headerUiModel.displayEmailAddress?.let { actions.onMessageContact(it) } },
-                onCallQuickAction = onCallQuickAction,
-                onSmsQuickAction = onSmsQuickAction,
-                onShare = onShare
-            )
+            actions = quickActions
         )
 
         uiModel.contactDetailsItemGroupUiModels.forEachIndexed { index, groupUiModel ->
@@ -402,7 +398,7 @@ private fun ContactDetailsItemGroup(
                         onClick = {
                             when (uiModel.contactDetailsItemType) {
                                 ContactDetailsItemType.Email -> onMessageContact(contactItemValue)
-                                ContactDetailsItemType.Phone -> launchPhoneApp(context, contactItemValue)
+                                ContactDetailsItemType.Phone -> VCardFiles.dial(context, contactItemValue)
                                 ContactDetailsItemType.Url -> openUrl(context, contactItemValue)
                                 ContactDetailsItemType.Other -> Unit
                             }
@@ -487,8 +483,6 @@ private fun PhoneNumbersBottomSheetContent(state: ContactDetailsState.Data, phon
     }
 }
 
-private fun launchPhoneApp(context: Context, phoneNumber: String) = VCardFiles.dial(context, phoneNumber)
-
 private fun openUrl(context: Context, url: String) {
     val target = if (url.contains("://")) url else "https://$url"
     VCardFiles.startSafely(context, Intent(Intent.ACTION_VIEW, target.toUri()))
@@ -506,9 +500,13 @@ private fun formatPhoneText(
     phoneNumber: String
 ) = "$actionLabel \"$phoneNumberType\" $phoneNumber"
 
-enum class BottomSheetType { PhoneNumbers }
-
 enum class PhoneAction { Call, Sms }
+
+private data class DetailsCallbacks(
+    val onEdit: () -> Unit = {},
+    val onDelete: () -> Unit = {},
+    val onShare: () -> Unit = {}
+)
 
 @Preview
 @Composable

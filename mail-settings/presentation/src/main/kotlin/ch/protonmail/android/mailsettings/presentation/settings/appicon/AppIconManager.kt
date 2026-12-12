@@ -20,11 +20,12 @@ package ch.protonmail.android.mailsettings.presentation.settings.appicon
 
 import android.content.Context
 import androidx.core.app.NotificationManagerCompat
-import dagger.hilt.android.qualifiers.ApplicationContext
 import ch.protonmail.android.mailsettings.presentation.settings.appicon.model.AppIconData
 import ch.protonmail.android.mailsettings.presentation.settings.appicon.model.activityAliasName
 import ch.protonmail.android.mailsettings.presentation.settings.appicon.usecase.CreateLaunchIntent
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
+
 import javax.inject.Inject
 import javax.inject.Singleton
 

@@ -88,10 +88,6 @@
   <string name="common_error_loading_actions">동작을 불러오는 데 실패했습니다</string>
   <string name="yesterday">어제</string>
   <!-- notification channels -->
-  <string name="email_notification_channel_name">이메일</string>
-  <string name="login_notification_channel_name">로그인 알림</string>
-  <string name="email_notification_channel_description">수신 이메일 알림</string>
-  <string name="login_notification_channel_description">새로운 로그인 알림</string>
   <string name="auth_badge_official">공식</string>
   <string name="intent_failure_no_app_found_to_handle_this_action">이 작업을 처리하는 앱을 찾을 수 없습니다</string>
   <string name="mailbox_action_delete_dialog_button_cancel">취소</string>

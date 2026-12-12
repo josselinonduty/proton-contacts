@@ -88,10 +88,6 @@
   <string name="common_error_loading_actions">Aktionen konnten nicht geladen werden</string>
   <string name="yesterday">Gestern</string>
   <!-- notification channels -->
-  <string name="email_notification_channel_name">E-Mails</string>
-  <string name="login_notification_channel_name">Login-Warnungen</string>
-  <string name="email_notification_channel_description">Benachrichtigungen über eingehende Nachrichten</string>
-  <string name="login_notification_channel_description">Benachrichtigungen zu neuen Anmeldungen</string>
   <string name="auth_badge_official">Offiziell</string>
   <string name="intent_failure_no_app_found_to_handle_this_action">Keine App verfügbar, um diese Aktion auszuführen</string>
   <string name="mailbox_action_delete_dialog_button_cancel">Abbrechen</string>

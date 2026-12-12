@@ -88,10 +88,6 @@
   <string name="common_error_loading_actions">動作の読み込みに失敗</string>
   <string name="yesterday">昨日</string>
   <!-- notification channels -->
-  <string name="email_notification_channel_name">メール</string>
-  <string name="login_notification_channel_name">ログインアラート</string>
-  <string name="email_notification_channel_description">受信メール通知</string>
-  <string name="login_notification_channel_description">新しいログイン通知</string>
   <string name="auth_badge_official">公式</string>
   <string name="intent_failure_no_app_found_to_handle_this_action">この操作を処理するアプリが見つかりませんでした。</string>
   <string name="mailbox_action_delete_dialog_button_cancel">キャンセル</string>

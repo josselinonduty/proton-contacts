@@ -88,10 +88,6 @@
   <string name="common_error_loading_actions">Les actions n\'ont pu être chargées.</string>
   <string name="yesterday">Hier</string>
   <!-- notification channels -->
-  <string name="email_notification_channel_name">Messages</string>
-  <string name="login_notification_channel_name">Alertes de connexion</string>
-  <string name="email_notification_channel_description">Notifications de réception de messages</string>
-  <string name="login_notification_channel_description">Notifications de nouvelles connexions</string>
   <string name="auth_badge_official">Officiel</string>
   <string name="intent_failure_no_app_found_to_handle_this_action">Aucune application n’a été trouvée pour gérer cette action.</string>
   <string name="mailbox_action_delete_dialog_button_cancel">Annuler</string>

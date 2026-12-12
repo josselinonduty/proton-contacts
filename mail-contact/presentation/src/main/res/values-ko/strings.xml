@@ -36,9 +36,6 @@
   <string name="add_contact">연락처 추가</string>
   <string name="add_contact_group">연락처 그룹 추가</string>
   <string name="add_contact_content_description">연락처를 추가합니다</string>
-  <string name="new_contact">새 연락처</string>
-  <string name="new_group">새 그룹</string>
-  <string name="import_contact">기기 연락처 업로드</string>
   <string name="contact_deleted">연락처가 제거되었습니다</string>
   <string name="contact_delete_dialog_title">%1$s을(를) 삭제하시겠어요?</string>
   <string name="contact_delete_dialog_text">이 연락처 그룹이 사용자의 연락처 목록에서 삭제됩니다.</string>
@@ -89,9 +86,4 @@
   <plurals name="contact_group_details_number_of_contacts">
     <item quantity="other">연락처 %1$d개</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">웹에서 이용 가능</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">닫기</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">연락처 또는 그룹 생성은 모바일 앱에서 아직 지원되지 않습니다. 현재 웹 브라우저에서 연락처 및 그룹을 생성하실 수 있고 생성된 연락처 및 그룹은 기기에 동기화됩니다.</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">연락처 또는 그룹 편집은 앱에서 아직 지원되지 않습니다. 현재 웹 앱에서 편집할 수 있으며 변경 사항은 기기에 동기화됩니다.</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">웹에서 계속</string>
 </resources>

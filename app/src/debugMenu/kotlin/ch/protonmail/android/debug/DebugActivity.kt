@@ -61,12 +61,6 @@ internal class DebugActivity : AppCompatActivity() {
                                 onDatabaseExportNavigation = {
                                     navController.navigate(Screen.ApplicationDebugDatabaseExport.route)
                                 },
-                                onTelemetryNavigation = {
-                                    navController.navigate(Screen.ApplicationDebugTelemetry.route)
-                                },
-                                onAppStateNavigation = {
-                                    navController.navigate(Screen.ApplicationDebugAppState.route)
-                                },
                                 onFeatureFlagsNavigation = {
                                     navController.navigate(Screen.FeatureFlagsOverrides.route)
                                 }
@@ -82,18 +76,6 @@ internal class DebugActivity : AppCompatActivity() {
 
                     composable(route = Screen.ApplicationDebugDatabaseExport.route) {
                         DatabaseExportScreen(
-                            onBackClick = { navController.navigateBack() }
-                        )
-                    }
-
-                    composable(route = Screen.ApplicationDebugTelemetry.route) {
-                        TelemetryDebugScreen(
-                            onBackClick = { navController.navigateBack() }
-                        )
-                    }
-
-                    composable(route = Screen.ApplicationDebugAppState.route) {
-                        AppStateScreen(
                             onBackClick = { navController.navigateBack() }
                         )
                     }

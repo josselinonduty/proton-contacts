@@ -36,9 +36,6 @@
   <string name="add_contact">Thêm liên hệ</string>
   <string name="add_contact_group">Thêm nhóm liên hệ</string>
   <string name="add_contact_content_description">Thêm liên hệ</string>
-  <string name="new_contact">Liên lạc mới</string>
-  <string name="new_group">Nhóm mới</string>
-  <string name="import_contact">Tải lên danh bạ của thiết bị</string>
   <string name="contact_deleted">Đã xóa liên hệ</string>
   <string name="contact_delete_dialog_title">Xóa %1$s?</string>
   <string name="contact_delete_dialog_text">Liên hệ này sẽ bị xóa khỏi danh sách liên hệ của bạn.</string>
@@ -89,9 +86,4 @@
   <plurals name="contact_group_details_number_of_contacts">
     <item quantity="other">%1$d liên hệ</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">Khả dụng trên web</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">Bỏ qua</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">Hiện tại ứng dụng chưa hỗ trợ tạo liên hệ hoặc nhóm. Bạn có thể thực hiện thao tác tạo trên ứng dụng web, và các thay đổi sẽ đồng bộ về thiết bị của bạn.</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">Hiện tại ứng dụng chưa hỗ trợ chỉnh sửa liên hệ hoặc nhóm. Bạn có thể thực hiện thao tác chỉnh sửa trên ứng dụng web, và các thay đổi sẽ đồng bộ về thiết bị của bạn.</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">Tiếp tục trên web</string>
 </resources>

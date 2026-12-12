@@ -121,6 +121,7 @@
     <string name="contact_list_import_vcard_title">Import contacts?</string>
     <string name="contact_list_import_vcard_message">Add the contacts from this file to your Proton contacts?</string>
     <string name="contact_list_import_vcard_confirm">Import</string>
+    <string name="contact_list_import_vcard_cancel">Cancel</string>
     <string name="contact_picker_title">Choose a contact</string>
     <string name="device_contact_source">From %1$s</string>
     <string name="device_contact_save_to_proton">Save to Proton</string>

@@ -18,34 +18,32 @@
 
 package ch.protonmail.android.mailcontact.presentation.contactlist.ui
 
+import android.content.res.Configuration
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.unit.dp
-import ch.protonmail.android.design.compose.theme.ProtonDimens
-import android.content.res.Configuration
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import ch.protonmail.android.design.compose.component.appbar.ProtonMediumTopAppBar
+import ch.protonmail.android.design.compose.theme.ProtonDimens
 import ch.protonmail.android.design.compose.theme.ProtonTheme
 import ch.protonmail.android.mailcontact.presentation.R
 
@@ -138,7 +136,11 @@ internal fun ContactListTopBar(
 }
 
 @Composable
-private fun MenuItem(@DrawableRes icon: Int, @StringRes label: Int, onClick: () -> Unit) {
+private fun MenuItem(
+    @DrawableRes icon: Int,
+    @StringRes label: Int,
+    onClick: () -> Unit
+) {
     DropdownMenuItem(
         leadingIcon = {
             Icon(painter = painterResource(icon), contentDescription = null, tint = ProtonTheme.colors.iconNorm)
@@ -153,7 +155,6 @@ private fun MenuItem(@DrawableRes icon: Int, @StringRes label: Int, onClick: () 
 internal object ContactListTopBar {
 
     data class Actions(
-        val onBackClick: () -> Unit,
         val onAddClick: () -> Unit,
         val onSearchClick: () -> Unit,
         val onSettingsClick: () -> Unit = {},
@@ -166,7 +167,6 @@ internal object ContactListTopBar {
         companion object {
 
             val Empty = Actions(
-                onBackClick = {},
                 onAddClick = {},
                 onSearchClick = {}
             )

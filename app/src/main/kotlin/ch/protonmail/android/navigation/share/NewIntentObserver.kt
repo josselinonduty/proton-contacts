@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
+
 import javax.inject.Inject
 
 @ActivityRetainedScoped
@@ -50,22 +51,19 @@ class NewIntentObserver @Inject constructor() {
         _intentFlow.compareAndSet(intent, null)
     }
 
-    private fun StateFlow<Intent?>.filterIntentValues() = this.filterNotNull().filter { intent ->
-        val availableIntentActions = buildSet {
+    private fun StateFlow<Intent?>.filterIntentValues() = filterNotNull().filter { it.action in handledActions }
+
+    private companion object {
+
+        val handledActions = setOf(
             // Standard intents (launch, notifications)
-            addAll(listOf(Intent.ACTION_MAIN, Intent.ACTION_VIEW))
-
+            Intent.ACTION_MAIN,
+            Intent.ACTION_VIEW,
             // Contacts intents from the dialer, messaging and other apps
-            addAll(
-                listOf(
-                    Intent.ACTION_INSERT,
-                    Intent.ACTION_INSERT_OR_EDIT,
-                    Intent.ACTION_EDIT,
-                    ContactsContract.QuickContact.ACTION_QUICK_CONTACT
-                )
-            )
-        }
-
-        intent.action in availableIntentActions
+            Intent.ACTION_INSERT,
+            Intent.ACTION_INSERT_OR_EDIT,
+            Intent.ACTION_EDIT,
+            ContactsContract.QuickContact.ACTION_QUICK_CONTACT
+        )
     }
 }

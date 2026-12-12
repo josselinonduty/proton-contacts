@@ -88,10 +88,6 @@
   <string name="common_error_loading_actions">Neuspešno nalaganje dejanj</string>
   <string name="yesterday">Včeraj</string>
   <!-- notification channels -->
-  <string name="email_notification_channel_name">Sporočila</string>
-  <string name="login_notification_channel_name">Obvestila o prijavah</string>
-  <string name="email_notification_channel_description">Obvestila o prejeti e-pošti</string>
-  <string name="login_notification_channel_description">Obvestila o novih prijavah</string>
   <string name="auth_badge_official">Uradno</string>
   <string name="intent_failure_no_app_found_to_handle_this_action">Najdena ni bila nobena aplikacija za to opravilo</string>
   <string name="mailbox_action_delete_dialog_button_cancel">Prekliči</string>

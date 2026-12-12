@@ -33,6 +33,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+
 import javax.inject.Inject
 
 /**
@@ -84,9 +85,10 @@ class ContactIntentResolver @Inject constructor(
     }
 
     private fun Intent.isVCard(): Boolean {
-        val mime = (type ?: runCatching { context.contentResolver.getType(data!!) }.getOrNull()).orEmpty().lowercase()
+        val uri = data ?: return false
+        val mime = (type ?: runCatching { context.contentResolver.getType(uri) }.getOrNull()).orEmpty().lowercase()
         return mime == "text/x-vcard" || mime == "text/vcard" || mime == "text/directory" ||
-            data?.lastPathSegment?.lowercase()?.endsWith(".vcf") == true
+            uri.lastPathSegment?.lowercase()?.endsWith(".vcf") == true
     }
 
     /** The aggregated contact id (ContactsContract.Contacts._ID) behind any contacts URI. */

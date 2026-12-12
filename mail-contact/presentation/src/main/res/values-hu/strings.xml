@@ -37,9 +37,6 @@
   <string name="add_contact">Új névjegy</string>
   <string name="add_contact_group">Új névjegycsoport</string>
   <string name="add_contact_content_description">Új névjegy</string>
-  <string name="new_contact">Új névjegy</string>
-  <string name="new_group">Új csoport</string>
-  <string name="import_contact">Az eszköz névjegyeinek felötlése</string>
   <string name="contact_deleted">Névjegy törölve</string>
   <string name="contact_delete_dialog_title">Törli a következőt: %1$s?</string>
   <string name="contact_delete_dialog_text">Ez a névjegy törölve lesz a névjegyzékéből.</string>
@@ -91,9 +88,4 @@
     <item quantity="one">%1$d kapcsolat</item>
     <item quantity="other">%1$d kapcsolat</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">Weben elérhető</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">Elvetés</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">Névjegyek vagy csoportok létrehozása az alkalmazásban még nem lehetséges. Ezeket a webalkalmazásban hozhatja létre, és a változások szinkronizálódnak az eszközére.</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">Névjegyek vagy csoportok szerkesztése az alkalmazásban még nem lehetséges. Ezeket a webalkalmazásban szerkesztheti, és a változások szinkronizálódnak az eszközére.</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">Folytatás a weben</string>
 </resources>

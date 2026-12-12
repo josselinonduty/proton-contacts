@@ -52,6 +52,7 @@ import me.proton.android.core.payment.presentation.IconResourceFetcher
 import me.proton.android.core.payment.presentation.IconResourceKeyer
 import me.proton.core.domain.entity.UserId
 import timber.log.Timber
+
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -109,9 +110,6 @@ class MainActivity : AppCompatActivity() {
                             openSubscription = {
                                 launcherViewModel.submit(LauncherViewModel.Action.OpenSubscription)
                             },
-                            finishActivity = { finishAndRemoveTask() },
-                            // Only the app's own task goes: a link can open the app in the task it came from.
-                            closeAfterOpeningLink = { if (isTaskRoot) finishAndRemoveTask() else finish() },
                             openPasswordManagement = {
                                 launcherViewModel.submit(LauncherViewModel.Action.OpenPasswordManagement(it))
                             },
@@ -193,7 +191,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-
     private fun handleLaunchInAppReview() {
         val request = reviewManager.requestReviewFlow()
         Timber.d("ReviewFlow - Requesting Review Flow...")
@@ -219,8 +216,6 @@ class MainActivity : AppCompatActivity() {
         val launchRatingBooster: () -> Unit,
         val openSecurityKeys: () -> Unit,
         val openPasswordManagement: (userId: UserId?) -> Unit,
-        val openSubscription: () -> Unit,
-        val finishActivity: () -> Unit,
-        val closeAfterOpeningLink: () -> Unit
+        val openSubscription: () -> Unit
     )
 }

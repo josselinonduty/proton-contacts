@@ -19,6 +19,7 @@ package ch.protonmail.android.feature.devicecontacts
 
 import android.content.ContentProviderOperation
 import android.database.Cursor
+import android.net.Uri
 import android.provider.ContactsContract.CommonDataKinds.Email
 import android.provider.ContactsContract.CommonDataKinds.Event
 import android.provider.ContactsContract.CommonDataKinds.Note
@@ -38,7 +39,7 @@ import ch.protonmail.android.mailcontact.domain.model.form.ContactFormPhone
 import ch.protonmail.android.mailcontact.domain.model.form.EmailKind
 import ch.protonmail.android.mailcontact.domain.model.form.OtherKind
 import ch.protonmail.android.mailcontact.domain.model.form.PhoneKind
-import ch.protonmail.android.mailcontact.domain.model.form.AddressKind as Kind
+
 import java.security.MessageDigest
 
 /** Converts between Proton contact forms and Android ContactsContract data rows. */
@@ -53,82 +54,115 @@ object DeviceContactMapper {
         Data.DATA6, Data.DATA7, Data.DATA8, Data.DATA9, Data.DATA10
     )
 
+    /** Indices of the columns of [projection]. */
+    private object DataColumn {
+
+        const val RAW_CONTACT_ID = 0
+        const val MIMETYPE = 1
+        const val DATA1 = 2
+        const val DATA2 = 3
+        const val DATA3 = 4
+        const val DATA4 = 5
+        const val DATA7 = 8
+        const val DATA8 = 9
+        const val DATA9 = 10
+        const val DATA10 = 11
+    }
+
     fun hash(form: ContactForm): String {
         val digest = MessageDigest.getInstance("SHA-256").digest(form.copy(submitting = false).toString().toByteArray())
         return digest.joinToString("") { "%02x".format(it) }
     }
 
-    /** Insert operations for the data rows of [form], attached to a raw contact. */
-    fun dataOperations(form: ContactForm, rawContactId: Long?, backReference: Int?, uri: android.net.Uri) =
-        buildList {
-            fun row(mime: String, block: ContentProviderOperation.Builder.() -> Unit) {
-                val builder = ContentProviderOperation.newInsert(uri).withValue(Data.MIMETYPE, mime)
-                if (rawContactId != null) builder.withValue(Data.RAW_CONTACT_ID, rawContactId)
-                else builder.withValueBackReference(Data.RAW_CONTACT_ID, backReference ?: 0)
-                builder.block()
-                add(builder.build())
-            }
-
-            row(StructuredName.CONTENT_ITEM_TYPE) {
-                withValue(StructuredName.GIVEN_NAME, form.firstName.ifBlank { null })
-                withValue(StructuredName.FAMILY_NAME, form.lastName.ifBlank { null })
-                withValue(StructuredName.DISPLAY_NAME, form.displayName.ifBlank { null })
-            }
-            form.phones.filter { it.number.isNotBlank() }.forEachIndexed { index, phone ->
-                row(Phone.CONTENT_ITEM_TYPE) {
-                    withValue(Phone.NUMBER, phone.number)
-                    withValue(Phone.TYPE, phone.kind.toAndroid())
-                    if (index == 0) withValue(Data.IS_PRIMARY, 1)
-                }
-            }
-            form.emails.filter { it.address.isNotBlank() }.forEachIndexed { index, email ->
-                row(Email.CONTENT_ITEM_TYPE) {
-                    withValue(Email.ADDRESS, email.address)
-                    withValue(Email.TYPE, email.kind.toAndroid())
-                    if (index == 0) withValue(Data.IS_PRIMARY, 1)
-                }
-            }
-            form.addresses.filterNot { it.isBlank }.forEach { address ->
-                row(StructuredPostal.CONTENT_ITEM_TYPE) {
-                    withValue(StructuredPostal.STREET, address.street.ifBlank { null })
-                    withValue(StructuredPostal.POSTCODE, address.postalCode.ifBlank { null })
-                    withValue(StructuredPostal.CITY, address.city.ifBlank { null })
-                    withValue(StructuredPostal.REGION, address.region.ifBlank { null })
-                    withValue(StructuredPostal.COUNTRY, address.country.ifBlank { null })
-                    withValue(StructuredPostal.TYPE, address.kind.toAndroid())
-                }
-            }
-            form.notes.filter { it.isNotBlank() }.forEach { note ->
-                row(Note.CONTENT_ITEM_TYPE) { withValue(Note.NOTE, note) }
-            }
-            form.birthday?.let { date ->
-                row(Event.CONTENT_ITEM_TYPE) {
-                    withValue(Event.START_DATE, date.toAndroid())
-                    withValue(Event.TYPE, Event.TYPE_BIRTHDAY)
-                }
-            }
-            form.anniversary?.let { date ->
-                row(Event.CONTENT_ITEM_TYPE) {
-                    withValue(Event.START_DATE, date.toAndroid())
-                    withValue(Event.TYPE, Event.TYPE_ANNIVERSARY)
-                }
-            }
-            val company = form.others.firstOrNull { it.kind == OtherKind.Organization }?.value
-            val title = form.others.firstOrNull { it.kind == OtherKind.Title }?.value
-            if (!company.isNullOrBlank() || !title.isNullOrBlank()) {
-                row(Organization.CONTENT_ITEM_TYPE) {
-                    withValue(Organization.COMPANY, company?.ifBlank { null })
-                    withValue(Organization.TITLE, title?.ifBlank { null })
-                    withValue(Organization.TYPE, Organization.TYPE_WORK)
-                }
-            }
-            form.others.filter { it.kind == OtherKind.Url && it.value.isNotBlank() }.forEach { url ->
-                row(Website.CONTENT_ITEM_TYPE) {
-                    withValue(Website.URL, url.value)
-                    withValue(Website.TYPE, Website.TYPE_HOMEPAGE)
-                }
+    /**
+     * Insert operations for the data rows of [form]. A null [rawContactId] targets the raw contact of the batch's
+     * first operation (index 0), i.e. the one inserted just before.
+     */
+    fun dataOperations(
+        form: ContactForm,
+        rawContactId: Long?,
+        uri: Uri
+    ) = buildList {
+        dataRow(uri, StructuredName.CONTENT_ITEM_TYPE, rawContactId) {
+            withValue(StructuredName.GIVEN_NAME, form.firstName.ifBlank { null })
+            withValue(StructuredName.FAMILY_NAME, form.lastName.ifBlank { null })
+            withValue(StructuredName.DISPLAY_NAME, form.displayName.ifBlank { null })
+        }
+        form.phones.filter { it.number.isNotBlank() }.forEachIndexed { index, phone ->
+            dataRow(uri, Phone.CONTENT_ITEM_TYPE, rawContactId) {
+                withValue(Phone.NUMBER, phone.number)
+                withValue(Phone.TYPE, phone.kind.toAndroid())
+                if (index == 0) withValue(Data.IS_PRIMARY, 1)
             }
         }
+        form.emails.filter { it.address.isNotBlank() }.forEachIndexed { index, email ->
+            dataRow(uri, Email.CONTENT_ITEM_TYPE, rawContactId) {
+                withValue(Email.ADDRESS, email.address)
+                withValue(Email.TYPE, email.kind.toAndroid())
+                if (index == 0) withValue(Data.IS_PRIMARY, 1)
+            }
+        }
+        form.addresses.filterNot { it.isBlank }.forEach { address ->
+            dataRow(uri, StructuredPostal.CONTENT_ITEM_TYPE, rawContactId) {
+                withValue(StructuredPostal.STREET, address.street.ifBlank { null })
+                withValue(StructuredPostal.POSTCODE, address.postalCode.ifBlank { null })
+                withValue(StructuredPostal.CITY, address.city.ifBlank { null })
+                withValue(StructuredPostal.REGION, address.region.ifBlank { null })
+                withValue(StructuredPostal.COUNTRY, address.country.ifBlank { null })
+                withValue(StructuredPostal.TYPE, address.kind.toAndroid())
+            }
+        }
+        form.notes.filter { it.isNotBlank() }.forEach { note ->
+            dataRow(uri, Note.CONTENT_ITEM_TYPE, rawContactId) { withValue(Note.NOTE, note) }
+        }
+        form.birthday?.let { date ->
+            dataRow(uri, Event.CONTENT_ITEM_TYPE, rawContactId) {
+                withValue(Event.START_DATE, date.toAndroid())
+                withValue(Event.TYPE, Event.TYPE_BIRTHDAY)
+            }
+        }
+        form.anniversary?.let { date ->
+            dataRow(uri, Event.CONTENT_ITEM_TYPE, rawContactId) {
+                withValue(Event.START_DATE, date.toAndroid())
+                withValue(Event.TYPE, Event.TYPE_ANNIVERSARY)
+            }
+        }
+        organizationRow(form, uri, rawContactId)
+        form.others.filter { it.kind == OtherKind.Url && it.value.isNotBlank() }.forEach { url ->
+            dataRow(uri, Website.CONTENT_ITEM_TYPE, rawContactId) {
+                withValue(Website.URL, url.value)
+                withValue(Website.TYPE, Website.TYPE_HOMEPAGE)
+            }
+        }
+    }
+
+    private fun MutableList<ContentProviderOperation>.organizationRow(
+        form: ContactForm,
+        uri: Uri,
+        rawContactId: Long?
+    ) {
+        val company = form.others.firstOrNull { it.kind == OtherKind.Organization }?.value
+        val title = form.others.firstOrNull { it.kind == OtherKind.Title }?.value
+        if (company.isNullOrBlank() && title.isNullOrBlank()) return
+        dataRow(uri, Organization.CONTENT_ITEM_TYPE, rawContactId) {
+            withValue(Organization.COMPANY, company?.ifBlank { null })
+            withValue(Organization.TITLE, title?.ifBlank { null })
+            withValue(Organization.TYPE, Organization.TYPE_WORK)
+        }
+    }
+
+    private fun MutableList<ContentProviderOperation>.dataRow(
+        uri: Uri,
+        mime: String,
+        rawContactId: Long?,
+        block: ContentProviderOperation.Builder.() -> Unit
+    ) {
+        val builder = ContentProviderOperation.newInsert(uri).withValue(Data.MIMETYPE, mime)
+        if (rawContactId != null) builder.withValue(Data.RAW_CONTACT_ID, rawContactId)
+        else builder.withValueBackReference(Data.RAW_CONTACT_ID, 0)
+        builder.block()
+        add(builder.build())
+    }
 
     /** Reads data rows (projection [projection]) grouped by raw contact id. */
     fun readForms(cursor: Cursor): Map<Long, ContactForm> {
@@ -162,40 +196,42 @@ object DeviceContactMapper {
 
         fun add(c: Cursor) {
             fun s(i: Int) = c.getString(i)?.trim().orEmpty()
-            fun type() = if (c.isNull(3)) 0 else c.getInt(3)
-            form = when (c.getString(1)) {
+            fun type() = if (c.isNull(DataColumn.DATA2)) 0 else c.getInt(DataColumn.DATA2)
+            form = when (c.getString(DataColumn.MIMETYPE)) {
                 StructuredName.CONTENT_ITEM_TYPE -> form.copy(
-                    displayName = s(2),
-                    firstName = s(3),
-                    lastName = s(4)
+                    displayName = s(DataColumn.DATA1),
+                    firstName = s(DataColumn.DATA2),
+                    lastName = s(DataColumn.DATA3)
                 )
 
                 Phone.CONTENT_ITEM_TYPE -> form.copy(
-                    phones = form.phones + ContactFormPhone(phoneKind(type()), s(2))
+                    phones = form.phones + ContactFormPhone(phoneKind(type()), s(DataColumn.DATA1))
                 )
 
                 Email.CONTENT_ITEM_TYPE -> form.copy(
-                    emails = form.emails + ContactFormEmail(emailKind(type()), s(2))
+                    emails = form.emails + ContactFormEmail(emailKind(type()), s(DataColumn.DATA1))
                 )
 
                 StructuredPostal.CONTENT_ITEM_TYPE -> {
                     // DATA4 street, DATA7 city, DATA8 region, DATA9 postcode, DATA10 country
                     val address = ContactFormAddress(
                         kind = addressKind(type()),
-                        street = s(5),
-                        city = s(8),
-                        region = s(9),
-                        postalCode = s(10),
-                        country = s(11)
-                    ).let { if (it.isBlank) it.copy(street = s(2)) else it }
+                        street = s(DataColumn.DATA4),
+                        city = s(DataColumn.DATA7),
+                        region = s(DataColumn.DATA8),
+                        postalCode = s(DataColumn.DATA9),
+                        country = s(DataColumn.DATA10)
+                    ).let { if (it.isBlank) it.copy(street = s(DataColumn.DATA1)) else it }
                     form.copy(addresses = form.addresses + address)
                 }
 
-                Note.CONTENT_ITEM_TYPE -> s(2).takeIf { it.isNotEmpty() }
-                    ?.let { form.copy(notes = form.notes + it) } ?: form
+                Note.CONTENT_ITEM_TYPE -> s(DataColumn.DATA1)
+                    .takeIf { it.isNotEmpty() }
+                    ?.let { form.copy(notes = form.notes + it) }
+                    ?: form
 
                 Event.CONTENT_ITEM_TYPE -> {
-                    val date = parseDate(s(2))
+                    val date = parseDate(s(DataColumn.DATA1))
                     when (type()) {
                         Event.TYPE_BIRTHDAY -> form.copy(birthday = date ?: form.birthday)
                         Event.TYPE_ANNIVERSARY -> form.copy(anniversary = date ?: form.anniversary)
@@ -206,14 +242,20 @@ object DeviceContactMapper {
                 Organization.CONTENT_ITEM_TYPE -> {
                     // DATA1 company, DATA4 title
                     val others = buildList {
-                        s(2).takeIf { it.isNotEmpty() }?.let { add(ContactFormOther(OtherKind.Organization, it)) }
-                        s(5).takeIf { it.isNotEmpty() }?.let { add(ContactFormOther(OtherKind.Title, it)) }
+                        s(DataColumn.DATA1)
+                            .takeIf { it.isNotEmpty() }
+                            ?.let { add(ContactFormOther(OtherKind.Organization, it)) }
+                        s(DataColumn.DATA4)
+                            .takeIf { it.isNotEmpty() }
+                            ?.let { add(ContactFormOther(OtherKind.Title, it)) }
                     }
                     form.copy(others = form.others + others)
                 }
 
-                Website.CONTENT_ITEM_TYPE -> s(2).takeIf { it.isNotEmpty() }
-                    ?.let { form.copy(others = form.others + ContactFormOther(OtherKind.Url, it)) } ?: form
+                Website.CONTENT_ITEM_TYPE -> s(DataColumn.DATA1)
+                    .takeIf { it.isNotEmpty() }
+                    ?.let { form.copy(others = form.others + ContactFormOther(OtherKind.Url, it)) }
+                    ?: form
 
                 else -> form
             }
@@ -255,15 +297,15 @@ object DeviceContactMapper {
     }
 
     private fun AddressKind.toAndroid() = when (this) {
-        Kind.Home -> StructuredPostal.TYPE_HOME
-        Kind.Work -> StructuredPostal.TYPE_WORK
-        Kind.Address, Kind.Other -> StructuredPostal.TYPE_OTHER
+        AddressKind.Home -> StructuredPostal.TYPE_HOME
+        AddressKind.Work -> StructuredPostal.TYPE_WORK
+        AddressKind.Address, AddressKind.Other -> StructuredPostal.TYPE_OTHER
     }
 
     private fun addressKind(type: Int) = when (type) {
-        StructuredPostal.TYPE_HOME -> Kind.Home
-        StructuredPostal.TYPE_WORK -> Kind.Work
-        else -> Kind.Address
+        StructuredPostal.TYPE_HOME -> AddressKind.Home
+        StructuredPostal.TYPE_WORK -> AddressKind.Work
+        else -> AddressKind.Address
     }
 
     private fun ContactFormDate.toAndroid(): String = when {

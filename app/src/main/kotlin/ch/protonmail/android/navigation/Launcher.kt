@@ -18,19 +18,15 @@
 
 package ch.protonmail.android.navigation
 
-import ch.protonmail.android.design.compose.component.ProtonCenteredProgress
-import android.widget.Toast
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ch.protonmail.android.MainActivity
-import ch.protonmail.android.R
 import ch.protonmail.android.api.AccountWelcomeProvider
-import ch.protonmail.android.mailcommon.presentation.ConsumableLaunchedEffect
+import ch.protonmail.android.design.compose.component.ProtonCenteredProgress
 import ch.protonmail.android.navigation.model.LauncherState
 import me.proton.core.domain.entity.UserId
 
@@ -42,39 +38,13 @@ fun Launcher(
 ) {
     // Do not set a default initial value because we may miss a state update
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val effects = viewModel.duplicateDialogErrorEffect.collectAsStateWithLifecycle().value
-    val context = LocalContext.current
-    ConsumableLaunchedEffect(effects) {
-        Toast.makeText(
-            context,
-            context.getString(R.string.launcher_alert_duplicate_account_description),
-            Toast.LENGTH_LONG
-        ).show()
-    }
-    ConsumableLaunchedEffect(viewModel.openInBrowserEffect.collectAsStateWithLifecycle().value) {
-        val isOpened = context.openInBrowser(it.link)
-        if (!it.closeApp) return@ConsumableLaunchedEffect
-        if (isOpened) {
-            activityActions.closeAfterOpeningLink()
-        } else {
-            viewModel.submit(LauncherViewModel.Action.BrowserUnavailable)
-        }
-    }
 
     val signedInContent: @Composable (() -> Unit) = {
         LauncherRouter(
             activityActions = activityActions,
             launcherActions = Launcher.Actions(
-                onPasswordManagement = { viewModel.submit(LauncherViewModel.Action.OpenPasswordManagement(it)) },
-                onRecoveryEmail = { viewModel.submit(LauncherViewModel.Action.OpenRecoveryEmail) },
-                onReportBug = { viewModel.submit(LauncherViewModel.Action.OpenReport) },
                 onSignIn = { viewModel.submit(LauncherViewModel.Action.SignIn(it)) },
-                onSignUp = { viewModel.submit(LauncherViewModel.Action.SignUp) },
-                onSubscription = { viewModel.submit(LauncherViewModel.Action.OpenSubscription) },
-                onSwitchToAccount = { viewModel.submit(LauncherViewModel.Action.SwitchToAccount(it)) },
-                onRequestNotificationPermission = {
-                    viewModel.submit(LauncherViewModel.Action.RequestNotificationPermission)
-                }
+                onSwitchToAccount = { viewModel.submit(LauncherViewModel.Action.SwitchToAccount(it)) }
             )
         )
     }
@@ -88,9 +58,6 @@ fun Launcher(
 
         LauncherState.Processing,
         LauncherState.StepNeeded -> ProtonCenteredProgress(Modifier.fillMaxSize())
-
-        LauncherState.MigrationInProgress,
-        LauncherState.ProcessingAfterMigration -> ProtonCenteredProgress()
     }
 }
 
@@ -98,12 +65,6 @@ object Launcher {
 
     data class Actions(
         val onSignIn: (UserId?) -> Unit,
-        val onSignUp: () -> Unit,
-        val onSubscription: () -> Unit,
-        val onReportBug: () -> Unit,
-        val onPasswordManagement: (UserId?) -> Unit,
-        val onRecoveryEmail: () -> Unit,
-        val onSwitchToAccount: (UserId) -> Unit,
-        val onRequestNotificationPermission: () -> Unit
+        val onSwitchToAccount: (UserId) -> Unit
     )
 }

@@ -22,7 +22,5 @@ enum class LauncherState {
     Processing,
     AccountNeeded,
     PrimaryExist,
-    StepNeeded,
-    MigrationInProgress,
-    ProcessingAfterMigration
+    StepNeeded
 }

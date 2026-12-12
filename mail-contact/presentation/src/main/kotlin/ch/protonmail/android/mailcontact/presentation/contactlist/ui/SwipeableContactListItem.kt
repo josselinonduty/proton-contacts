@@ -122,7 +122,6 @@ fun DismissBackground(dismissState: SwipeToDismissBoxState, swipeActionUiModel: 
     val direction = dismissState.dismissDirection
     if (direction == SwipeToDismissBoxValue.Settled) return
 
-
     val scale by animateFloatAsState(
         targetValue = if (dismissState.targetValue == SwipeToDismissBoxValue.Settled) 0.75f else 1f,
         label = "swipe_scale"

@@ -37,9 +37,6 @@
   <string name="add_contact">Adicionar contato</string>
   <string name="add_contact_group">Adicionar grupo de contatos</string>
   <string name="add_contact_content_description">Adicionar contato</string>
-  <string name="new_contact">Novo contato</string>
-  <string name="new_group">Novo grupo</string>
-  <string name="import_contact">Carregar contatos do dispositivo</string>
   <string name="contact_deleted">Contato excluído</string>
   <string name="contact_delete_dialog_title">Excluir %1$s?</string>
   <string name="contact_delete_dialog_text">Este contato será excluído da sua lista de contatos.</string>
@@ -91,9 +88,4 @@
     <item quantity="one">%1$d contato</item>
     <item quantity="other">%1$d contatos</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">Disponível na web</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">Ignorar</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">Ainda não é possível criar contatos ou grupos no aplicativo. Por enquanto, você pode criá-los no aplicativo web e eles serão sincronizados com o seu dispositivo.</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">Editar contatos ou grupos no aplicativo ainda não está pronto. Por enquanto, você pode editá-los na aplicação web e as alterações serão sincronizadas com seu dispositivo.</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">Continuar na web</string>
 </resources>

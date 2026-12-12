@@ -18,10 +18,7 @@
 
 package ch.protonmail.android.mailsettings.presentation.appsettings
 
-import android.content.Context
-import android.content.Intent
 import android.content.res.Configuration
-import android.provider.Settings
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -144,7 +141,6 @@ private fun AppSettingsScreenContent(
 
                 AppIconSettingsItem(appIconName = state.settings.appIconName, onClick = actions.onAppIconSettingsClick)
                 Spacer(modifier = Modifier.height(ProtonDimens.Spacing.ExtraLarge))
-
 
                 MainSettingsHeader(
                     titleRes = R.string.mail_settings_app_customization_advanced_header,
@@ -314,7 +310,6 @@ private fun AdvancedSettingsItem(
                 value = alternativeRouting,
                 onToggle = { onIntent(ToggleAlternativeRouting(it)) }
             )
-
 
             if (showApplicationLogsEntry) {
                 SettingsItemDivider()

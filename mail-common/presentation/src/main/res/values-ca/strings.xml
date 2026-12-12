@@ -88,10 +88,6 @@
   <string name="common_error_loading_actions">No s\'han pogut carregar les accions</string>
   <string name="yesterday">Ahir</string>
   <!-- notification channels -->
-  <string name="email_notification_channel_name">Correus electrònics</string>
-  <string name="login_notification_channel_name">Alertes d\'inici de sessió</string>
-  <string name="email_notification_channel_description">Notificacions de correu electrònic entrant</string>
-  <string name="login_notification_channel_description">Noves notificacions d\'inici de sessió</string>
   <string name="auth_badge_official">Oficial</string>
   <string name="intent_failure_no_app_found_to_handle_this_action">No s\'ha trobat cap aplicació per a gestionar aquesta acció</string>
   <string name="mailbox_action_delete_dialog_button_cancel">Cancel·la</string>

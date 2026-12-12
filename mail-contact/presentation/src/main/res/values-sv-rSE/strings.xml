@@ -37,9 +37,6 @@
   <string name="add_contact">Lägg till kontakt</string>
   <string name="add_contact_group">Lägg till kontaktgrupp</string>
   <string name="add_contact_content_description">Lägg till kontakt</string>
-  <string name="new_contact">Ny kontakt</string>
-  <string name="new_group">Ny grupp</string>
-  <string name="import_contact">Ladda upp enhetskontakter</string>
   <string name="contact_deleted">Kontakt borttagen</string>
   <string name="contact_delete_dialog_title">Vill du ta bort %1$s?</string>
   <string name="contact_delete_dialog_text">Denna kontakt kommer att tas bort från din kontaktlista.</string>
@@ -91,9 +88,4 @@
     <item quantity="one">%1$d kontakt</item>
     <item quantity="other">%1$d kontakter</item>
   </plurals>
-  <string name="contact_bottom_sheet_redirect_to_web_title">Tillgänglig på webb</string>
-  <string name="contact_bottom_sheet_redirect_to_web_dismiss_button">Avfärda</string>
-  <string name="add_contact_bottom_sheet_redirect_to_web_descrption">Skapande av kontakter eller grupper i appen är ännu inte klart. För tillfället kan du skapa dem i webbappen så kommer det synkroniseras till din enhet.</string>
-  <string name="edit_contact_bottom_sheet_redirect_to_web_description">Redigering av kontakter eller grupper i appen är ännu inte klart. För tillfället kan du redigera dem i webbappen och ändringarna kommer synkroniseras till din enhet.</string>
-  <string name="contact_bottom_sheet_redirect_to_web_button">Fortsätt på webb</string>
 </resources>

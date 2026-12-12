@@ -75,7 +75,9 @@ fun MergeContactsScreen(onBack: () -> Unit, viewModel: ContactToolsViewModel = h
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             ProtonTopAppBar(
-                title = { Text(stringResource(R.string.contact_merge_title), style = ProtonTheme.typography.titleLarge) },
+                title = {
+                    Text(stringResource(R.string.contact_merge_title), style = ProtonTheme.typography.titleLarge)
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
@@ -133,7 +135,11 @@ fun MergeContactsScreen(onBack: () -> Unit, viewModel: ContactToolsViewModel = h
                             group.forEach { contact ->
                                 Text(contact.name, style = ProtonTheme.typography.bodyLarge)
                                 contact.emails.firstOrNull()?.let {
-                                    Text(it.email, style = ProtonTheme.typography.bodySmall, color = ProtonTheme.colors.textWeak)
+                                    Text(
+                                        text = it.email,
+                                        style = ProtonTheme.typography.bodySmall,
+                                        color = ProtonTheme.colors.textWeak
+                                    )
                                 }
                             }
                             Row(
