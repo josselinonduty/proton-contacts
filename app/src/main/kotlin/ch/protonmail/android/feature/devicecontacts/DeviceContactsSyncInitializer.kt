@@ -62,7 +62,10 @@ class DeviceContactsSyncCoordinator @Inject constructor(
                 .distinctUntilChanged()
                 .collectLatest { all ->
                     // Signed out users lose their device copy; users only needing to re-authenticate keep it.
-                    accounts.removeAccountsExcept(all.map { it.userId }.toSet())
+                    // An empty list can also mean the account store is still loading: only trust it once confirmed.
+                    if (all.isNotEmpty() || userSessionRepository.isSignedOut()) {
+                        accounts.removeAccountsExcept(all.map { it.userId }.toSet())
+                    }
                     val ready = all.filter { it.state == AccountState.Ready }
                     if (!hasContactsPermission(context)) return@collectLatest
                     ready.forEach { account ->
@@ -70,6 +73,7 @@ class DeviceContactsSyncCoordinator @Inject constructor(
                         accounts.requestSync(deviceAccount)
                         launch {
                             contactRepository.observeAllContacts(account.userId)
+                                .distinctUntilChanged()
                                 .drop(1)
                                 .debounce(CHANGE_DEBOUNCE_MS)
                                 .collectLatest { accounts.requestSync(deviceAccount) }

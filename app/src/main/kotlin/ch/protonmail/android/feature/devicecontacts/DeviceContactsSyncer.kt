@@ -74,6 +74,7 @@ class DeviceContactsSyncer @Inject constructor(
             Timber.w("Device contacts sync: account without user")
             return@withLock
         }
+        Timber.d("Device contacts sync: start")
         val rawUri = RawContacts.CONTENT_URI.asSyncAdapter(account)
         val dataUri = Data.CONTENT_URI.asSyncAdapter(account)
 
@@ -148,11 +149,18 @@ class DeviceContactsSyncer @Inject constructor(
             provider.delete(rawUri.withId(row.rawId), null, null)
         }
 
-        // 4. Contacts deleted in Proton go away from the device too.
-        local.filter { it.sourceId != null && it.sourceId !in protonIds }.forEach { row ->
-            provider.delete(rawUri.withId(row.rawId), null, null)
-            syncResult.stats.numDeletes++
+        // 4. Contacts deleted in Proton go away from the device too. An empty Proton list while synced rows
+        // exist is more likely a not yet loaded address book than a deleted one: keep the rows then.
+        val removed = local.filter { it.sourceId != null && it.sourceId !in protonIds }
+        if (protonContacts.isEmpty() && removed.isNotEmpty()) {
+            Timber.w("Device contacts sync: empty Proton list, keeping ${removed.size} synced contacts")
+        } else {
+            removed.forEach { row ->
+                provider.delete(rawUri.withId(row.rawId), null, null)
+                syncResult.stats.numDeletes++
+            }
         }
+        Timber.d("Device contacts sync: done, ${syncResult.stats}")
     }
 
     private suspend fun uploadIfNeeded(
