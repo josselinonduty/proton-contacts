@@ -19,6 +19,7 @@
 package ch.protonmail.android.navigation.model
 
 import ch.protonmail.android.feature.account.SignOutAccountDialog.USER_ID_KEY
+import ch.protonmail.android.feature.devicecontacts.DeviceContactScreen.DEVICE_CONTACT_ID_KEY
 import ch.protonmail.android.mailbugreport.presentation.model.ApplicationLogsViewItemMode
 import ch.protonmail.android.mailbugreport.presentation.ui.ApplicationLogsPeekView.ApplicationLogsViewMode
 import ch.protonmail.android.mailcontact.domain.model.ContactGroupId
@@ -62,6 +63,13 @@ sealed class Destination(val route: String) {
         object ContactSearch : Destination("contacts/search")
         object MergeContacts : Destination("contacts/merge")
         object ImportDeviceContacts : Destination("contacts/importDevice")
+
+        /** Read-only view of a contact stored on the device by another account (Google, SIM, …). */
+        object DeviceContact : Destination("contacts/device/${DEVICE_CONTACT_ID_KEY.wrap()}") {
+
+            operator fun invoke(deviceContactId: Long) =
+                route.replace(DEVICE_CONTACT_ID_KEY.wrap(), deviceContactId.toString())
+        }
 
         object Settings : Destination("settings")
         object AccountsManager : Destination("settings/accountsManager")

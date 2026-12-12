@@ -1,12 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Generated: Proton Contacts icon. -->
+<!-- Proton Contacts launcher icon: the address book glyph on a white tile, sized like the other Proton apps. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group android:translateX="1.500" android:translateY="1.500" android:scaleX="0.75" android:scaleY="0.75">
+    <group android:translateX="23.20" android:translateY="23.20" android:scaleX="0.44" android:scaleY="0.44">
+        <path android:pathData="M31,25 H109 A11,11 0 0 1 120,36 V104 A11,11 0 0 1 109,115 H31 A11,11 0 0 1 20,104 V36 A11,11 0 0 1 31,25 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="25" android:endX="0" android:endY="115">
+                    <item android:offset="0" android:color="#FFFFB341"/>
+                    <item android:offset="1" android:color="#FFEE7C3E"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M31,25 H40 V115 H31 A11,11 0 0 1 20,104 V36 A11,11 0 0 1 31,25 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="25" android:endX="0" android:endY="115">
+                    <item android:offset="0" android:color="#FFED8640"/>
+                    <item android:offset="1" android:color="#FFD05E37"/>
+                </gradient>
+            </aapt:attr>
+        </path>
         <path android:pathData="M41,68 A34,34 0 1,1 109,68 A34,34 0 1,1 41,68 Z">
             <aapt:attr name="android:fillColor">
                 <gradient android:type="radial" android:centerX="75" android:centerY="68" android:gradientRadius="34">

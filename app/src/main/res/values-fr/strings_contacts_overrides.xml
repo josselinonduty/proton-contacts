@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name_mail">Proton Contacts</string>
+    <string name="auth_signup_internal_footnote">Vous aurez besoin d\'une adresse Proton pour utiliser Proton Contacts.</string>
+    <string name="settings_app_icon_description">Conservez l\'icône Proton Contacts par défaut, ou déguisez-la avec une icône plus discrète pour plus de confidentialité.</string>
+    <string name="settings_app_icon_confirmation_details">Cette action va fermer l\'application Proton Contacts.\n\nPour redémarrer Proton Contacts, il suffit d\'appuyer sur la nouvelle icône de votre application.</string>
+    <string name="report_a_problem_summary_description">Exemple : l\'application plante lors de l\'enregistrement d\'un contact avec une longue note.</string>
+    <string name="report_a_problem_actual_results_description">Exemple : l\'application plante lors de l\'enregistrement d\'un contact avec une longue note.</string>
+</resources>

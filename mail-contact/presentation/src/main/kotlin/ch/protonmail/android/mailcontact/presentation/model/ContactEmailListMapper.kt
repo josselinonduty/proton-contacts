@@ -33,7 +33,7 @@ class ContactEmailListMapper @Inject constructor() {
             }
 
             if (emails.isEmpty()) {
-                TextUiModel(R.string.no_contact_email)
+                TextUiModel("")
             } else if (emails.size > 1) {
                 TextUiModel(
                     R.string.multiple_contact_emails,
@@ -44,7 +44,7 @@ class ContactEmailListMapper @Inject constructor() {
                 TextUiModel(emails.first())
             }
         } else {
-            TextUiModel(R.string.no_contact_email)
+            TextUiModel("")
         }
     }
 }

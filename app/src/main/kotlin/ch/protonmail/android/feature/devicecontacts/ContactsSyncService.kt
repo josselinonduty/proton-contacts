@@ -24,6 +24,7 @@ import android.accounts.AccountManager
 import android.app.Service
 import android.content.AbstractThreadedSyncAdapter
 import android.content.ContentProviderClient
+import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.SyncResult
@@ -63,7 +64,12 @@ class ContactsSyncAdapter(context: Context) : AbstractThreadedSyncAdapter(contex
     ) {
         val syncer = EntryPointAccessors.fromApplication(context, SyncEntryPoint::class.java).syncer()
         try {
-            runBlocking { syncer.sync(account, provider, syncResult) }
+            runBlocking {
+                syncer.sync(
+                    account, provider, syncResult,
+                    uploadOnly = extras.getBoolean(ContentResolver.SYNC_EXTRAS_UPLOAD, false)
+                )
+            }
         } catch (e: SecurityException) {
             Timber.w(e, "Device contacts sync: contacts permission missing")
             syncResult.databaseError = true

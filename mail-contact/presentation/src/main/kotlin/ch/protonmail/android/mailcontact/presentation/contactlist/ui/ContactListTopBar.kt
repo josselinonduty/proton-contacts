@@ -102,7 +102,15 @@ internal fun ContactListTopBar(
                         contentDescription = stringResource(R.string.contact_list_more)
                     )
                 }
-                DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
+                DropdownMenu(
+                    expanded = menuExpanded,
+                    onDismissRequest = { menuExpanded = false },
+                    // ProtonTheme doesn't populate the Material3 surface colors, so set the container explicitly.
+                    containerColor = ProtonTheme.colors.backgroundNorm,
+                    shape = ProtonTheme.shapes.large,
+                    shadowElevation = 8.dp,
+                    tonalElevation = 0.dp
+                ) {
                     MenuItem(R.drawable.ic_proton_file_arrow_in, R.string.contact_list_import_vcard) {
                         menuExpanded = false
                         actions.onImportVCard()
@@ -135,7 +143,9 @@ private fun MenuItem(@DrawableRes icon: Int, @StringRes label: Int, onClick: () 
         leadingIcon = {
             Icon(painter = painterResource(icon), contentDescription = null, tint = ProtonTheme.colors.iconNorm)
         },
-        text = { Text(stringResource(label), style = ProtonTheme.typography.bodyLarge) },
+        text = {
+            Text(stringResource(label), style = ProtonTheme.typography.bodyLarge, color = ProtonTheme.colors.textNorm)
+        },
         onClick = onClick
     )
 }

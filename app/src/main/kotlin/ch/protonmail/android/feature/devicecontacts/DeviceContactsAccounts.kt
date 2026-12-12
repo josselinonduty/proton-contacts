@@ -79,8 +79,9 @@ class DeviceContactsAccounts @Inject constructor(
         }
     }
 
-    fun requestSync(account: Account, manual: Boolean = false) {
+    fun requestSync(account: Account, manual: Boolean = false, upload: Boolean = false) {
         val extras = Bundle().apply {
+            if (upload) putBoolean(ContentResolver.SYNC_EXTRAS_UPLOAD, true)
             if (manual) {
                 putBoolean(ContentResolver.SYNC_EXTRAS_MANUAL, true)
                 putBoolean(ContentResolver.SYNC_EXTRAS_EXPEDITED, true)

@@ -18,6 +18,7 @@
 
 package ch.protonmail.android.navigation.route
 
+import ch.protonmail.android.feature.devicecontacts.DeviceContactScreen
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.dialog
@@ -174,6 +175,19 @@ internal fun NavGraphBuilder.addMergeContacts(navController: NavHostController) 
 internal fun NavGraphBuilder.addImportDeviceContacts(navController: NavHostController) {
     composableWithTransitions(route = Destination.Screen.ImportDeviceContacts.route) {
         ImportDeviceContactsScreen(onBack = { navController.navigateBack() })
+    }
+}
+
+internal fun NavGraphBuilder.addDeviceContact(navController: NavHostController) {
+    composableWithTransitions(route = Destination.Screen.DeviceContact.route) {
+        DeviceContactScreen(
+            onBack = { navController.navigateBack() },
+            onSavedToProton = {
+                navController.navigate(Destination.Screen.Contacts.route) {
+                    popUpTo(Destination.Screen.Contacts.route) { inclusive = true }
+                }
+            }
+        )
     }
 }
 

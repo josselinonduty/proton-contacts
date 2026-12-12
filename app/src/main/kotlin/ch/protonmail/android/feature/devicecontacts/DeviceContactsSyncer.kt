@@ -31,7 +31,12 @@ import ch.protonmail.android.mailcontact.domain.model.form.ContactForm
 import ch.protonmail.android.mailcontact.domain.repository.ContactEditorRepository
 import ch.protonmail.android.mailcontact.domain.repository.ContactRepository
 import ch.protonmail.android.mailcontact.domain.usecase.SaveContactForm
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import me.proton.core.domain.entity.UserId
@@ -68,7 +73,17 @@ class DeviceContactsSyncer @Inject constructor(
         val pending: String?
     )
 
-    suspend fun sync(account: Account, provider: ContentProviderClient, syncResult: SyncResult) = mutex.withLock {
+    /**
+     * @param uploadOnly true for the syncs Android schedules after another app changed the device copy: only the
+     * changed rows are sent to Proton. The resulting Proton change triggers a full sync that writes the merged
+     * version back.
+     */
+    suspend fun sync(
+        account: Account,
+        provider: ContentProviderClient,
+        syncResult: SyncResult,
+        uploadOnly: Boolean = false
+    ) = mutex.withLock {
         val userId = accounts.userIdOf(account)
         if (userId == null) {
             Timber.w("Device contacts sync: account without user")
@@ -80,13 +95,20 @@ class DeviceContactsSyncer @Inject constructor(
 
         // 1. Upload local changes.
         val localBefore = readRows(provider, account)
-        for (row in localBefore) {
+        val failedUploads = mutableSetOf<Long>()
+        for (row in localBefore.filter { it.needsUpload() }) {
             try {
-                uploadIfNeeded(userId, provider, row, rawUri, dataUri, syncResult)
+                if (!uploadIfNeeded(userId, provider, row, rawUri, dataUri, syncResult)) failedUploads += row.rawId
             } catch (e: Exception) {
                 Timber.w(e, "Device contacts sync: upload failed")
                 syncResult.stats.numIoExceptions++
+                failedUploads += row.rawId
             }
+        }
+        if (uploadOnly) {
+            requestFollowUpIfChangedMeanwhile(account, provider, failedUploads)
+            Timber.d("Device contacts sync: upload done, ${syncResult.stats}")
+            return@withLock
         }
 
         // 2. Download the Proton state.
@@ -104,8 +126,14 @@ class DeviceContactsSyncer @Inject constructor(
             .toMutableMap()
 
         val protonIds = protonContacts.map { it.id.id }.toSet()
-        for (contact in protonContacts) {
-            val form = contactEditorRepository.getContactForm(userId, contact.id).getOrNull()
+        // Decoding a contact is the slow part of a sync: decode a few at a time.
+        val forms = coroutineScope {
+            val permits = Semaphore(FORM_FETCH_PARALLELISM)
+            protonContacts.map { contact ->
+                async { permits.withPermit { contactEditorRepository.getContactForm(userId, contact.id).getOrNull() } }
+            }.awaitAll()
+        }
+        for ((contact, form) in protonContacts.zip(forms)) {
             if (form == null) {
                 syncResult.stats.numSkippedEntries++
                 continue
@@ -160,7 +188,35 @@ class DeviceContactsSyncer @Inject constructor(
                 syncResult.stats.numDeletes++
             }
         }
+        // 5. Rows deleted on the device whose Proton contact is already gone cannot be deleted remotely: purge them.
+        if (protonContacts.isNotEmpty()) {
+            readRows(provider, account)
+                .filter { it.deleted && it.sourceId != null && it.sourceId !in protonIds }
+                .forEach { provider.delete(rawUri.withId(it.rawId), null, null) }
+        }
+
+        requestFollowUpIfChangedMeanwhile(account, provider, failedUploads)
         Timber.d("Device contacts sync: done, ${syncResult.stats}")
+    }
+
+    private fun LocalRow.needsUpload() = deleted || dirty || (sourceId == null && pending == null)
+
+    /**
+     * A change made while this sync ran may have been read before it happened, and Android does not schedule
+     * another upload for it: ask for one. Rows that just failed are left to the next periodic sync, so a contact
+     * Proton keeps rejecting cannot cause a sync loop.
+     */
+    private fun requestFollowUpIfChangedMeanwhile(
+        account: Account,
+        provider: ContentProviderClient,
+        failedUploads: Set<Long>
+    ) {
+        val waiting = runCatching { readRows(provider, account) }.getOrDefault(emptyList())
+            .filter { it.needsUpload() && it.rawId !in failedUploads }
+        if (waiting.isNotEmpty()) {
+            Timber.d("Device contacts sync: ${waiting.size} change(s) arrived during the sync, syncing again")
+            accounts.requestSync(account, upload = true)
+        }
     }
 
     private suspend fun uploadIfNeeded(
@@ -170,18 +226,21 @@ class DeviceContactsSyncer @Inject constructor(
         rawUri: Uri,
         dataUri: Uri,
         syncResult: SyncResult
-    ) {
+    ): Boolean {
         when {
             row.deleted -> {
-                row.sourceId?.let { contactRepository.deleteContact(userId, ContactId(it)) }
+                val deleted = row.sourceId?.let { contactRepository.deleteContact(userId, ContactId(it)).isRight() }
+                    ?: true
+                if (!deleted) return false
                 provider.delete(rawUri.withId(row.rawId), null, null)
                 syncResult.stats.numDeletes++
+                return true
             }
 
             row.sourceId == null && row.pending == null -> {
-                val form = readForm(provider, row.rawId, dataUri) ?: return
-                if (form.isEmptyContact()) return
-                saveContactForm.create(userId, form).onRight {
+                val form = readForm(provider, row.rawId, dataUri) ?: return true
+                if (form.isEmptyContact()) return true
+                return saveContactForm.create(userId, form).onRight {
                     // The Proton copy is matched back to this row by hash on download.
                     val proton = contactEditorRepositoryRoundTrip(form)
                     provider.update(
@@ -193,15 +252,15 @@ class DeviceContactsSyncer @Inject constructor(
                         null, null
                     )
                     syncResult.stats.numInserts++
-                }
+                }.isRight()
             }
 
             row.dirty && row.sourceId != null -> {
-                val device = readForm(provider, row.rawId, dataUri) ?: return
+                val device = readForm(provider, row.rawId, dataUri) ?: return true
                 val contactId = ContactId(row.sourceId)
-                val proton = contactEditorRepository.getContactForm(userId, contactId).getOrNull() ?: return
+                val proton = contactEditorRepository.getContactForm(userId, contactId).getOrNull() ?: return false
                 val merged = DeviceContactMapper.mergeDeviceEdits(proton, device)
-                saveContactForm.update(userId, contactId, merged).onRight {
+                return saveContactForm.update(userId, contactId, merged).onRight {
                     provider.update(
                         rawUri.withId(row.rawId),
                         android.content.ContentValues().apply {
@@ -211,8 +270,10 @@ class DeviceContactsSyncer @Inject constructor(
                         null, null
                     )
                     syncResult.stats.numUpdates++
-                }
+                }.isRight()
             }
+
+            else -> return true
         }
     }
 
@@ -273,6 +334,7 @@ class DeviceContactsSyncer @Inject constructor(
     companion object {
 
         private const val PENDING_PREFIX = "pending:"
+        private const val FORM_FETCH_PARALLELISM = 4
 
         fun Uri.asSyncAdapter(account: Account): Uri = buildUpon()
             .appendQueryParameter(ContactsContract.CALLER_IS_SYNCADAPTER, "true")

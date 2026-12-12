@@ -64,6 +64,7 @@ import ch.protonmail.android.navigation.route.addContacts
 import ch.protonmail.android.navigation.route.addExportLogsSettings
 import ch.protonmail.android.navigation.route.addFeatureFlagsOverrides
 import ch.protonmail.android.navigation.route.addImportDeviceContacts
+import ch.protonmail.android.navigation.route.addDeviceContact
 import ch.protonmail.android.navigation.route.addLanguageSettings
 import ch.protonmail.android.navigation.route.addMergeContacts
 import ch.protonmail.android.navigation.route.addPinDialog
@@ -102,7 +103,13 @@ fun Home(
     }
 
     LaunchedEffect(Unit) {
-        viewModel.navigation.collect { route -> navController.navigate(route) }
+        viewModel.navigation.collect { route ->
+            navController.navigate(route) {
+                launchSingleTop = true
+                // Going "home" (e.g. to confirm a vCard import) returns to the existing list instead of stacking one.
+                if (route == Screen.Contacts.route) popUpTo(Screen.Contacts.route) { inclusive = true }
+            }
+        }
     }
 
     // Device sync is always on: ask for contacts access once, when the address book is first shown.
@@ -166,6 +173,7 @@ fun Home(
                 )
                 addMergeContacts(navController)
                 addImportDeviceContacts(navController)
+                addDeviceContact(navController)
 
                 // accounts
                 addAccountsManager(

@@ -912,13 +912,15 @@ internal fun ProtonColors.toMaterial3ThemeColors() = ColorScheme(
     outline = brandNorm,
     outlineVariant = brandNorm,
     scrim = blenderNorm,
-    surfaceBright = Color.Unspecified,
-    surfaceDim = Color.Unspecified,
-    surfaceContainer = Color.Unspecified,
-    surfaceContainerHigh = Color.Unspecified,
-    surfaceContainerHighest = Color.Unspecified,
-    surfaceContainerLow = Color.Unspecified,
-    surfaceContainerLowest = Color.Unspecified
+    // Material3 menus, dialogs, date pickers and search bars draw on these: leaving them Unspecified made those
+    // surfaces transparent.
+    surfaceBright = backgroundNorm,
+    surfaceDim = backgroundSecondary,
+    surfaceContainer = backgroundNorm,
+    surfaceContainerHigh = backgroundNorm,
+    surfaceContainerHighest = backgroundSecondary,
+    surfaceContainerLow = backgroundNorm,
+    surfaceContainerLowest = backgroundNorm
 )
 
 @Suppress("LongMethod")

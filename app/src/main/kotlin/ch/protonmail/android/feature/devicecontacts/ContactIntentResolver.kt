@@ -27,6 +27,7 @@ import android.provider.ContactsContract.RawContacts
 import ch.protonmail.android.mailcontact.domain.model.ContactId
 import ch.protonmail.android.mailcontact.presentation.contactform.ContactFormPrefill
 import ch.protonmail.android.mailcontact.presentation.contactform.ContactFormPrefillStore
+import ch.protonmail.android.mailcontact.presentation.tools.PendingVCardImport
 import ch.protonmail.android.navigation.model.Destination
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -51,15 +52,63 @@ class ContactIntentResolver @Inject constructor(
             Destination.Screen.ContactForm.create()
         }
 
-        Intent.ACTION_VIEW -> intent.data?.takeIf { it.isContactsUri() }
-            ?.let { protonIdOf(it) }
-            ?.let { Destination.Screen.ContactDetails(ContactId(it)) }
+        Intent.ACTION_VIEW, ContactsContract.QuickContact.ACTION_QUICK_CONTACT -> {
+            val data = intent.data
+            when {
+                data == null -> null
+                intent.isVCard() -> {
+                    PendingVCardImport.offer(data)
+                    Destination.Screen.Contacts.route
+                }
+                data.isContactsUri() -> openContact(data, edit = false)
+                else -> null
+            }
+        }
 
-        Intent.ACTION_EDIT -> intent.data?.takeIf { it.isContactsUri() }
-            ?.let { protonIdOf(it) }
-            ?.let { Destination.Screen.ContactForm.edit(ContactId(it)) }
+        Intent.ACTION_EDIT -> intent.data?.takeIf { it.isContactsUri() }?.let { openContact(it, edit = true) }
 
         else -> null
+    }
+
+    /**
+     * Proton contacts open in the Proton screens; contacts of other accounts (Google, SIM, …) open in a read-only
+     * screen that can copy them to Proton, so the app can stand in for the system contacts app.
+     */
+    private suspend fun openContact(uri: Uri, edit: Boolean): String? {
+        protonIdOf(uri)?.let { protonId ->
+            val contactId = ContactId(protonId)
+            return if (edit) Destination.Screen.ContactForm.edit(contactId)
+            else Destination.Screen.ContactDetails(contactId)
+        }
+        return aggregateIdOf(uri)?.let { Destination.Screen.DeviceContact(it) }
+    }
+
+    private fun Intent.isVCard(): Boolean {
+        val mime = (type ?: runCatching { context.contentResolver.getType(data!!) }.getOrNull()).orEmpty().lowercase()
+        return mime == "text/x-vcard" || mime == "text/vcard" || mime == "text/directory" ||
+            data?.lastPathSegment?.lowercase()?.endsWith(".vcf") == true
+    }
+
+    /** The aggregated contact id (ContactsContract.Contacts._ID) behind any contacts URI. */
+    private suspend fun aggregateIdOf(uri: Uri): Long? = withContext(Dispatchers.IO) {
+        runCatching {
+            val resolver = context.contentResolver
+            when (uri.pathSegments.firstOrNull()) {
+                "raw_contacts" -> resolver.query(
+                    RawContacts.CONTENT_URI, arrayOf(RawContacts.CONTACT_ID),
+                    "${RawContacts._ID} = ?", arrayOf(ContentUris.parseId(uri).toString()), null
+                )?.use { c -> if (c.moveToFirst()) c.getLong(0) else null }
+
+                "data" -> resolver.query(uri, arrayOf(ContactsContract.Data.CONTACT_ID), null, null, null)
+                    ?.use { c -> if (c.moveToFirst()) c.getLong(0) else null }
+
+                else -> {
+                    val lookup = ContactsContract.Contacts.lookupContact(resolver, uri) ?: uri
+                    resolver.query(lookup, arrayOf(ContactsContract.Contacts._ID), null, null, null)
+                        ?.use { c -> if (c.moveToFirst()) c.getLong(0) else null }
+                }
+            }
+        }.onFailure { Timber.w(it, "Could not resolve device contact") }.getOrNull()
     }
 
     private fun Intent.toPrefill(): ContactFormPrefill {

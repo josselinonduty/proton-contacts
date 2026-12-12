@@ -64,6 +64,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -128,6 +129,9 @@ fun ContactDetailsScreen(
     if (showDeleteDialog && state is ContactDetailsState.Data) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
+            containerColor = ProtonTheme.colors.backgroundNorm,
+            titleContentColor = ProtonTheme.colors.textNorm,
+            textContentColor = ProtonTheme.colors.textWeak,
             title = { Text(stringResource(R.string.contact_details_delete_title)) },
             text = {
                 Text(stringResource(R.string.contact_details_delete_message, state.uiModel.headerUiModel.displayName))
@@ -329,7 +333,7 @@ private fun ContactDetailsQuickActions(
                             }
                         }
                     )
-                    .padding(ProtonDimens.Spacing.Large),
+                    .padding(vertical = ProtonDimens.Spacing.Large, horizontal = ProtonDimens.Spacing.Small),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
@@ -343,7 +347,9 @@ private fun ContactDetailsQuickActions(
                     text = stringResource(id = uiModel.label),
                     style = ProtonTheme.typography.bodyMedium.copy(
                         color = if (uiModel.isEnabled) ProtonTheme.colors.textWeak else ProtonTheme.colors.textDisabled
-                    )
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
             if (index != quickActionUiModels.size - 1) {

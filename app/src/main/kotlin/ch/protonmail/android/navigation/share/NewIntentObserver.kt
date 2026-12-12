@@ -19,6 +19,7 @@
 package ch.protonmail.android.navigation.share
 
 import android.content.Intent
+import android.provider.ContactsContract
 import dagger.hilt.android.scopes.ActivityRetainedScoped
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -55,7 +56,14 @@ class NewIntentObserver @Inject constructor() {
             addAll(listOf(Intent.ACTION_MAIN, Intent.ACTION_VIEW))
 
             // Contacts intents from the dialer, messaging and other apps
-            addAll(listOf(Intent.ACTION_INSERT, Intent.ACTION_INSERT_OR_EDIT, Intent.ACTION_EDIT))
+            addAll(
+                listOf(
+                    Intent.ACTION_INSERT,
+                    Intent.ACTION_INSERT_OR_EDIT,
+                    Intent.ACTION_EDIT,
+                    ContactsContract.QuickContact.ACTION_QUICK_CONTACT
+                )
+            )
         }
 
         intent.action in availableIntentActions

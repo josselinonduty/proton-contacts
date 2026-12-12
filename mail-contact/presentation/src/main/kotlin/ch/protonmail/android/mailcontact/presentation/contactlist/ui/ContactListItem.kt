@@ -36,6 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ch.protonmail.android.mailcommon.presentation.compose.Avatar
@@ -149,13 +150,22 @@ internal fun ContactListItem(
         ) {
             Text(
                 text = contact.name,
-                style = ProtonTheme.typography.bodyLargeNorm
+                style = ProtonTheme.typography.bodyLargeNorm,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
-            Spacer(modifier = Modifier.height(ProtonDimens.Spacing.Tiny))
-            Text(
-                text = contact.emailSubtext.string(),
-                style = ProtonTheme.typography.bodyMediumWeak
-            )
+            val subtext = contact.emailSubtext.string()
+            // Contacts without an email (most phone-only contacts) get a single-line row, and so do contacts
+            // whose name is their email address.
+            if (subtext.isNotBlank() && subtext != contact.name) {
+                Spacer(modifier = Modifier.height(ProtonDimens.Spacing.Tiny))
+                Text(
+                    text = subtext,
+                    style = ProtonTheme.typography.bodyMediumWeak,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }

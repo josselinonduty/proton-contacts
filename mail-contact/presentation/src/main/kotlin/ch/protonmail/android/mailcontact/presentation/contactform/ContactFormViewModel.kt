@@ -18,6 +18,7 @@
 
 package ch.protonmail.android.mailcontact.presentation.contactform
 
+import kotlinx.coroutines.withTimeoutOrNull
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -118,28 +119,33 @@ class ContactFormViewModel @Inject constructor(
             }
         }
 
-        if (isNew) prefillStore.consume()?.let { applyPrefill(it) }
+        if (isNew) prefillStore.consume()?.let { prefill -> viewModelScope.launch { applyPrefill(editor, prefill) } }
     }
 
-    private fun applyPrefill(prefill: ContactFormPrefill) {
+    /**
+     * The SDK adds list rows asynchronously, so each value is only sent once its row exists; otherwise the update
+     * targets a missing index and is dropped.
+     */
+    private suspend fun applyPrefill(editor: ContactEditor, prefill: ContactFormPrefill) {
+        suspend fun addRow(add: ContactFormEvent, size: (ContactForm) -> Int, index: Int, fill: ContactFormEvent) {
+            onEvent(add)
+            withTimeoutOrNull(PREFILL_ROW_TIMEOUT_MS) { editor.form.first { size(it) > index } }
+            onEvent(fill)
+        }
         prefill.firstName?.let { onEvent(ContactFormEvent.UpdateFirstName(it)) }
         prefill.lastName?.let { onEvent(ContactFormEvent.UpdateLastName(it)) }
         prefill.displayName?.let { onEvent(ContactFormEvent.UpdateDisplayName(it)) }
         prefill.phones.forEachIndexed { index, phone ->
-            onEvent(ContactFormEvent.AddPhone)
-            onEvent(ContactFormEvent.UpdatePhoneValue(index, phone))
+            addRow(ContactFormEvent.AddPhone, { it.phones.size }, index, ContactFormEvent.UpdatePhoneValue(index, phone))
         }
         prefill.emails.forEachIndexed { index, email ->
-            onEvent(ContactFormEvent.AddEmail)
-            onEvent(ContactFormEvent.UpdateEmailValue(index, email))
+            addRow(ContactFormEvent.AddEmail, { it.emails.size }, index, ContactFormEvent.UpdateEmailValue(index, email))
         }
         prefill.notes.forEachIndexed { index, note ->
-            onEvent(ContactFormEvent.AddNote)
-            onEvent(ContactFormEvent.UpdateNote(index, note))
+            addRow(ContactFormEvent.AddNote, { it.notes.size }, index, ContactFormEvent.UpdateNote(index, note))
         }
         prefill.organization?.let { org ->
-            onEvent(ContactFormEvent.AddOther)
-            onEvent(ContactFormEvent.UpdateOtherKind(0, OtherKind.Organization))
+            addRow(ContactFormEvent.AddOther, { it.others.size }, 0, ContactFormEvent.UpdateOtherKind(0, OtherKind.Organization))
             onEvent(ContactFormEvent.UpdateOtherValue(0, org))
         }
     }
@@ -153,6 +159,10 @@ class ContactFormViewModel @Inject constructor(
             mutableState.value = current.copy(hasChanges = true)
         }
         events.trySend(event)
+    }
+
+    private companion object {
+        const val PREFILL_ROW_TIMEOUT_MS = 3_000L
     }
 
     override fun onCleared() {

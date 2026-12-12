@@ -82,10 +82,10 @@
     <!-- List -->
     <string name="contact_list_settings">Settings</string>
     <string name="contact_list_more">More actions</string>
-    <string name="contact_list_import_vcard">Import from file (.vcf)</string>
-    <string name="contact_list_export_all">Export all contacts (.vcf)</string>
+    <string name="contact_list_import_vcard">Import file (.vcf)</string>
+    <string name="contact_list_export_all">Export all (.vcf)</string>
     <string name="contact_list_merge_duplicates">Merge duplicates</string>
-    <string name="contact_list_import_device">Import contacts from this device</string>
+    <string name="contact_list_import_device">Import from device</string>
     <string name="contact_list_import_done">%1$d contact(s) imported</string>
     <string name="contact_list_import_partial">%1$d contact(s) imported, %2$d failed</string>
     <string name="contact_list_import_failed">The file could not be imported</string>
@@ -118,4 +118,10 @@
     <string name="device_import_action">Import %1$d contact(s)</string>
     <string name="device_import_empty">No contacts to import were found on this device.</string>
     <string name="device_import_already_in_proton">Already in Proton</string>
+    <string name="contact_list_import_vcard_title">Import contacts?</string>
+    <string name="contact_list_import_vcard_message">Add the contacts from this file to your Proton contacts?</string>
+    <string name="contact_list_import_vcard_confirm">Import</string>
+    <string name="contact_picker_title">Choose a contact</string>
+    <string name="device_contact_source">From %1$s</string>
+    <string name="device_contact_save_to_proton">Save to Proton</string>
 </resources>

@@ -95,6 +95,20 @@ class SecondFactorActivity : ProtonActivity() {
         }
     }
 
+    override fun onDestroy() {
+        // The security key helper is a singleton that keeps the launcher registered by this activity, and with it
+        // the activity, after it is gone. Drop that reference once the activity is finished for good.
+        if (isFinishing) releaseSecurityKeyLauncher()
+        super.onDestroy()
+    }
+
+    private fun releaseSecurityKeyLauncher() {
+        val helper = performTwoFaWithSecurityKey.getOrNull() ?: return
+        runCatching {
+            helper.javaClass.getDeclaredField("launcher").apply { isAccessible = true }.set(helper, null)
+        }
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putBoolean(DID_LAUNCH_FIDO_DIALOG_ARG, didLaunchFidoDialog)

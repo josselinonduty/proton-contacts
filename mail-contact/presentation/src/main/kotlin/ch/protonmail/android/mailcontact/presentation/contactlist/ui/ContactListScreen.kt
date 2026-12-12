@@ -1,5 +1,9 @@
 package ch.protonmail.android.mailcontact.presentation.contactlist.ui
 
+import ch.protonmail.android.mailcontact.presentation.tools.PendingVCardImport
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.AlertDialog
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
@@ -80,6 +84,28 @@ fun ContactListScreen(listActions: ContactListScreen.Actions, viewModel: Contact
                 is ContactToolsEffect.Share -> VCardFiles.share(context, effect.fileName, effect.vCard)
             }
         }
+    }
+
+    val pendingVCard = PendingVCardImport.uri.collectAsStateWithLifecycle().value
+    if (pendingVCard != null) {
+        AlertDialog(
+            onDismissRequest = { PendingVCardImport.dismiss() },
+            containerColor = ProtonTheme.colors.backgroundNorm,
+            title = { Text(stringResource(R.string.contact_list_import_vcard_title), color = ProtonTheme.colors.textNorm) },
+            text = {
+                Text(stringResource(R.string.contact_list_import_vcard_message), color = ProtonTheme.colors.textWeak)
+            },
+            confirmButton = {
+                TextButton(onClick = { PendingVCardImport.take()?.let(toolsViewModel::importVCardFile) }) {
+                    Text(stringResource(R.string.contact_list_import_vcard_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { PendingVCardImport.dismiss() }) {
+                    Text(stringResource(R.string.contact_details_delete_cancel))
+                }
+            }
+        )
     }
 
     val actions = listActions.copy(

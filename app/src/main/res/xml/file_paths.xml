@@ -5,16 +5,6 @@
     <cache-path name="app_log_files" path="app_logs/" />
     <cache-path name="rust_log_files" path="rust_logs/" />
     <cache-path name="zip_file" path="export_logs/" />
-    <cache-path name="message_body_files" path="body_cache/" />
-    <cache-path
-        name="camera_files"
-        path="camera/" />
-    <cache-path
-        name="pasted_image_files"
-        path="pasted_image_staging/" />
-    <cache-path
-        name="attachment_files"
-        path="mail-cache/attachments/" />
     <cache-path
         name="db_export"
         path="db_export/" />

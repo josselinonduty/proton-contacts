@@ -195,9 +195,15 @@ class ContactDetailsUiModelMapper @Inject constructor(
         value = TextUiModel.Text(this.url.value)
     )
 
-    private fun VCardPropType.toTextUiModel() = when (this) {
+    /**
+     * Returns null for generic placeholder types (e.g. "phone-number", "x-internet") so the caller falls back
+     * to its localized default label instead of showing a raw vCard token.
+     */
+    private fun VCardPropType.toTextUiModel(): TextUiModel? = when (this) {
         is VCardPropType.Cell -> TextUiModel.TextRes(R.string.contact_type_mobile)
-        is VCardPropType.Custom -> TextUiModel.Text(this.value)
+        is VCardPropType.Custom -> this.value.trim().takeUnless {
+            it.isEmpty() || it.lowercase().removePrefix("x-") in GENERIC_CUSTOM_TYPES
+        }?.let { TextUiModel.Text(it) }
         is VCardPropType.Fax -> TextUiModel.TextRes(R.string.contact_type_fax)
         is VCardPropType.Home -> TextUiModel.TextRes(R.string.contact_type_home)
         is VCardPropType.Pager -> TextUiModel.TextRes(R.string.contact_type_pager)
@@ -206,5 +212,12 @@ class ContactDetailsUiModelMapper @Inject constructor(
         is VCardPropType.Video -> TextUiModel.TextRes(R.string.contact_type_video)
         is VCardPropType.Voice -> TextUiModel.TextRes(R.string.contact_type_voice)
         is VCardPropType.Work -> TextUiModel.TextRes(R.string.contact_type_work)
+    }
+
+    private companion object {
+        val GENERIC_CUSTOM_TYPES = setOf(
+            "phone-number", "phone", "tel", "telephone", "number", "email", "e-mail", "internet",
+            "pref", "other", "address", "adr", "url", "website"
+        )
     }
 }
