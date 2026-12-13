@@ -88,4 +88,8 @@
     <item quantity="one">%1$d contact</item>
     <item quantity="other">%1$d contacts</item>
   </plurals>
+    <string name="contact_list_filter_phone">Avec téléphone</string>
+    <string name="contact_list_filter_email">Avec e-mail</string>
+    <string name="contact_list_filter_no_match">Aucun contact ne correspond à ces filtres</string>
+    <string name="contact_list_filter_show_all">Afficher tous les contacts</string>
 </resources>

@@ -20,6 +20,7 @@ package ch.protonmail.android.mailcontact.presentation.contactlist
 
 import ch.protonmail.android.mailcommon.presentation.Effect
 import ch.protonmail.android.mailcommon.presentation.model.TextUiModel
+import ch.protonmail.android.mailcontact.domain.model.ContactListFilters
 import ch.protonmail.android.mailcontact.presentation.model.ContactListItemUiModel
 import ch.protonmail.android.mailcontact.presentation.model.GroupedContactListItemsUiModel
 import kotlinx.collections.immutable.ImmutableList
@@ -38,7 +39,9 @@ sealed interface ContactListState {
             override val openContactSearch: Effect<Boolean> = Effect.empty(),
             val showDeleteConfirmDialog: Effect<ContactListItemUiModel.Contact> = Effect.empty(),
             val showDeleteConfirmationSnackbar: Effect<TextUiModel> = Effect.empty(),
-            val groupedContacts: ImmutableList<GroupedContactListItemsUiModel>
+            val groupedContacts: ImmutableList<GroupedContactListItemsUiModel>,
+            val filters: ContactListFilters = ContactListFilters(),
+            val isCheckingPhones: Boolean = false
         ) : Loaded
 
         data class Empty(

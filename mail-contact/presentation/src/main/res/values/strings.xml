@@ -96,4 +96,8 @@
         <item quantity="other">%1$d contacts</item>
     </plurals>
 
+    <string name="contact_list_filter_phone">Has phone</string>
+    <string name="contact_list_filter_email">Has email</string>
+    <string name="contact_list_filter_no_match">No contacts match these filters</string>
+    <string name="contact_list_filter_show_all">Show all contacts</string>
 </resources>

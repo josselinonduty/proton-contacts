@@ -19,6 +19,7 @@
 package ch.protonmail.android.mailcontact.presentation.contactlist.ui
 
 import android.content.res.Configuration
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -28,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import ch.protonmail.android.design.compose.theme.ProtonDimens
+import ch.protonmail.android.mailcontact.domain.model.ContactListFilters
 import ch.protonmail.android.mailcontact.presentation.contactlist.ContactListState
 import ch.protonmail.android.mailcontact.presentation.model.GroupedContactListItemsUiModel
 import ch.protonmail.android.mailcontact.presentation.previewdata.ContactListPreviewData.contactGroupSampleData
@@ -39,10 +41,26 @@ import kotlinx.collections.immutable.toImmutableList
 internal fun ContactListScreenContent(
     modifier: Modifier = Modifier,
     state: ContactListState.Loaded.Data,
-    actions: ContactListScreen.Actions
+    actions: ContactListScreen.Actions,
+    onFiltersChanged: (ContactListFilters) -> Unit = {}
 ) {
+    Column(modifier = modifier.fillMaxSize()) {
+        ContactListFilterBar(state.filters, state.isCheckingPhones, onFiltersChanged)
+
+        if (state.groupedContacts.isEmpty() && !state.isCheckingPhones) {
+            ContactListNoMatch(
+                onShowAll = { onFiltersChanged(ContactListFilters(requirePhone = false, requireEmail = false)) }
+            )
+        } else {
+            ContactList(state, actions)
+        }
+    }
+}
+
+@Composable
+private fun ContactList(state: ContactListState.Loaded.Data, actions: ContactListScreen.Actions) {
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
             start = ProtonDimens.Spacing.Large,
             end = ProtonDimens.Spacing.Large

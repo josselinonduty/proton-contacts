@@ -44,6 +44,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ch.protonmail.android.design.compose.component.ProtonCenteredProgress
 import ch.protonmail.android.design.compose.component.ProtonSnackbarHostState
@@ -93,6 +94,11 @@ fun ContactListScreen(listActions: ContactListScreen.Actions, viewModel: Contact
                 is ContactToolsEffect.Share -> VCardFiles.share(context, effect.fileName, effect.vCard)
             }
         }
+    }
+
+    LifecycleResumeEffect(Unit) {
+        viewModel.submit(ContactListViewAction.OnScreenResumed)
+        onPauseOrDispose {}
     }
 
     val pendingVCard = PendingVCardImport.uri.collectAsStateWithLifecycle().value
@@ -166,7 +172,8 @@ fun ContactListScreen(listActions: ContactListScreen.Actions, viewModel: Contact
                     ContactListScreenContent(
                         modifier = Modifier.padding(paddingValues),
                         state = state,
-                        actions = actions
+                        actions = actions,
+                        onFiltersChanged = { viewModel.submit(ContactListViewAction.OnFiltersChanged(it)) }
                     )
                 }
 

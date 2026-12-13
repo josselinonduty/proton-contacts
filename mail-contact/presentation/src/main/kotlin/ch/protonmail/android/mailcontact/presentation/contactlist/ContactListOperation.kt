@@ -19,6 +19,7 @@
 package ch.protonmail.android.mailcontact.presentation.contactlist
 
 import ch.protonmail.android.mailcontact.domain.model.ContactId
+import ch.protonmail.android.mailcontact.domain.model.ContactListFilters
 import ch.protonmail.android.mailcontact.presentation.model.ContactListItemUiModel
 import ch.protonmail.android.mailcontact.presentation.model.GroupedContactListItemsUiModel
 
@@ -26,12 +27,20 @@ sealed interface ContactListOperation
 
 internal sealed interface ContactListViewAction : ContactListOperation {
     data object OnOpenContactSearch : ContactListViewAction
+    data object OnScreenResumed : ContactListViewAction
+    data class OnFiltersChanged(val filters: ContactListFilters) : ContactListViewAction
     data class OnDeleteContactRequested(val contact: ContactListItemUiModel.Contact) : ContactListViewAction
     data class OnDeleteContactConfirmed(val contactId: ContactId) : ContactListViewAction
 }
 
 internal sealed interface ContactListEvent : ContactListOperation {
-    data class ContactListLoaded(val groupedContactsList: List<GroupedContactListItemsUiModel>) : ContactListEvent
+    data class ContactListLoaded(
+        val groupedContactsList: List<GroupedContactListItemsUiModel>,
+        val filters: ContactListFilters = ContactListFilters(),
+        val isCheckingPhones: Boolean = false,
+        /** Whether there is any contact at all, filtered out or not. */
+        val hasContacts: Boolean = groupedContactsList.isNotEmpty()
+    ) : ContactListEvent
     data object ErrorLoadingContactList : ContactListEvent
     data object OpenContactSearch : ContactListEvent
     data class DeleteContactRequested(val contact: ContactListItemUiModel.Contact) : ContactListEvent

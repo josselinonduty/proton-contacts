@@ -44,12 +44,21 @@ import ch.protonmail.android.mailcontact.presentation.model.GroupedContactListIt
 import ch.protonmail.android.mailsession.domain.usecase.ObservePrimaryUserId
 import ch.protonmail.android.test.utils.rule.MainDispatcherRule
 import ch.protonmail.android.testdata.user.UserIdTestData
+import ch.protonmail.android.mailcommon.domain.model.DataError
+import ch.protonmail.android.mailcontact.domain.model.ContactDetailCard
+import ch.protonmail.android.mailcontact.domain.model.ContactDetailTelephone
+import ch.protonmail.android.mailcontact.domain.model.ContactField
+import ch.protonmail.android.mailcontact.domain.model.ContactListFilters
+import ch.protonmail.android.mailcontact.domain.model.ExtendedName
+import ch.protonmail.android.mailcontact.domain.repository.ContactListFiltersRepository
+import ch.protonmail.android.mailcontact.domain.usecase.GetContactDetails
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import junit.framework.TestCase.assertEquals
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
@@ -108,6 +117,13 @@ class ContactListViewModelTest {
 
     private val reducer = ContactListReducer()
 
+    private val filters = MutableStateFlow(ContactListFilters(requirePhone = false))
+    private val filtersRepository = mockk<ContactListFiltersRepository> {
+        every { observe() } returns filters
+        coEvery { save(any()) } answers { filters.value = firstArg() }
+    }
+    private val getContactDetails = mockk<GetContactDetails>()
+
     private val colorMapper = ColorMapper()
     private val contactGroupItemUiModelMapper = ContactGroupItemUiModelMapper(colorMapper)
     private val contactEmailListMapper = ContactEmailListMapper()
@@ -126,6 +142,8 @@ class ContactListViewModelTest {
             deleteContact,
             reducer,
             groupedContactListItemsUiModelMapper,
+            filtersRepository,
+            ContactPhoneScanner(getContactDetails),
             observePrimaryUserId
         )
     }
@@ -159,7 +177,8 @@ class ContactListViewModelTest {
             val expected = ContactListState.Loaded.Data(
                 groupedContacts = listOf(defaultTestGroupedContacts).map {
                     groupedContactListItemsUiModelMapper.toUiModel(it)
-                }.toImmutableList()
+                }.toImmutableList(),
+                filters = filters.value
             )
 
             assertEquals(expected, actual)
@@ -207,6 +226,7 @@ class ContactListViewModelTest {
                 groupedContacts = listOf(defaultTestGroupedContacts).map {
                     groupedContactListItemsUiModelMapper.toUiModel(it)
                 }.toImmutableList(),
+                filters = filters.value,
                 showDeleteConfirmDialog = Effect.of(contactUiModel)
             )
 
@@ -240,6 +260,7 @@ class ContactListViewModelTest {
                 groupedContacts = listOf(defaultTestGroupedContacts).map {
                     groupedContactListItemsUiModelMapper.toUiModel(it)
                 }.toImmutableList(),
+                filters = filters.value,
                 showDeleteConfirmDialog = Effect.empty(),
                 showDeleteConfirmationSnackbar = Effect.of(TextUiModel.TextRes(R.string.contact_deleted))
             )
@@ -248,6 +269,62 @@ class ContactListViewModelTest {
             coVerify { deleteContact(UserIdTestData.userId, contactId) }
 
         }
+    }
+
+    @Test
+    fun `given phone filter, when contact has no number, then it is left out along with groups`() = runTest {
+        // Given
+        filters.value = ContactListFilters(requirePhone = true)
+        expectContactsData()
+        expectPhoneNumbers(emptyList())
+
+        // When
+        contactListViewModel.state.test {
+            // Then
+            val actual = expectMostRecentItem() as ContactListState.Loaded.Data
+            assertEquals(emptyList<Any>(), actual.groupedContacts)
+            assertEquals(false, actual.isCheckingPhones)
+        }
+    }
+
+    @Test
+    fun `given phone filter, when contact has a number, then it is listed`() = runTest {
+        // Given
+        filters.value = ContactListFilters(requirePhone = true)
+        expectContactsData()
+        expectPhoneNumbers(listOf(ContactDetailTelephone("+33 1 23 45 67 89", emptyList())))
+
+        // When
+        contactListViewModel.state.test {
+            // Then
+            val actual = expectMostRecentItem() as ContactListState.Loaded.Data
+            assertEquals(1, actual.groupedContacts.single().contacts.size)
+        }
+    }
+
+    @Test
+    fun `given phone filter, when contact cannot be read, then it stays listed`() = runTest {
+        // Given
+        filters.value = ContactListFilters(requirePhone = true)
+        expectContactsData()
+        coEvery { getContactDetails(UserIdTestData.userId, any()) } returns DataError.Local.NoUserSession.left()
+
+        // When
+        contactListViewModel.state.test {
+            // Then
+            val actual = expectMostRecentItem() as ContactListState.Loaded.Data
+            assertEquals(1, actual.groupedContacts.single().contacts.size)
+        }
+    }
+
+    private fun expectPhoneNumbers(numbers: List<ContactDetailTelephone>) {
+        coEvery { getContactDetails(UserIdTestData.userId, any()) } returns ContactDetailCard(
+            id = ContactId("1"),
+            remoteId = null,
+            avatarInformation = AvatarInformationSample.avatarSample,
+            extendedName = ExtendedName(last = null, first = null),
+            fields = listOf(ContactField.Telephones(numbers))
+        ).right()
     }
 
     private fun expectContactsData() {

@@ -21,6 +21,7 @@ package ch.protonmail.android.mailcontact.presentation.contactlist
 import ch.protonmail.android.mailcommon.presentation.Effect
 import ch.protonmail.android.mailcommon.presentation.model.TextUiModel
 import ch.protonmail.android.mailcontact.presentation.R
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 
 import javax.inject.Inject
@@ -41,21 +42,17 @@ class ContactListReducer @Inject constructor() {
         currentState: ContactListState,
         event: ContactListEvent.ContactListLoaded
     ): ContactListState {
-        return when (currentState) {
-            is ContactListState.Loading -> {
-                if (event.groupedContactsList.isNotEmpty()) {
-                    ContactListState.Loaded.Data(groupedContacts = event.groupedContactsList.toImmutableList())
-                } else ContactListState.Loaded.Empty()
-            }
+        if (!event.hasContacts) return ContactListState.Loaded.Empty()
 
-            is ContactListState.Loaded -> {
-                if (event.groupedContactsList.isNotEmpty()) {
-                    ContactListState.Loaded.Data(groupedContacts = event.groupedContactsList.toImmutableList())
-                } else {
-                    ContactListState.Loaded.Empty()
-                }
-            }
-        }
+        val data = currentState as? ContactListState.Loaded.Data
+            ?: ContactListState.Loaded.Data(groupedContacts = persistentListOf())
+
+        // Copied so that effects still pending survive the frequent updates of a phone numbers check.
+        return data.copy(
+            groupedContacts = event.groupedContactsList.toImmutableList(),
+            filters = event.filters,
+            isCheckingPhones = event.isCheckingPhones
+        )
     }
 
     private fun reduceErrorLoadingContactList() =
