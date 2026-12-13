@@ -83,6 +83,6 @@ jobs:
           for abi in arm64-v8a universal; do
             cp app/build/outputs/apk/prod/release/app-prod-$abi-release.apk "dist/proton-contacts-$TAG-$abi.apk"
           done
-          cp app/build/outputs/mapping/prodRelease/mapping.txt "dist/mapping-$TAG.txt"
+          gzip -9 -c app/build/outputs/mapping/prodRelease/mapping.txt > "dist/mapping-$TAG.txt.gz"
 
           gh release create "$TAG" dist/* --target "$GITHUB_SHA" --title "$TAG" --generate-notes
