@@ -38,6 +38,9 @@ val debugMenuFlavors = listOf("dev", "alpha")
 val accountSentryDSN: String = System.getenv("SENTRY_DSN_ACCOUNT") ?: ""
 val sentryDSN: String = System.getenv("SENTRY_DSN_MAIL") ?: ""
 
+// Set by the release workflow. Local release builds fall back to the debug key.
+val releaseKeystorePath: String? = System.getenv("RELEASE_KEYSTORE_PATH")
+
 val gitHashProvider: Provider<String> = providers.exec {
     commandLine("git", "rev-parse", "--short=7", "HEAD")
     isIgnoreExitValue = false
@@ -89,6 +92,24 @@ android {
                 keyPassword = "android"
             }
         }
+        releaseKeystorePath?.let { path ->
+            create("release") {
+                storeFile = file(path)
+                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias = "release"
+                keyPassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
+    // One small APK for phones plus a universal one, only when asked for with -PabiSplits=true.
+    splits {
+        abi {
+            isEnable = providers.gradleProperty("abiSplits").orNull.toBoolean()
+            reset()
+            include("arm64-v8a")
+            isUniversalApk = true
+        }
     }
 
     buildTypes {
@@ -112,7 +133,7 @@ android {
             )
 
             manifestPlaceholders["isFcmServiceEnabled"] = isFcmServiceEnabled
-            signingConfig = signingConfigs["debug"]
+            signingConfig = signingConfigs[if (releaseKeystorePath != null) "release" else "debug"]
         }
         create("benchmark") {
             initWith(getByName("release"))
@@ -289,9 +310,10 @@ dependencies {
     kspAndroidTest(project(":test:robot:ksp:processor"))
 }
 
-fun isSentryAutoUploadEnabled(): Boolean = gradle.startParameter.taskNames.any {
-    it.contains("release", true)
-}
+// Uploads need Sentry credentials, which forks and the GitHub release workflow do not have.
+fun isSentryAutoUploadEnabled(): Boolean =
+    (System.getenv("SENTRY_AUTH_TOKEN") != null || rootProject.file("sentry.properties").exists()) &&
+        gradle.startParameter.taskNames.any { it.contains("release", true) }
 
 sentry {
     autoInstallation {
