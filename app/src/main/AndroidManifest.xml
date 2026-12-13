@@ -330,6 +330,13 @@
                 <data android:mimeType="vnd.android.cursor.item/raw_contact" />
                 <data android:mimeType="vnd.android.cursor.item/person" />
             </intent-filter>
+            <!-- "Contacts" in the dialer and other apps: view the contact list -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="vnd.android.cursor.dir/contact" />
+                <data android:mimeType="vnd.android.cursor.dir/person" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.INSERT" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -384,6 +391,13 @@
                 <data android:mimeType="vnd.android.cursor.item/contact" />
                 <data android:mimeType="vnd.android.cursor.item/raw_contact" />
                 <data android:mimeType="vnd.android.cursor.item/person" />
+            </intent-filter>
+            <!-- "Contacts" in the dialer and other apps: view the contact list -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="vnd.android.cursor.dir/contact" />
+                <data android:mimeType="vnd.android.cursor.dir/person" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.INSERT" />
@@ -440,6 +454,13 @@
                 <data android:mimeType="vnd.android.cursor.item/raw_contact" />
                 <data android:mimeType="vnd.android.cursor.item/person" />
             </intent-filter>
+            <!-- "Contacts" in the dialer and other apps: view the contact list -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="vnd.android.cursor.dir/contact" />
+                <data android:mimeType="vnd.android.cursor.dir/person" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.INSERT" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -495,6 +516,13 @@
                 <data android:mimeType="vnd.android.cursor.item/raw_contact" />
                 <data android:mimeType="vnd.android.cursor.item/person" />
             </intent-filter>
+            <!-- "Contacts" in the dialer and other apps: view the contact list -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="vnd.android.cursor.dir/contact" />
+                <data android:mimeType="vnd.android.cursor.dir/person" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.INSERT" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -549,6 +577,13 @@
                 <data android:mimeType="vnd.android.cursor.item/contact" />
                 <data android:mimeType="vnd.android.cursor.item/raw_contact" />
                 <data android:mimeType="vnd.android.cursor.item/person" />
+            </intent-filter>
+            <!-- "Contacts" in the dialer and other apps: view the contact list -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="vnd.android.cursor.dir/contact" />
+                <data android:mimeType="vnd.android.cursor.dir/person" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.INSERT" />

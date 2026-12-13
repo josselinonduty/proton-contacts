@@ -61,6 +61,8 @@ class ContactIntentResolver @Inject constructor(
                     PendingVCardImport.offer(data)
                     Destination.Screen.Contacts.route
                 }
+                // The list itself, not one contact: it must not be resolved to its first entry.
+                intent.isContactList() -> Destination.Screen.Contacts.route
                 data.isContactsUri() -> openContact(data, edit = false)
                 else -> null
             }
@@ -83,6 +85,11 @@ class ContactIntentResolver @Inject constructor(
         }
         return aggregateIdOf(uri)?.let { Destination.Screen.DeviceContact(it) }
     }
+
+    @Suppress("DEPRECATION") // Old apps still send the pre-ContactsContract "person" type.
+    private fun Intent.isContactList() =
+        type == ContactsContract.Contacts.CONTENT_TYPE || type == android.provider.Contacts.People.CONTENT_TYPE ||
+            data?.takeIf { it.isContactsUri() }?.lastPathSegment in setOf("contacts", "people")
 
     private fun Intent.isVCard(): Boolean {
         val uri = data ?: return false
