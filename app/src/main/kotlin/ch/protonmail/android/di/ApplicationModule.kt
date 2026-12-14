@@ -55,7 +55,7 @@ object ApplicationModule {
     @Provides
     @Singleton
     fun provideAppBuildInfo(): AppBuildInfo = AppBuildInfo(
-        versionName = BuildConfig.VERSION_NAME,
+        versionName = BuildConfig.PROTON_CLIENT_VERSION,
         flavor = BuildConfig.FLAVOR
     )
 

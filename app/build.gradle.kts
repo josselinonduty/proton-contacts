@@ -66,6 +66,9 @@ android {
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
 
         setApiEnvironment(host = "proton.me", apiPrefix = "mail-api")
+        // Version announced to the Proton API, which rejects unsupported ones (error 5003). This is the Proton Mail
+        // version the code is based on, not our release version: bump it when merging upstream.
+        buildConfigField("String", "PROTON_CLIENT_VERSION", "\"7.12.13\"")
         // Android account type used to sync contacts into the device address book.
         resValue("string", "account_type", AppConfiguration.applicationId.get())
 
